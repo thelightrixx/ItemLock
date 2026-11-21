@@ -14,7 +14,7 @@ public final class Konfiguration {
     public record Dauer(String wert, int slot) { }
     public record Gui(Material platzhalter, int zeilen, int vorherige, int zurueck, int naechste,
                       Map<String, Integer> haupt, Map<String, Integer> editor, List<Dauer> dauern) { }
-    public record Daten(ZoneId zone, long hinweisMillis, Gui gui, Map<String, String> texte) { }
+    public record Daten(ZoneId zone, long hinweisMillis, Gui gui, Map<String, String> texte, String standardDauer) { }
     private Konfiguration() { }
 
     public static Daten laden(JavaPlugin plugin) throws IOException {
@@ -24,6 +24,9 @@ public final class Konfiguration {
         try {
             ZoneId zone = ZoneId.of(text(general, "zeitzone"));
             int abstand = zahl(general, "hinweis-abstand-ms", 0, 60000);
+            String standardDauer = freiwillig(general, "standard-dauer", "2h");
+            if (!standardDauer.matches("(?i)([0-9]+[smhdw])+")) throw new IllegalArgumentException("standard-dauer muss eine Dauer wie 30m oder 2h sein (kein perm).");
+            new ZeitParser(Clock.systemUTC(), zone).lesen(standardDauer);
             Material platzhalter = Material.matchMaterial(text(gui, "platzhalter"));
             if (platzhalter == null || !platzhalter.isItem() || platzhalter.isAir()) throw new IllegalArgumentException("Ungültiger Platzhalter.");
             int zeilen = zahl(gui, "seiten.zeilen", 3, 6);
@@ -48,7 +51,7 @@ public final class Konfiguration {
                 var standard = YamlDatei.parsen(new String(quelle.readAllBytes(), StandardCharsets.UTF_8), "Standardnachrichten");
                 for (String key : standard.getKeys(true)) if (standard.isString(key)) texte.put(key, text(nachrichten, key));
             }
-            return new Daten(zone, abstand, new Gui(platzhalter, zeilen, vorherige, zurueck, naechste, haupt, editor, List.copyOf(dauern)), Map.copyOf(texte));
+            return new Daten(zone, abstand, new Gui(platzhalter, zeilen, vorherige, zurueck, naechste, haupt, editor, List.copyOf(dauern)), Map.copyOf(texte), standardDauer);
         } catch (IllegalArgumentException | DateTimeException | NullPointerException e) { throw new IOException("Ungültige ItemLock-Konfiguration: " + e.getMessage(), e); }
     }
 
@@ -60,6 +63,13 @@ public final class Konfiguration {
     private static String text(YamlConfiguration yaml, String key) {
         if (!(yaml.get(key) instanceof String wert) || wert.isBlank()) throw new IllegalArgumentException("Textfeld fehlt: " + key);
         return wert;
+    }
+    /** Neue Schlüssel bleiben für bestehende Installationen optional; der Standardwert gilt nur, wenn er fehlt. */
+    private static String freiwillig(YamlConfiguration yaml, String key, String standard) {
+        var wert = yaml.get(key);
+        if (wert == null) return standard;
+        if (!(wert instanceof String text) || text.isBlank()) throw new IllegalArgumentException("Ungültiger Wert für " + key + ".");
+        return text;
     }
     private static int zahl(YamlConfiguration yaml, String key, int min, int max) {
         if (!(yaml.get(key) instanceof Integer wert) || wert < min || wert > max) throw new IllegalArgumentException("Ungültiger Wert für " + key + " (" + min + "–" + max + ").");

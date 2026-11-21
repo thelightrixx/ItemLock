@@ -11,6 +11,7 @@ import de.lightrixx.itemlock.paper.storage.*;
 import de.lightrixx.itemlock.service.*;
 import de.lightrixx.itemlock.util.StartBanner;
 import org.bukkit.command.CommandSender;
+import org.bukkit.plugin.IllegalPluginAccessException;
 import org.bukkit.plugin.java.JavaPlugin;
 import java.io.IOException;
 import java.time.Clock;
@@ -59,7 +60,7 @@ public final class ItemLock extends JavaPlugin {
             Objects.requireNonNull(getCommand("itemlock")).setExecutor(befehl);
             Objects.requireNonNull(getCommand("itemlock")).setTabCompleter(befehl);
             aktualisieren(true);
-            getServer().getScheduler().runTaskTimer(this, () -> aktualisieren(false), 20, 20);
+            getServer().getScheduler().runTaskTimer(this, this::takt, 20, 20);
             getSLF4JLogger().info("ItemLock {} aktiv; {} Sperren, PacketEvents 2.14.0 eingebettet.", getPluginMeta().getVersion(), dienst.aktiveSperren().size());
         } catch (IOException | RuntimeException | LinkageError e) {
             getSLF4JLogger().error("ItemLock konnte nicht starten. Es besteht kein vollständiger Item-Schutz; vor Spielbetrieb den Fehler beheben.", e);
@@ -80,6 +81,18 @@ public final class ItemLock extends JavaPlugin {
             catch (RuntimeException e) { getSLF4JLogger().error("Ausrüstungsoriginal für {} konnte nicht wiederhergestellt werden. Spielerdaten erhalten!", spieler.getUniqueId(), e); }
         }
         if (pakete != null) pakete.close();
+    }
+
+    /** Eine Ausnahme darf die wiederkehrende Prüfung nicht dauerhaft beenden. */
+    private void takt() {
+        try { aktualisieren(false); }
+        catch (RuntimeException e) { getSLF4JLogger().error("Regelmäßige Sperrprüfung fehlgeschlagen; ItemLock versucht es in der nächsten Sekunde erneut.", e); }
+    }
+
+    void aufMainThread(Runnable aufgabe) {
+        if (!isEnabled()) return;
+        try { getServer().getScheduler().runTask(this, aufgabe); }
+        catch (IllegalPluginAccessException e) { getSLF4JLogger().debug("Aufgabe während des Stopps verworfen.", e); }
     }
 
     public void aktualisieren(boolean erzwingen) {
@@ -119,18 +132,15 @@ public final class ItemLock extends JavaPlugin {
         });
     }
     private void speichern(CommandSender sender, Callable<Void> operation, Runnable danach) {
-        auftraege.ausfuehren(operation).whenComplete((ignoriert, fehler) -> {
-            if (!isEnabled()) return;
-            getServer().getScheduler().runTask(this, () -> {
-                if (fehler != null) {
-                    Throwable ursache = fehler instanceof CompletionException && fehler.getCause() != null ? fehler.getCause() : fehler;
-                    if (ursache instanceof RejectedExecutionException) texte.senden(sender, "fehler.ausgelastet");
-                    else if (ursache instanceof IllegalStateException) texte.senden(sender, "fehler.konflikt");
-                    else if (ursache instanceof IllegalArgumentException) texte.senden(sender, "fehler.eingabe", unparsed("detail", ursache.getMessage()));
-                    else { getSLF4JLogger().error("Sperränderung nicht gespeichert.", ursache); texte.senden(sender, "fehler.speichern"); }
-                } else { aktualisieren(true); danach.run(); }
-            });
-        });
+        auftraege.ausfuehren(operation).whenComplete((ignoriert, fehler) -> aufMainThread(() -> {
+            if (fehler != null) {
+                Throwable ursache = fehler instanceof CompletionException && fehler.getCause() != null ? fehler.getCause() : fehler;
+                if (ursache instanceof RejectedExecutionException) texte.senden(sender, "fehler.ausgelastet");
+                else if (ursache instanceof IllegalStateException) texte.senden(sender, "fehler.konflikt");
+                else if (ursache instanceof IllegalArgumentException) texte.senden(sender, "fehler.eingabe", unparsed("detail", ursache.getMessage()));
+                else { getSLF4JLogger().error("Sperränderung nicht gespeichert.", ursache); texte.senden(sender, "fehler.speichern"); }
+            } else { aktualisieren(true); danach.run(); }
+        }));
     }
     public void neuLaden(CommandSender sender) {
         try {

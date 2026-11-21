@@ -65,6 +65,16 @@ class KonfigurationTest {
         assertThrows(IOException.class, () -> Konfiguration.laden(plugin));
     }
 
+    @Test void standardDauerIstFuerBestehendeDateienOptionalUndWirdGeprueft() throws Exception {
+        var pfad = ordner.resolve("config/general.yml");
+        Files.writeString(pfad, Files.readString(pfad).replace("standard-dauer: 2h\n", ""));
+        assertEquals("2h", Konfiguration.laden(plugin).standardDauer());
+        aendern("general.yml", "hinweis-abstand-ms: 1000", "hinweis-abstand-ms: 1000\nstandard-dauer: perm");
+        assertThrows(IOException.class, () -> Konfiguration.laden(plugin));
+        aendern("general.yml", "standard-dauer: perm", "standard-dauer: 2x");
+        assertThrows(IOException.class, () -> Konfiguration.laden(plugin));
+    }
+
     private void aendern(String datei, String vorher, String nachher) throws IOException {
         Path pfad = ordner.resolve("config/" + datei);
         Files.writeString(pfad, Files.readString(pfad).replace(vorher, nachher));

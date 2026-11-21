@@ -35,7 +35,7 @@ class SchutzListenerTest {
         when(plugin.getServer()).thenReturn(server);
         when(server.getScheduler()).thenReturn(mock(BukkitScheduler.class));
         var texte = mock(Texte.class);
-        when(texte.daten()).thenReturn(new Konfiguration.Daten(ZoneOffset.UTC, 0, null, Map.of()));
+        when(texte.daten()).thenReturn(new Konfiguration.Daten(ZoneOffset.UTC, 0, null, Map.of(), "2h"));
         when(texte.text(anyString(), any(TagResolver[].class))).thenReturn(Component.text("Sperre"));
         when(spieler.getUniqueId()).thenReturn(UUID.randomUUID());
         when(spieler.getInventory()).thenReturn(inventar);

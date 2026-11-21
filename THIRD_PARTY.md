@@ -1,6 +1,6 @@
 # Eingebettete Bibliotheken
 
-ItemLock v0.1.3-alpha enthält PacketEvents 2.14.0 (API, Spigot-Implementierung und Netty-Common).
+ItemLock v0.1.4-alpha enthält PacketEvents 2.14.0 (API, Spigot-Implementierung und Netty-Common).
 
 - Projekt und Quellcode: https://github.com/retrooper/packetevents/tree/v2.14.0
 - Lizenz: GNU General Public License v3.0; vollständiger Text in LICENSE und in der JAR unter META-INF/LICENSE.

@@ -34,15 +34,26 @@ public final class ItemPruefung {
         catch (RuntimeException e) { return Optional.of(new Treffer(Optional.empty(), true)); }
         var direkt = dienst.aktiv(item.getType().getKey().toString());
         if (direkt.isPresent()) return Optional.of(new Treffer(direkt, tiefe > 0));
-        var meta = item.getItemMeta();
-        Iterable<ItemStack> inhalt;
-        if (meta instanceof BundleMeta buendel) inhalt = buendel.getItems();
-        else if (meta instanceof BlockStateMeta block && block.getBlockState() instanceof InventoryHolder container) inhalt = java.util.Arrays.asList(container.getInventory().getContents());
-        else return Optional.empty();
+        var inhalt = inhalt(item);
+        if (inhalt == null) return Optional.empty();
         for (var kind : inhalt) {
             var treffer = pruefen(kind, tiefe + 1, anzahl);
             if (treffer.isPresent()) return treffer;
         }
         return Optional.empty();
+    }
+
+    /**
+     * Nur Bünde und Shulkerboxen können Items enthalten. Alle anderen Typen sparen die Metakopie, die sonst für
+     * jedes Item in jedem Inventarpaket anfiele.
+     */
+    private Iterable<ItemStack> inhalt(ItemStack item) {
+        var typ = item.getType().name();
+        if ("BUNDLE".equals(typ)) {
+            return item.getItemMeta() instanceof BundleMeta buendel ? buendel.getItems() : null;
+        }
+        if (!typ.endsWith("SHULKER_BOX")) return null;
+        return item.getItemMeta() instanceof BlockStateMeta block && block.getBlockState() instanceof InventoryHolder container
+                ? java.util.Arrays.asList(container.getInventory().getContents()) : null;
     }
 }

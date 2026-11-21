@@ -24,6 +24,7 @@ class ItemPruefungTest {
         var item = mock(ItemStack.class);
         var material = mock(Material.class);
         when(material.getKey()).thenReturn(new org.bukkit.NamespacedKey("minecraft", typ.name().toLowerCase(java.util.Locale.ROOT)));
+        when(material.name()).thenReturn(typ.name());
         when(material.isAir()).thenReturn(typ == Material.AIR);
         when(item.getType()).thenReturn(material);
         return item;

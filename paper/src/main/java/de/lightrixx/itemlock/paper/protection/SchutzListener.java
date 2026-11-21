@@ -16,6 +16,7 @@ import org.bukkit.event.hanging.HangingBreakByEntityEvent;
 import org.bukkit.event.inventory.*;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.*;
+import org.bukkit.plugin.IllegalPluginAccessException;
 import org.bukkit.plugin.java.JavaPlugin;
 import java.util.*;
 
@@ -48,8 +49,12 @@ public final class SchutzListener implements Listener {
 
     private void normalisieren(Inventory inventar, boolean bypass) {
         for (int slot = 0; slot < inventar.getSize(); slot++) {
+            final int platz = slot;
             var item = inventar.getItem(slot);
-            if (originale.traeger(item) && (bypass || pruefung.pruefen(item).isEmpty())) inventar.setItem(slot, originale.lesen(item).orElseThrow());
+            if (!originale.traeger(item) || !(bypass || pruefung.pruefen(item).isEmpty())) continue;
+            // Beschädigte Sicherungen bleiben liegen; Spielerdaten werden nie durch eine Ausnahme verworfen.
+            try { originale.lesen(item).ifPresent(original -> inventar.setItem(platz, original)); }
+            catch (RuntimeException ignored) { }
         }
     }
 
@@ -66,7 +71,9 @@ public final class SchutzListener implements Listener {
         long jetzt = System.currentTimeMillis();
         if (jetzt - hinweise.getOrDefault(spieler.getUniqueId(), 0L) < texte.daten().hinweisMillis()) return;
         hinweise.put(spieler.getUniqueId(), jetzt);
-        spieler.sendActionBar(treffer.sperre().map(s -> texte.text("sperre.blockiert", texte.sperre(s))).orElseGet(() -> texte.text("sperre.grenze")));
+        if (treffer.sperre().isEmpty()) spieler.sendActionBar(texte.text("sperre.grenze"));
+        else if (treffer.inhalt()) spieler.sendActionBar(texte.text("sperre.verschachtelt", texte.sperre(treffer.sperre().get())));
+        else spieler.sendActionBar(texte.text("sperre.blockiert", texte.sperre(treffer.sperre().get())));
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -247,6 +254,10 @@ public final class SchutzListener implements Listener {
         hinweise.remove(event.getPlayer().getUniqueId());
     }
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void ruestungGeaendert(PlayerArmorChangeEvent event) { if (plugin.isEnabled()) plugin.getServer().getScheduler().runTask(plugin, () -> { if (event.getPlayer().isOnline()) ausruestung(event.getPlayer(), false); }); }
+    public void ruestungGeaendert(PlayerArmorChangeEvent event) {
+        if (!plugin.isEnabled()) return;
+        try { plugin.getServer().getScheduler().runTask(plugin, () -> { if (event.getPlayer().isOnline()) ausruestung(event.getPlayer(), false); }); }
+        catch (IllegalPluginAccessException ignored) { }
+    }
     private void synchronisieren(Player spieler) { plugin.getServer().getScheduler().runTask(plugin, () -> { if (spieler.isOnline()) spieler.updateInventory(); }); }
 }

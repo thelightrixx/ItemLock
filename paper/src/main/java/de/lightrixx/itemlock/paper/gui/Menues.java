@@ -65,6 +65,7 @@ public final class Menues implements Listener {
             plugin.dienst().aktiv(typ.getKey().toString()).ifPresentOrElse(s -> {
                 lore.add(plugin.texte().text("menue.gesperrt", plugin.texte().sperre(s)));
                 lore.add(plugin.texte().text("menue.grund-zeile", plugin.texte().sperre(s)));
+                lore.add(plugin.texte().text("menue.ersteller", plugin.texte().sperre(s)));
             }, () -> lore.add(plugin.texte().text("menue.frei")));
             menue.knopf(i % seitengroesse, icon(typ, plugin.texte().text("menue.item", plugin.texte().item(typ)), lore), p -> editor(p, entwurf(typ)));
         }
@@ -87,7 +88,7 @@ public final class Menues implements Listener {
         var slots = plugin.texte().daten().gui().editor();
         var lore = new ArrayList<Component>();
         lore.add(plugin.texte().text("menue.typ", unparsed("material", entwurf.typ().getKey().toString())));
-        entwurf.erwartet().ifPresent(s -> lore.add(plugin.texte().text("menue.gesperrt", plugin.texte().sperre(s))));
+        entwurf.erwartet().ifPresent(s -> { lore.add(plugin.texte().text("menue.gesperrt", plugin.texte().sperre(s))); lore.add(plugin.texte().text("menue.ersteller", plugin.texte().sperre(s))); });
         menue.knopf(slots.get("item"), icon(entwurf.typ(), plugin.texte().text("menue.item", plugin.texte().item(entwurf.typ())), lore), p -> { });
         for (var dauer : plugin.texte().daten().gui().dauern()) {
             menue.knopf(dauer.slot(), icon(Material.CLOCK, plugin.texte().text("menue.dauer", unparsed("dauer", dauer.wert())), List.of(plugin.texte().text("menue.dauer-hinweis"))),

@@ -30,8 +30,8 @@ diagnostics: 'Version <version> · Paper <paper> · Sperren <anzahl> · Wartesch
 hilfe:
   anzeigen: '<aqua>/itemlock list [Seite]</aqua> · <aqua>/itemlock info <Itemtyp></aqua>'
   menue: '<aqua>/itemlock menu [Suchbegriff]</aqua> öffnet die Verwaltung.'
-  sperren: '<aqua>/itemlock lock <Itemtyp|hand> <Dauer|Uhrzeit|Datum|perm> [Grund]</aqua>'
-  entfernen: '<aqua>/itemlock unlock <Itemtyp|hand></aqua> hebt eine Sperre auf.'
+  sperren: '<aqua>/itemlock lock [Zeit] [Grund]</aqua> sperrt das Item in der Hand, <aqua>/itemlock lock <Itemtyp|hand> [Zeit] [Grund]</aqua> einen ganzen Typ. Ohne Zeit gilt die Standarddauer.'
+  entfernen: '<aqua>/itemlock unlock [Itemtyp|hand]</aqua> hebt eine Sperre auf; ohne Angabe die des Items in der Hand.'
   zeit: 'Zeiten: 30m, 2h30m, 20:00, 2026-11-22T20:00, 2026-11-22T20:00+01:00, perm. Ortszeit: <zone>.'
   betrieb: '<aqua>/itemlock reload</aqua> · <aqua>/itemlock diagnostics</aqua>'
 menue:

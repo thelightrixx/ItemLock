@@ -11,7 +11,8 @@ public final class Auftraege implements AutoCloseable {
         try {
             executor.execute(() -> {
                 try { ergebnis.complete(auftrag.call()); }
-                catch (Exception e) { ergebnis.completeExceptionally(e); }
+                // Auch ein Error muss den Auftrag abschließen, sonst wartet der Aufrufer für immer auf eine Antwort.
+                catch (Throwable e) { ergebnis.completeExceptionally(e); }
             });
         } catch (RejectedExecutionException e) { ergebnis.completeExceptionally(e); }
         return ergebnis;

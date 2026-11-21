@@ -3,3 +3,5 @@
 zeitzone: Europe/Berlin
 # Mindestabstand zwischen Sperrhinweisen desselben Spielers, in Millisekunden.
 hinweis-abstand-ms: 1000
+# Dauer für /itemlock lock ohne Zeitangabe. Nur Dauern wie 30m oder 2h, kein perm.
+standard-dauer: 2h

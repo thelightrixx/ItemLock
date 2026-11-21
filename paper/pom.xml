@@ -4,7 +4,7 @@
   <parent>
     <groupId>de.lightrixx</groupId>
     <artifactId>itemlock-parent</artifactId>
-    <version>v0.1.3-alpha</version>
+    <version>v0.1.4-alpha</version>
   </parent>
   <artifactId>itemlock-paper</artifactId>
   <dependencies>

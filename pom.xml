@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>de.lightrixx</groupId>
   <artifactId>itemlock-parent</artifactId>
-  <version>v0.1.3-alpha</version>
+  <version>v0.1.4-alpha</version>
   <packaging>pom</packaging>
   <name>ItemLock</name>
   <description>Zeitweise serverweite Item-Sperren für Events.</description>

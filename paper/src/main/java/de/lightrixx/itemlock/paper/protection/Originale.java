@@ -10,14 +10,20 @@ import java.util.Optional;
 public final class Originale {
     private static final NamespacedKey ORIGINAL = new NamespacedKey("itemlock", "ausruestung-v1");
 
+    /** Nur Barrieren tragen Sicherungen; das spart die teure Metakopie für jedes andere Item. */
+    private static boolean traegerTyp(ItemStack item) { return item != null && "BARRIER".equals(item.getType().name()); }
+
     public boolean traeger(ItemStack item) {
-        return item != null && item.hasItemMeta() && item.getItemMeta().getPersistentDataContainer().has(ORIGINAL);
+        return traegerTyp(item) && item.hasItemMeta() && item.getItemMeta().getPersistentDataContainer().has(ORIGINAL);
     }
 
     public Optional<ItemStack> lesen(ItemStack item) {
-        if (!traeger(item)) return Optional.empty();
-        byte[] daten = item.getItemMeta().getPersistentDataContainer().get(ORIGINAL, PersistentDataType.BYTE_ARRAY);
-        if (daten == null || daten.length == 0 || daten.length > 2 * 1024 * 1024) throw new IllegalArgumentException("Ungültige ItemLock-Ausrüstungssicherung.");
+        if (!traegerTyp(item)) return Optional.empty();
+        var meta = item.getItemMeta();
+        if (meta == null) return Optional.empty();
+        byte[] daten = meta.getPersistentDataContainer().get(ORIGINAL, PersistentDataType.BYTE_ARRAY);
+        if (daten == null) return Optional.empty();
+        if (daten.length == 0 || daten.length > 2 * 1024 * 1024) throw new IllegalArgumentException("Ungültige ItemLock-Ausrüstungssicherung.");
         ItemStack original = ItemStack.deserializeBytes(daten);
         if (original.getType().isAir() || traeger(original)) throw new IllegalArgumentException("Ungültiges Ausrüstungsoriginal.");
         return Optional.of(original);

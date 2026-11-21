@@ -34,7 +34,7 @@ class MenuesTest {
         var texte = mock(Texte.class);
         var gui = new Konfiguration.Gui(Material.GRAY_STAINED_GLASS_PANE, 6, 45, 49, 53, Map.of("katalog", 11, "aktiv", 13, "hand", 15),
                 Map.of("item", 13, "zeit", 28, "grund", 30, "bestaetigen", 32, "entfernen", 34, "zurueck", 40), List.of());
-        when(texte.daten()).thenReturn(new Konfiguration.Daten(ZoneOffset.UTC, 0, gui, Map.of()));
+        when(texte.daten()).thenReturn(new Konfiguration.Daten(ZoneOffset.UTC, 0, gui, Map.of(), "2h"));
         when(texte.text(anyString(), any(TagResolver[].class))).thenReturn(Component.text("Menü"));
         when(plugin.texte()).thenReturn(texte);
         when(plugin.dienst()).thenReturn(mock(SperrDienst.class));
