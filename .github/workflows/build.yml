@@ -86,7 +86,7 @@ jobs:
           cat > release-notes.md <<'EOF'
           ItemLock sperrt Itemtypen serverweit für Events auf Paper-Servern.
 
-          **Downloads:** Genau eine passende JAR installieren: `paper` für Paper 26.1.2 (Java 25) oder `paper-1.21` für Paper 1.21.x ab 1.21.1 (Java 21+). PacketEvents ist eingebettet.
+          **Downloads:** Genau eine passende JAR installieren: `paper` für Paper 26.1.2 und 26.3 (Java 25) oder `paper-1.21` für Paper 1.21.x ab 1.21.1 (Java 21+). PacketEvents ist eingebettet.
 
           Das Quellarchiv und `SHA256SUMS.txt` gehören zu diesem Build. Vor Installation und Updates die Serverdaten sichern. Vorabversionen vor einem Event mit Minecraft-Client und den eingesetzten Plugins prüfen.
 

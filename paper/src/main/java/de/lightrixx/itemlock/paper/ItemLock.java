@@ -60,7 +60,7 @@ public final class ItemLock extends JavaPlugin {
             Objects.requireNonNull(getCommand("itemlock")).setTabCompleter(befehl);
             aktualisieren(true);
             getServer().getScheduler().runTaskTimer(this, () -> aktualisieren(false), 20, 20);
-            getSLF4JLogger().info("ItemLock {} aktiv; {} Sperren, PacketEvents 2.13.0 eingebettet.", getPluginMeta().getVersion(), dienst.aktiveSperren().size());
+            getSLF4JLogger().info("ItemLock {} aktiv; {} Sperren, PacketEvents 2.14.0 eingebettet.", getPluginMeta().getVersion(), dienst.aktiveSperren().size());
         } catch (IOException | RuntimeException | LinkageError e) {
             getSLF4JLogger().error("ItemLock konnte nicht starten. Es besteht kein vollständiger Item-Schutz; vor Spielbetrieb den Fehler beheben.", e);
             getServer().getPluginManager().disablePlugin(this);

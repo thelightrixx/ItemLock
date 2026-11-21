@@ -4,6 +4,7 @@ import os
 import runpy
 import shutil
 import tempfile
+import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,6 +64,12 @@ def check_jar(path, version, api):
                 raise ValueError(f"Falsche Metadaten in {path.name}: {expected}")
         if "${" in metadata:
             raise ValueError("Unaufgelöste Maven-Variable in plugin.yml")
+        expected_packets = ET.parse(ROOT / "pom.xml").findtext(
+            "m:properties/m:packetevents.version", namespaces={"m": "http://maven.apache.org/POM/4.0.0"})
+        for component in ("api", "spigot", "netty-common"):
+            entry = f"META-INF/packetevents_{component}_version.txt"
+            if entry not in names or archive.read(entry).decode("utf-8").strip() != expected_packets:
+                raise ValueError(f"Falsche oder fehlende PacketEvents-Version ({component}); erwartet: {expected_packets}")
         required = (
             "de/lightrixx/itemlock/paper/ItemLock.class",
             "de/lightrixx/itemlock/protocol/PaketDienst.class",

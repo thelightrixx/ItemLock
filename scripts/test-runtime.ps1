@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([ValidateSet('1.21', '26')][string[]]$Variants = @('1.21', '26'))
+param([ValidateSet('1.21', '26', '26.3')][string[]]$Variants = @('1.21', '26', '26.3'))
 $ErrorActionPreference = 'Stop'
 $ItemLockProjekt = Split-Path $PSScriptRoot -Parent
 $ItemLockWerkzeuge = [IO.Path]::GetFullPath((Join-Path $ItemLockProjekt '.tools'))
@@ -12,7 +12,7 @@ New-Item -ItemType Directory -Path $ItemLockKlassen -Force | Out-Null
 $ItemLockServerOrdner = @{}
 
 foreach ($ItemLockVariante in $Variants) {
-    $ItemLockName = if ($ItemLockVariante -eq '26') { 'runtime-26' } else { 'runtime-1.21' }
+    $ItemLockName = if ($ItemLockVariante -eq '26.3') { 'runtime-26.3' } elseif ($ItemLockVariante -eq '26') { 'runtime-26' } else { 'runtime-1.21' }
     $ItemLockServer = [IO.Path]::GetFullPath((Join-Path $ItemLockWerkzeuge $ItemLockName))
     if (!$ItemLockServer.StartsWith($ItemLockWerkzeuge + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'Testserver liegt außerhalb von .tools/.' }
     if ((Get-Item -LiteralPath $ItemLockServer).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Testserver darf kein Verzeichnislink sein.' }
@@ -45,7 +45,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Laufzeitprobe konnte nicht gepackt werden.' }
 
 foreach ($ItemLockVariante in $Variants) {
     $ItemLockServer = $ItemLockServerOrdner[$ItemLockVariante]
-    $ItemLockSuffix = if ($ItemLockVariante -eq '26') { 'paper' } else { 'paper-1.21' }
+    $ItemLockSuffix = if ($ItemLockVariante -eq '1.21') { 'paper-1.21' } else { 'paper' }
     $ItemLockJar = Join-Path $ItemLockProjekt "dist/ItemLock-$ItemLockVersion-$ItemLockSuffix.jar"
     Copy-Item -LiteralPath $ItemLockJar -Destination (Join-Path $ItemLockServer 'plugins/ItemLock.jar')
     Copy-Item -LiteralPath $ItemLockProbeJar -Destination (Join-Path $ItemLockServer 'plugins/ItemLockProbe.jar')

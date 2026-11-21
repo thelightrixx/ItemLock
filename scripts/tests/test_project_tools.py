@@ -7,6 +7,7 @@ import shutil
 import tempfile
 import unittest
 import warnings
+import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -67,6 +68,22 @@ class ProjectToolsTest(unittest.TestCase):
                 archive.writestr("plugin.yml", "two")
         with self.assertRaisesRegex(ValueError, "doppelte"):
             RELEASE["check_jar"](path, "v0.1.1-alpha", "1.21")
+
+    def test_outdated_or_missing_embedded_packetevents_is_rejected(self):
+        expected = ET.parse(ROOT / "pom.xml").findtext(
+            "m:properties/m:packetevents.version", namespaces={"m": "http://maven.apache.org/POM/4.0.0"})
+        for component in ("api", "spigot", "netty-common"):
+            for stale in ("2.13.0", None):
+                with self.subTest(component=component, embedded=stale):
+                    path = self.root / "outdated.jar"
+                    with zipfile.ZipFile(path, "w") as archive:
+                        archive.writestr("plugin.yml", "name: ItemLock\nversion: v0.1.1-alpha\napi-version: '1.21'\n")
+                        for name in ("api", "spigot", "netty-common"):
+                            value = stale if name == component else expected
+                            if value is not None:
+                                archive.writestr(f"META-INF/packetevents_{name}_version.txt", value)
+                    with self.assertRaisesRegex(ValueError, f"PacketEvents-Version \\({component}\\)"):
+                        RELEASE["check_jar"](path, "v0.1.1-alpha", "1.21")
 
     def test_broken_handbook_route_is_rejected(self):
         self.project()

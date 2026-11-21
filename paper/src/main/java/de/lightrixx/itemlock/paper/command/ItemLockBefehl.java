@@ -51,7 +51,7 @@ public final class ItemLockBefehl implements CommandExecutor, TabCompleter {
                 case "diagnostics" -> {
                     if (args.length != 1) { syntax(sender, "/itemlock diagnostics"); break; }
                     plugin.texte().senden(sender, "diagnostics", unparsed("version", plugin.getPluginMeta().getVersion()), unparsed("paper", plugin.getServer().getMinecraftVersion()),
-                            unparsed("anzahl", String.valueOf(plugin.dienst().aktiveSperren().size())), unparsed("warteschlange", String.valueOf(plugin.wartend())), unparsed("anzeige", "PacketEvents 2.13.0 (eingebettet)"));
+                            unparsed("anzahl", String.valueOf(plugin.dienst().aktiveSperren().size())), unparsed("warteschlange", String.valueOf(plugin.wartend())), unparsed("anzeige", "PacketEvents 2.14.0 (eingebettet)"));
                 }
                 default -> hilfe(sender);
             }

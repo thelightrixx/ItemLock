@@ -1,8 +1,8 @@
-# ItemLock v0.1.2-alpha
+# ItemLock v0.1.3-alpha
 
 Mit ItemLock sperrst du Gegenstände für ein Event auf deinem Paper-Server. Eine Sperre gilt für alle Exemplare des gewählten Itemtyps. Spieler sehen stattdessen einen grauen Platzhalter mit Namen, Anzahl, Grund und Freigabezeit; das Original und seine Daten bleiben erhalten.
 
-[Downloads v0.1.2-alpha](https://github.com/thelightrixx/ItemLock/releases/tag/v0.1.2-alpha) · [Online-Handbuch](https://thelightrixx.github.io/ItemLock/) · [Changelog](https://thelightrixx.github.io/ItemLock/#/changelog)
+[Downloads v0.1.3-alpha](https://github.com/thelightrixx/ItemLock/releases/tag/v0.1.3-alpha) · [Online-Handbuch](https://thelightrixx.github.io/ItemLock/) · [Changelog](https://thelightrixx.github.io/ItemLock/#/changelog)
 
 ## Handbuch
 
@@ -27,10 +27,10 @@ Mit `Strg+K`, `⌘+K` oder `/` durchsuchst du auch Konfigurationsschlüssel. Das
 
 | Server | JAR in dist/ | Laufzeit |
 | --- | --- | --- |
-| Paper 26.1.2 | `ItemLock-v0.1.2-alpha-paper.jar` | Java 25 |
-| Paper 1.21.x ab 1.21.1 | `ItemLock-v0.1.2-alpha-paper-1.21.jar` | Java 21 oder neuer |
+| Paper 26.1.2 und 26.3 | `ItemLock-v0.1.3-alpha-paper.jar` | Java 25 |
+| Paper 1.21.x ab 1.21.1 | `ItemLock-v0.1.3-alpha-paper-1.21.jar` | Java 21 oder neuer |
 
-Installiere **genau eine** passende Variante in `plugins/` und starte den Server normal. PacketEvents 2.13.0 ist eingebettet; ein separates Plugin und ein Resourcepack sind nicht nötig. Folia wird nicht unterstützt. Die lokalen Laufzeitproben verwenden Paper 1.21.1 und 26.1.2; andere Patchstände und zusätzliche Plugins benötigen eine eigene Integrationsprüfung.
+Installiere **genau eine** passende Variante in `plugins/` und starte den Server normal. PacketEvents 2.14.0 ist eingebettet; ein separates Plugin und ein Resourcepack sind nicht nötig. Folia wird nicht unterstützt. Die lokalen Laufzeitproben verwenden Paper 1.21.1, 26.1.2 und 26.3; andere Patchstände und zusätzliche Plugins benötigen eine eigene Integrationsprüfung.
 
 Vor Installation und Updates den Pluginordner, Welten und Spielerdaten sichern. Beim Start zeigt ein türkises IL-Banner Pluginname, Version, Autor und Serverplattform. Anschließend die Aktivierung im Serverlog und `/itemlock diagnostics` prüfen. Unter `plugins/ItemLock/` entstehen Konfiguration und Sperrspeicher.
 
@@ -97,9 +97,9 @@ Die Projektversion lässt sich mit `python scripts/set-version.py --increment pa
 
 ## Änderungen dieser Version
 
-ItemLock zeigt beim Start ein türkises IL-Konsolenbanner im Stil von PunishSystem. Es nennt Pluginname, aktuelle Version, Autor und Serverplattform und erscheint in beiden Paper-Varianten. Alle Details stehen im [Changelog](https://thelightrixx.github.io/ItemLock/#/changelog).
+Die eingebettete PacketEvents-Bibliothek wurde auf 2.14.0 aktualisiert. Damit startet ItemLock auch auf Paper 26.3; die bisherige Version 2.13.0 scheiterte dort beim Zugriff auf die native ItemStack-Klasse. Die lokale Laufzeitprobe prüft zusätzlich Paper 26.3 Build 249. Alle Details stehen im [Changelog](https://thelightrixx.github.io/ItemLock/#/changelog).
 
-Beim Update von v0.1.1-alpha die JAR bei gestopptem Server ersetzen. Konfiguration, Permissions und Sperrdaten bleiben kompatibel; es gibt keine neuen Pflichtfelder und keine Datenmigration.
+Beim Update von v0.1.1-alpha oder v0.1.2-alpha die JAR bei gestopptem Server ersetzen. Konfiguration, Permissions und Sperrdaten bleiben kompatibel; es gibt keine neuen Pflichtfelder und keine Datenmigration. Ein zusätzlich installiertes PacketEvents ersetzt die eingebettete Kopie nicht.
 
 ## Lizenz
 
