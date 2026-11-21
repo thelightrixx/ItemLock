@@ -9,6 +9,7 @@ import de.lightrixx.itemlock.paper.gui.*;
 import de.lightrixx.itemlock.paper.protection.*;
 import de.lightrixx.itemlock.paper.storage.*;
 import de.lightrixx.itemlock.service.*;
+import de.lightrixx.itemlock.util.StartBanner;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
 import java.io.IOException;
@@ -39,6 +40,9 @@ public final class ItemLock extends JavaPlugin {
 
     @Override public void onEnable() {
         try {
+            for (String zeile : StartBanner.zeilen(getPluginMeta().getVersion(), getServer().getName())) {
+                getSLF4JLogger().info(zeile);
+            }
             if (!paketeGeladen) throw new IllegalStateException("Die eingebettete Paketbibliothek wurde nicht geladen.");
             texte = new Texte(Konfiguration.laden(this));
             dienst = new SperrDienst(new YamlSperrSpeicher(getDataFolder().toPath().resolve("sperren.yml")), uhr);
