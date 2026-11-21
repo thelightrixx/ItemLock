@@ -1,0 +1,5 @@
+# Ortszeiten ohne UTC-Offset beziehen sich auf diese Zone.
+# Eine Uhrzeit ohne Datum gilt heute; vergangene Zeiten werden abgewiesen.
+zeitzone: Europe/Berlin
+# Mindestabstand zwischen Sperrhinweisen desselben Spielers, in Millisekunden.
+hinweis-abstand-ms: 1000

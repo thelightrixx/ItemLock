@@ -1,0 +1,28 @@
+# Das Originalitem bleibt erhalten. Dieses Material wird als Sperrsymbol angezeigt.
+platzhalter: GRAY_STAINED_GLASS_PANE
+# Menütitel und Beschreibungstexte stehen in messages.yml. Plätze beginnen bei 0.
+seiten:
+  zeilen: 6
+  vorherige: 45
+  zurueck: 49
+  naechste: 53
+haupt:
+  katalog: 11
+  aktiv: 13
+  hand: 15
+editor:
+  item: 13
+  zeit: 28
+  grund: 30
+  bestaetigen: 32
+  entfernen: 34
+  zurueck: 40
+# Diese Schaltflächen belegen freie Plätze im fünfzeiligen Sperreditor.
+# Jede Zeitangabe ist zusätzlich frei im Menü und per Befehl eingebbar.
+dauern:
+  - {wert: '15m', slot: 19}
+  - {wert: '30m', slot: 20}
+  - {wert: '1h', slot: 21}
+  - {wert: '2h', slot: 22}
+  - {wert: '1d', slot: 23}
+  - {wert: 'perm', slot: 24}

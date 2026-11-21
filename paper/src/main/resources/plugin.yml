@@ -1,0 +1,37 @@
+name: ItemLock
+version: ${project.version}
+main: de.lightrixx.itemlock.paper.ItemLock
+api-version: '${api.version}'
+folia-supported: false
+description: Serverweite zeitweise Item-Sperren für Events.
+authors: [Lightrixx]
+softdepend: [ProtocolLib, ProtocolSupport, ViaVersion, ViaBackwards, ViaRewind, Geyser-Spigot]
+commands:
+  itemlock:
+    description: Item-Sperren anzeigen und verwalten.
+    usage: /itemlock help
+    aliases: [il]
+permissions:
+  itemlock.view:
+    description: Aktive Sperren anzeigen.
+    default: true
+  itemlock.admin:
+    description: Item-Sperren verwalten; enthält keinen Bypass.
+    default: op
+    children:
+      itemlock.view: true
+      itemlock.manage: true
+      itemlock.reload: true
+      itemlock.diagnostics: true
+  itemlock.manage:
+    description: Menü verwenden und Sperren ändern.
+    default: op
+  itemlock.reload:
+    description: Konfigurationen gemeinsam neu laden.
+    default: op
+  itemlock.diagnostics:
+    description: Betriebszustand prüfen.
+    default: op
+  itemlock.bypass:
+    description: Item-Sperren ausdrücklich umgehen; gilt nicht für Automaten.
+    default: false
