@@ -13,7 +13,9 @@ Installiere genau eine Variante. Die Paketbibliothek ist enthalten; ein separate
 
 Nach dem Start hilft `/itemlock diagnostics` bei der Prüfung. Die [Installation](docs/index.html#/installation) erklärt auch die SHA-256-Prüfsummen. Teste ItemLock vor dem Event mit den tatsächlich eingesetzten Clients und Plugins, besonders bei Protokollübersetzern oder anderen Inventarplugins.
 
-## Eine Sperre setzen
+## Benutzen
+
+### Eine Sperre setzen
 
 Halte das Item in der Haupthand und führe als Verwalter aus:
 
@@ -27,7 +29,7 @@ Ohne Zeitangabe gilt `standard-dauer` aus `config/general.yml`, standardmäßig 
 
 Sperrdaten, Ausrüstungssicherungen und Konfiguration im Ordner `plugins/ItemLock/` gemeinsam sichern. Die [Betriebsanleitung](docs/index.html#/betrieb) erklärt, was vor einem Update und einer Wiederherstellung zu beachten ist.
 
-## Eventregeln wiederverwenden
+### Eventregeln wiederverwenden
 
 `config/presets.yml` fasst mehrere Itemtypen zu einer Vorlage zusammen. Zum Beispiel:
 
@@ -41,24 +43,34 @@ Erst `confirm` übernimmt das ganze Paket. Die Vorschau gilt 60 Sekunden und nur
 
 Schreibänderungen werden vor dem Ersetzen gegen die Lesegrenze von 2 MiB je YAML-Datei geprüft. Eine zu große Änderung lässt den bisherigen Stand und seine Sicherung erhalten.
 
-## Updates
+## Betrieb und Updates
 
 `/itemlock update check` prüft auf eine neue stabile Version; `status` zeigt den Stand. Mit `/itemlock update apply confirm` wird die geprüfte JAR für den nächsten normalen Serverstart in Papers Update-Ordner gelegt. Die laufende JAR und die installierte Plattformvariante bleiben erhalten. Nötiges Recht: `itemlock.admin.update` (Standard: OP).
 
 Automatische Prüfungen und Update-Texte stehen in `config/updates.yml`. Diese Datei separat mit `/itemlock update reload` neu laden. Der [Updateablauf im Handbuch](docs/index.html#/betrieb/plugin-updates) beschreibt Prüfung, Ordner und Fehlerfälle.
 
-Beim Start erscheint ein blaues Banner mit Pluginversion und Plattform.
+<!-- SHARED:readme-update-note -->
+Lies vor einem Update den [Changelog](docs/index.html#/changelog). [Speicherung und Sicherungen](docs/index.html#/speicher) nennt die zusammengehörigen Daten; [Betrieb und Updates](docs/index.html#/betrieb) beschreibt Vorbereitung, Neustart und Wiederherstellung.
+<!-- /SHARED:readme-update-note -->
 
 ## Nachlesen
 
-Im [Handbuch](https://thelightrixx.github.io/ItemLock/) stehen [erste Schritte](docs/index.html#/schnellstart), [Befehle](docs/index.html#/befehle), [Rechte](docs/index.html#/rechte) und [Konfiguration](docs/index.html#/config-uebersicht). `docs/index.html` lässt sich auch ohne Internet öffnen.
+Das [Online-Handbuch](https://thelightrixx.github.io/ItemLock/) enthält dieselben Inhalte wie die lokale Datei.
+
+<!-- SHARED:readme-help -->
+Die lokale Datei [docs/index.html](docs/index.html) enthält Inhalte, Suche, Schriften und Beispiele. Sie funktioniert offline und lässt sich über den Browser drucken. Downloads und externe Referenzen brauchen eine Internetverbindung.
+
+Direkt zu [Installation](docs/index.html#/installation), [Schnellstart](docs/index.html#/schnellstart), [Befehlen](docs/index.html#/befehle), [Berechtigungen](docs/index.html#/rechte), [Konfiguration](docs/index.html#/config-uebersicht), [Fehlerbehebung](docs/index.html#/fehlerbehebung) und [Entwicklung](docs/index.html#/projektstandard).
+<!-- /SHARED:readme-help -->
 
 ## Download und eigener Build
 
 Im [Release v0.3.1](https://github.com/thelightrixx/ItemLock/releases/tag/v0.3.1) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
 
+<!-- SHARED:readme-build -->
 Zum Bauen brauchst du JDK 25 oder neuer und Python ab 3.10. Unter Windows führt `build_all_jars.bat nobump ci` alle Prüfungen aus und stellt die Ergebnisse in `dist/` bereit. Maven wird gefunden oder als Version 3.9.11 heruntergeladen. Die [Entwicklungsanleitung](docs/index.html#/projektstandard) beschreibt auch den Build unter Linux und macOS. Ein Build erhöht keine Versionsnummer.
+<!-- /SHARED:readme-build -->
 
 ## Lizenz
 
-Plugin und Quellcode: [GPL-3.0](LICENSE). Hinweise zu den eingebetteten Bibliotheken stehen in [THIRD_PARTY.md](THIRD_PARTY.md). Die Lizenzhinweise der Handbuchschriften liegen unter [docs/licenses/](docs/licenses/).
+Plugin und Quellcode: [GPL-3.0](LICENSE). Hinweise zu den eingebetteten Bibliotheken stehen in [THIRD_PARTY.md](THIRD_PARTY.md). Die Lizenzhinweise der Handbuchschriften liegen unter [docs/licenses/](docs/licenses/). Die vollständigen Texte sind im [Handbuch](docs/index.html#/lizenz) auch offline enthalten.

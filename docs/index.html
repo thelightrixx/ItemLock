@@ -29,7 +29,7 @@ SOFTWARE.
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ItemLock Handbuch</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2028%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20rx%3D%227%22%20fill%3D%22%232563b3%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%2212%22%20width%3D%2216%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%2012V9a5%205%200%200%201%2010%200v3M14%2017v3%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2217%22%20r%3D%221%22%20fill%3D%22white%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<meta name="description" content="Serverweite zeitweise Item-Sperren fuer Events mit grauen Platzhaltern und Verwaltung. Deutsches Offline-Handbuch.">
+<meta name="description" content="ItemLock sperrt ausgewählte Itemtypen für dein Event. Hier erfährst du, wie du eine Sperre setzt, ihre Wirkung prüfst und die Originalitems sicher erhältst. Deutsches Offline-Handbuch.">
 <script>
 (function(){try{var t=localStorage.getItem(document.documentElement.getAttribute('data-project') + '-theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.setAttribute('data-pref',t);}catch(e){}})();
 </script>
@@ -324,6 +324,7 @@ details>div{padding:14px 18px 2px}
 .hero-art .bs-chat i{font-style:normal;color:#7a7a7a}
 .hero-art .bs-chat em{font-style:normal;color:#ff5555}
 .hero-art .bs-chat b{font-weight:400;color:#fff}
+.hero-art .project-emblem{display:block;width:112px;height:112px;margin:16px auto}
 @container (min-width:560px){
   .hero{grid-template-columns:minmax(0,1fr) 244px;gap:28px}
 }
@@ -581,45 +582,100 @@ details>div{padding:14px 18px 2px}
 
 <!-- =============================== START =============================== -->
 
-<section class="page" id="ueberblick" data-title="Überblick und Wegweiser" data-group="Start" data-id="ueberblick">
+<section class="page" data-id="ueberblick" data-anchor-aliases="so-benutzt-du-das-handbuch:navigation-und-suche umfang-und-grenzen:funktionen" data-group="Start" data-title="Überblick und Wegweiser">
 <h1>ItemLock Handbuch</h1>
 <p class="lead">ItemLock sperrt ausgewählte Itemtypen für dein Event. Hier erfährst du, wie du eine Sperre setzt, ihre Wirkung prüfst und die Originalitems sicher erhältst.</p>
-<div class="hero"><div class="hero-copy"><p>Eine Regel gilt für alle Exemplare eines Itemtyps, in allen Welten und Spielmodi des Servers.</p><p>Spieler sehen ein graues Sperrsymbol mit Originalname, Grund und Freigabezeit. Das Original bleibt erhalten.</p><div class="hero-actions"><a class="hero-action primary" href="#/installation">Installation starten</a><a class="hero-action" href="#/schnellstart">Eine Sperre setzen</a></div></div><div class="hero-art" role="img" aria-label="Ein Paper-Server verwaltet die Sperrliste: Inventare zeigen graue Platzhalter, Originalitems bleiben erhalten.">
-  <svg class="network-plan" viewbox="0 0 256 188" aria-hidden="true">
+<div class="hero"><div class="hero-copy"><p>Eine Regel gilt für alle Exemplare eines Itemtyps, in allen Welten und Spielmodi des Servers.</p><p>Spieler sehen ein graues Sperrsymbol mit Originalname, Grund und Freigabezeit. Das Original bleibt erhalten.</p><div class="hero-actions"><a class="hero-action primary" href="#/installation">Installation starten</a><a class="hero-action" href="#/schnellstart">Erste Schritte</a></div></div><div class="hero-art" role="img" aria-label="Ein Paper-Server verwaltet die Sperrliste: Inventare zeigen graue Platzhalter, Originalitems bleiben erhalten.">
+  <svg class="network-plan" viewBox="0 0 256 188" aria-hidden="true">
     <path d="M128 71v29M55 100h146M55 100v16M201 100v16" stroke="#a4a4a4" stroke-width="2" fill="none"></path>
-    <rect x="48" y="4" width="160" height="66" rx="8" fill="#17363a" stroke="#67dce6"></rect>
+    <rect x="48" y="4" width="160" height="66" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"></rect>
     <rect x="4" y="117" width="102" height="66" rx="8" fill="#22272d" stroke="#77818c"></rect>
     <rect x="150" y="117" width="102" height="66" rx="8" fill="#22272d" stroke="#77818c"></rect>
     <g text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#fff">
-      <text x="128" y="31" font-weight="600">Paper-Server</text><text x="128" y="53" fill="#9ce7ed">Item-Sperrliste</text>
+      <text x="128" y="31" font-weight="600">Paper-Server</text><text x="128" y="53" fill="var(--accent-ink)">Item-Sperrliste</text>
       <text x="55" y="144" font-weight="600">Inventar</text><text x="55" y="166" fill="#c6ccd3">Platzhalter</text>
       <text x="201" y="144" font-weight="600">Originale</text><text x="201" y="166" fill="#c6ccd3">Erhalten</text>
     </g>
   </svg>
   <div class="bs-chat"><em>Eine Regel für jeden Itemtyp.</em><br><b>Alle Welten des Paper-Servers.</b></div>
 </div></div>
-<p class="doc-meta">Handbuchstand: <time datetime="2026-11-28">28.11.2026</time> · v0.3.1 · lokal und offline nutzbar</p>
+<p class="doc-meta">Handbuchstand: <time datetime="2026-11-28">28.11.2026</time> · v0.3.1 · Paper/Purpur</p>
+<!-- SHARED:overview-cards -->
 <h2 data-anchor="was-moechtest-du-tun">Was möchtest du tun?</h2>
 <div class="cards">
-<a class="card" href="#/installation"><b>Zum ersten Mal einrichten</b><span>Passende JAR auswählen, installieren und die Aktivierung prüfen.</span></a>
-<a class="card" href="#/menue"><b>Eine Eventregel verwalten</b><span>Itemtyp, Zeit und Grund im Inventarmenü bearbeiten.</span></a>
-<a class="card" href="#/befehle"><b>Einen Befehl nachschlagen</b><span>Syntax, deutsche Aliase, Rechte und Beispiele finden.</span></a>
-<a class="card" href="#/config-uebersicht"><b>Eine Einstellung ändern</b><span>Die richtige Datei und ihre zulässigen Werte finden.</span></a>
-<a class="card" href="#/betrieb"><b>Aktualisieren oder sichern</b><span>Eine bestehende Installation und ihre Originalitems erhalten.</span></a>
-<a class="card" href="#/fehlerbehebung"><b>Ein Problem untersuchen</b><span>Symptom, Ursache und nächste Prüfung zuordnen.</span></a>
+  <a class="card" href="#/installation"><b>Zum ersten Mal einrichten</b><span>Voraussetzungen, passende JARs und den ersten Start prüfen.</span></a>
+  <a class="card" href="#/schnellstart"><b>Die ersten Schritte machen</b><span>Ein Beispiel durchspielen und das Ergebnis im Spiel prüfen.</span></a>
+  <a class="card" href="#/befehle"><b>Einen Befehl nachschlagen</b><span>Syntax, Rechte, Aliase und Beispiele finden.</span></a>
+  <a class="card" href="#/config-uebersicht"><b>Eine Einstellung ändern</b><span>Die zuständige Datei und die richtige Übernahme der Änderung finden.</span></a>
+  <a class="card" href="#/betrieb"><b>Aktualisieren oder sichern</b><span>Updates vorbereiten, Daten sichern und einen Stand wiederherstellen.</span></a>
+  <a class="card" href="#/fehlerbehebung"><b>Ein Problem lösen</b><span>Symptome eingrenzen und die passende Prüfung durchführen.</span></a>
 </div>
-<h2 data-anchor="so-benutzt-du-das-handbuch">So benutzt du das Handbuch</h2><p>Wähle links ein Thema. Das Inhaltsverzeichnis rechts führt zu den Abschnitten der geöffneten Seite; auf kleinen Bildschirmen findest du die Navigation hinter der Menütaste.</p><p>Mit <kbd>Strg</kbd> + <kbd>K</kbd>, <kbd>⌘</kbd> + <kbd>K</kbd> oder <kbd>/</kbd> öffnest du die Suche. Sie findet auch Befehle, Rechte und Konfigurationsschlüssel. <kbd>Esc</kbd> schließt sie wieder. Über das <code>#</code> neben einer Überschrift kannst du direkt auf einen Abschnitt verlinken.</p><h2 data-anchor="umfang-und-grenzen">Umfang und Grenzen</h2><p>Eine Sperre gilt auf einem Paper-Server und dort in allen Welten. Mehrere Server teilen ihre Sperrlisten nicht. Eine Datenbank, Velocity, ein separates PacketEvents-Plugin und ein Resourcepack brauchst du dafür nicht.</p><div class="callout"><div><span class="ttl">Vor dem Event prüfen</span><p>Teste ItemLock vor einem Event mit einem Minecraft-Client und den Plugins, die du auf deinem Server verwendest. Was bereits geprüft wurde, steht unter <a href="#/entwickeln/pruefumfang">Bauen und Prüfen</a>.</p></div></div><h2 data-anchor="offline">Offline lesen und drucken</h2><p>Du kannst <code>docs/index.html</code> direkt im Browser öffnen. Suche, Schriften und Beispiele funktionieren auch ohne Internetverbindung. Der Farbschalter in der Kopfzeile wechselt zwischen Hell und Dunkel.</p><p>Beim Drucken wird das gesamte Handbuch ausgegeben. Die Konfigurationsdateien werden dafür aufgeklappt und aktive Filter vorübergehend aufgehoben. Über den Druckdialog kannst du es auch als PDF speichern.</p></section>
+<!-- /SHARED:overview-cards -->
+<!-- SHARED:navigation-help -->
+<h2 data-anchor="navigation-und-suche">Navigation und Suche</h2>
+<p>Links stehen die Themen nach Aufgaben. Öffne eine Gruppe, um ihre Kapitel zu sehen. Rechts findest du die Abschnitte der aktuellen Seite; auf schmalen Bildschirmen stehen sie unter der Einleitung. Die Menütaste öffnet dort die Navigation.</p>
+<p>Mit <kbd>Strg</kbd> + <kbd>K</kbd>, auf macOS <kbd>⌘</kbd> + <kbd>K</kbd>, oder <kbd>/</kbd> öffnest du die Suche. Sie findet auch Befehle, Berechtigungen und Konfigurationsschlüssel. <kbd>Esc</kbd> schließt sie. Das <code>#</code> an einer Überschrift verlinkt direkt auf den Abschnitt.</p>
+<p>Die <a href="#/befehle">Befehlsreferenz</a> und der <a href="#/changelog">Changelog</a> haben eigene Filter. Der Farbschalter in der Kopfzeile wechselt zwischen System, Hell und Dunkel.</p>
+<!-- /SHARED:navigation-help -->
+<h2 data-anchor="funktionen">Was ItemLock kann</h2>
+<ul>
+  <li><strong>Eventregeln:</strong> <a href="#/schutz">Itemtypen in allen Welten und Spielmodi eines Servers vorübergehend sperren.</a></li>
+  <li><strong>Originalitems:</strong> <a href="#/ausruestung">Sperrsymbole anzeigen und angelegte Ausrüstung bis zur Freigabe sichern.</a></li>
+  <li><strong>Verwaltung:</strong> <a href="#/menue">Einzelsperren und Eventvorlagen per Befehl oder Inventarmenü verwalten.</a></li>
+</ul>
+<!-- SHARED:wayfinder -->
+<h2 data-anchor="wo-finde-ich-was">Wo finde ich was?</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Aufgabe</th><th scope="col">Einstieg</th></tr></thead>
+  <tbody>
+    <tr><td>Einrichten</td><td><a href="#/installation">Installation</a> und <a href="#/schnellstart">Schnellstart</a>.</td></tr>
+    <tr><td>Nachschlagen</td><td><a href="#/befehle">Befehlsreferenz</a>, <a href="#/rechte">Berechtigungen</a> und <a href="#/config-uebersicht">Dateien und Zuständigkeiten</a>.</td></tr>
+    <tr><td>Betreiben</td><td><a href="#/speicher">Speicherung und Sicherungen</a>, <a href="#/betrieb">Betrieb und Updates</a> und <a href="#/changelog">Changelog</a>.</td></tr>
+    <tr><td>Hilfe finden</td><td><a href="#/fehlerbehebung">Fehlerbehebung</a> und <a href="#/faq">häufige Fragen</a>.</td></tr>
+    <tr><td>Am Projekt arbeiten</td><td><a href="#/projektstandard">Entwicklung</a> und <a href="#/lizenz">Lizenzen</a>.</td></tr>
+  </tbody>
+</table></div>
+<h2 data-anchor="einstieg-nach-aufgabe">Einstieg nach Aufgabe</h2>
+<ul>
+  <li><strong>Administration:</strong> <a href="#/installation">installieren und prüfen</a> → <a href="#/rechte">Rechte vergeben</a> → <a href="#/config-uebersicht">Einstellungen pflegen</a> → <a href="#/betrieb">Updates und Sicherungen vorbereiten</a>.</li>
+  <li><strong>Benutzung:</strong> <a href="#/schnellstart">ein Beispiel durchspielen</a> → <a href="#/befehle">Befehle nachschlagen</a> → <a href="#/faq">offene Fragen klären</a>.</li>
+</ul>
+<!-- /SHARED:wayfinder -->
+<!-- SHARED:offline-help -->
+<h2 data-anchor="offline">Offline lesen und drucken</h2>
+<p>Öffne <code>docs/index.html</code> direkt im Browser. Inhalte, Suche, Schriften und interaktive Beispiele sind in der Datei enthalten und funktionieren ohne Server oder Internet. Beispiele führen keine Befehle auf deinem Server aus. Downloads, GitHub und externe Referenzen benötigen eine Verbindung.</p>
+<p>Die Druckfunktion des Browsers gibt das ganze Handbuch aus, öffnet Detailabschnitte und hebt aktive Befehls- und Changelogfilter für den Druck auf. Über den Druckdialog kannst du das Handbuch als PDF speichern. Die Filtereinstellungen werden nach dem Druck wiederhergestellt.</p>
+<!-- /SHARED:offline-help -->
+</section>
 
 <section class="page" id="installation" data-title="Installation" data-group="Start" data-id="installation">
-<h1>Installation und Voraussetzungen</h1><div class="callout note"><p>Wähle genau eine JAR: <code>paper-1.21</code> für Paper ab 1.21.1 mit Java 21 oder <code>paper</code> für Paper/Purpur 26.1 mit Java 25. Beide enthalten die Paketbibliothek bereits.</p></div>
+<h1>Installation</h1><div class="callout note"><p>Wähle genau eine JAR: <code>paper-1.21</code> für Paper ab 1.21.1 mit Java 21 oder <code>paper</code> für Paper/Purpur 26.1 mit Java 25. Beide enthalten die Paketbibliothek bereits.</p></div>
 <p class="lead">Wähle genau eine Variante für deinen Server. Beide JARs enthalten dieselbe ItemLock-Funktionalität und ihre eingebettete Paketbibliothek.</p>
-<h2 data-anchor="passende-jar-auswaehlen">Passende JAR auswählen</h2><p>Alle Downloads stehen im <a href="https://github.com/thelightrixx/ItemLock/releases/tag/v0.3.1">GitHub Release v0.3.1</a> bereit. Lege die passende JAR und die Prüfsummenliste für die folgenden Prüfbeispiele in einen Ordner <code>dist/</code>.</p><div class="tbl"><table><thead><tr><th scope="col">Serverreihe</th><th scope="col">JAR im Release</th><th scope="col">Java</th></tr></thead><tbody><tr><td>Paper/Purpur 26.1 und kompatible neuere Stände</td><td><a href="https://github.com/thelightrixx/ItemLock/releases/download/v0.3.1/ItemLock-v0.3.1-paper.jar"><code>ItemLock-v0.3.1-paper.jar</code></a></td><td>25</td></tr><tr><td>Paper 1.21.x ab 1.21.1</td><td><a href="https://github.com/thelightrixx/ItemLock/releases/download/v0.3.1/ItemLock-v0.3.1-paper-1.21.jar"><code>ItemLock-v0.3.1-paper-1.21.jar</code></a></td><td>21 oder neuer</td></tr></tbody></table></div><p>Die lokalen Laufzeitproben verwenden Paper 1.21.1, 26.1.2 und 26.3 (Build 249). Andere Patchstände und zusätzliche Serverplugins brauchen eine eigene Integrationsprüfung. Folia wird nicht unterstützt.</p><h2 data-anchor="installieren">Installieren</h2><ol><li>Server einschließlich Welten und Spielerdaten sichern und stoppen.</li><li>Genau eine passende ItemLock-JAR in <code>plugins/</code> legen. Bei einem Update die vorherige ItemLock-JAR ersetzen.</li><li>Den Server normal starten. Unter <code>plugins/ItemLock/</code> entstehen drei Konfigurationsdateien und der Sperrspeicher.</li><li>Im Serverlog auf die erfolgreiche Aktivierung von ItemLock achten und <code>/itemlock diagnostics</code> ausführen.</li><li>Eine Testsperre mit einem Account ohne Bypass setzen und anschließend wieder aufheben.</li></ol><div class="callout warn"><div><span class="ttl">Startfehler zuerst beheben</span><p>Kann ItemLock seine Konfiguration, Sperrdaten oder Paketbibliothek nicht laden, deaktiviert es sich. Dann besteht kein vollständiger Item-Schutz. Die Diagnose im Serverlog vor der Eventfreigabe bearbeiten.</p></div></div><h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2><p>Die Datei <a href="https://github.com/thelightrixx/ItemLock/releases/download/v0.3.1/SHA256SUMS.txt"><code>dist/SHA256SUMS.txt</code></a> enthält die SHA-256-Werte beider JARs und des Quellarchivs. Vergleiche den Hash mit dem Eintrag des genauen Dateinamens.</p><pre data-lang="shell">Get-FileHash -Algorithm SHA256 -LiteralPath ".\dist\ItemLock-v0.3.1-paper.jar"</pre><pre data-lang="shell">cd dist
-sha256sum -c SHA256SUMS.txt</pre><pre data-lang="shell">cd dist
-shasum -a 256 -c SHA256SUMS.txt</pre><p>Prüfsummen erkennen abweichende Dateien; ihre Vertrauenswürdigkeit hängt von der Quelle der Prüfsummenliste ab.</p><h2 data-anchor="erste-berechtigungen">Erste Berechtigungen</h2><p>Normale Spieler können Sperren sehen. OPs dürfen sie standardmäßig verwalten. Das Verwaltungsrecht enthält keinen Bypass. Für eine Rollenverwaltung stehen <a href="#/rechte">separate Permissions</a> zur Verfügung.</p>
+<h2 data-anchor="passende-jar-auswaehlen">Passende JAR auswählen</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Server</th><th scope="col">Java</th><th scope="col">JAR</th></tr></thead>
+  <tbody>
+    <tr><td>Paper 1.21.x ab 1.21.1</td><td>21</td><td><a href="https://github.com/thelightrixx/ItemLock/releases/download/v0.3.1/ItemLock-v0.3.1-paper-1.21.jar"><code>ItemLock-v0.3.1-paper-1.21.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/ItemLock/releases/download/v0.3.1/ItemLock-v0.3.1-paper.jar"><code>ItemLock-v0.3.1-paper.jar</code></a></td></tr>
+  </tbody>
+</table></div><p>Alle Downloads stehen im <a href="https://github.com/thelightrixx/ItemLock/releases/tag/v0.3.1">GitHub Release v0.3.1</a> bereit. Lege die passende JAR und die Prüfsummenliste für die folgenden Prüfbeispiele in einen Ordner <code>dist/</code>.</p><p>Die lokalen Laufzeitproben verwenden Paper 1.21.1, 26.1.2 und 26.3 (Build 249). Andere Patchstände und zusätzliche Serverplugins brauchen eine eigene Integrationsprüfung. Folia wird nicht unterstützt.</p><h2 data-anchor="installieren">Installieren</h2><ol><li>Server einschließlich Welten und Spielerdaten sichern und stoppen.</li><li>Genau eine passende ItemLock-JAR in <code>plugins/</code> legen. Bei einem Update die vorherige ItemLock-JAR ersetzen.</li><li>Den Server normal starten. Unter <code>plugins/ItemLock/</code> entstehen Konfigurationsdateien und der Sperrspeicher.</li><li>Im Serverlog auf die erfolgreiche Aktivierung von ItemLock achten und <code>/itemlock diagnostics</code> ausführen.</li><li>Eine Testsperre mit einem Account ohne Bypass setzen und anschließend wieder aufheben.</li></ol><div class="callout warn"><div><span class="ttl">Startfehler zuerst beheben</span><p>Kann ItemLock seine Konfiguration, Sperrdaten oder Paketbibliothek nicht laden, deaktiviert es sich. Dann besteht kein vollständiger Item-Schutz. Die Diagnose im Serverlog vor der Eventfreigabe bearbeiten.</p></div></div><h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2>
+<p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/ItemLock/releases/download/v0.3.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
+<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>ItemLock-v0.3.1-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
+<h3 data-anchor="windows-powershell">Windows PowerShell</h3>
+<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\ItemLock-v0.3.1-paper.jar
+Get-Content -LiteralPath .\SHA256SUMS.txt</pre>
+<h3 data-anchor="linux">Linux</h3>
+<pre data-lang="shell">sha256sum ItemLock-v0.3.1-paper.jar
+cat SHA256SUMS.txt</pre>
+<h3 data-anchor="macos">macOS</h3>
+<pre data-lang="shell">shasum -a 256 ItemLock-v0.3.1-paper.jar
+cat SHA256SUMS.txt</pre>
+<p>Installiere die Datei erst, wenn ihr Hash genau übereinstimmt. Prüfsummen erkennen abweichende Dateien; die Liste muss aus derselben vertrauenswürdigen Release-Quelle stammen.</p>
+<h2 data-anchor="erste-berechtigungen">Erste Berechtigungen</h2><p>Normale Spieler können Sperren sehen. OPs dürfen sie standardmäßig verwalten. Das Verwaltungsrecht enthält keinen Bypass. Für eine Rollenverwaltung stehen <a href="#/rechte">separate Berechtigungen</a> zur Verfügung.</p>
 </section>
 
 <section class="page" id="schnellstart" data-title="Schnellstart" data-group="Start" data-id="schnellstart">
-<h1>Die erste Eventregel</h1>
+<h1>Schnellstart</h1>
 <p class="lead">Das Beispiel sperrt Maces für zwei Stunden. Prüfe es mit einem Spieler ohne <code>itemlock.bypass</code>.</p>
 <h2 data-anchor="setzen-pruefen-und-freigeben">Setzen, prüfen und freigeben</h2><p>Führe die folgenden Befehle nacheinander als Verwalter im Spiel oder in der Serverkonsole aus:</p><pre data-lang="cmd">/itemlock lock mace 2h Event ohne Mace
 /itemlock info mace
@@ -637,15 +693,45 @@ shasum -a 256 -c SHA256SUMS.txt</pre><p>Prüfsummen erkennen abweichende Dateien
 /itemlock preset confirm</pre><p>Prüfe die Vorschau: Sie nennt die tatsächlich betroffenen Typen und die Endzeit. <code>apply</code> ersetzt vorhandene Sperren dieser Typen. <code>release</code> hebt die aktuell aktiven Sperren der Vorlage auf, auch wenn sie zuvor einzeln angelegt wurden. Für beide Vorgänge ist eine Bestätigung nötig.</p><p>Ändert ein anderer Verwalter einen betroffenen Typ vor der Speicherung, wird das ganze Paket abgewiesen. Dasselbe gilt bei Schreibfehlern oder abgelaufenen Endzeiten. Eine geänderte Vorlage verlangt eine neue Vorschau.</p>
 </section>
 
-<section class="page" id="menue" data-title="Inventarmenü" data-group="Verwaltung" data-id="menue">
+<section class="page" id="menue" data-title="Inventarmenü" data-group="Bedienung" data-id="menue">
 <h1>Sperren im Inventarmenü</h1>
 <p class="lead">Im Menü wählst du den Itemtyp, legst Dauer und Grund fest und speicherst die Regel. Dafür brauchst du <code>itemlock.manage</code>.</p>
 <h2 data-anchor="item-auswaehlen">Item auswählen</h2><ol><li>Öffne mit <code>/itemlock menu</code> das Hauptmenü.</li><li>Wähle <strong>Itemtyp auswählen</strong> für den Katalog, <strong>Aktive Sperren</strong> für eine vorhandene Regel oder <strong>Item aus der Hand auswählen</strong>.</li><li>Klicke im Katalog auf den gewünschten Gegenstand. Mit den Pfeilen wechselst du die Seite; die Tür führt zurück.</li></ol><p>Bei vielen Einträgen kannst du den Katalog vorfiltern, zum Beispiel mit <code>/itemlock menu elytra</code>. Gesucht wird nach dem technischen Itemnamen; die Namen der Icons übersetzt dein Minecraft-Client.</p><h2 data-anchor="dauer-und-grund-bearbeiten">Dauer und Grund bearbeiten</h2><p>Wähle im Editor eine der vorgegebenen Dauern. Für eine andere Dauer oder eine feste Uhrzeit klicke auf <strong>Eigene Dauer oder Endzeit</strong> und schreibe den Wert in den Chat. Den Grund bearbeitest du auf die gleiche Weise über <strong>Grund eingeben</strong>.</p><div class="tbl"><table><thead><tr><th scope="col">Eingabe</th><th scope="col">Was passiert?</th></tr></thead><tbody><tr><td><code>30m</code>, <code>20:00</code>, ein Datum oder <code>perm</code></td><td>Übernimmt die Dauer oder Endzeit in den Entwurf.</td></tr><tr><td><code>cancel</code></td><td>Bricht die Chat-Eingabe ab und öffnet den Entwurf wieder.</td></tr><tr><td><code>-</code> als Grund</td><td>Entfernt den bisherigen Grund.</td></tr></tbody></table></div><p>Die Eingabe ist nicht öffentlich sichtbar. Sie läuft nach 120 Sekunden ab; öffnest du vorher ein anderes ItemLock-Menü, wird sie verworfen. Ein Grund darf bis zu 256 Zeichen lang sein und keine Steuerzeichen enthalten.</p><p>Erst mit <strong>Sperre speichern</strong> wird der Entwurf serverweit aktiv.</p><h2 data-anchor="freigeben">Freigeben</h2><p>Öffne die bestehende Regel und klicke auf <strong>Sperre aufheben</strong>. Im nächsten Fenster bestätigst du mit <strong>Jetzt freigeben</strong>. Per Befehl geht es direkt: <code>/itemlock unlock mace</code> hebt die Sperre ohne Rückfrage auf.</p><h2 data-anchor="wenn-mehrere-personen-verwalten">Wenn mehrere Personen verwalten</h2><p>Wenn jemand die Regel ändert, während dein Editor noch offen ist, weist ItemLock deinen veralteten Entwurf zurück. Das gilt auch, wenn die Sperre inzwischen abgelaufen ist. Öffne das Menü erneut und prüfe den aktuellen Stand, bevor du speicherst.</p></section>
 
-<section class="page" id="befehle" data-title="Befehlsreferenz" data-group="Verwaltung" data-id="befehle">
-<h1>Befehle und Aliase</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<section class="page" id="zeiten" data-title="Dauern und Endzeiten" data-group="Bedienung" data-id="zeiten">
+<h1>Wann endet eine Sperre?</h1>
+<p class="lead">Du kannst eine Dauer, eine Uhrzeit oder ein Datum mit Uhrzeit angeben. <code>perm</code> bedeutet dauerhaft. Ortszeiten beziehen sich standardmäßig auf <code>Europe/Berlin</code>.</p>
+<h2 data-anchor="zeitformate">Zeitformate</h2><div class="tbl"><table><thead><tr><th scope="col">Angabe</th><th scope="col">Bedeutung</th></tr></thead><tbody><tr><td><code>30s</code>, <code>30m</code>, <code>2h30m</code></td><td>Dauer ab Verarbeitung des Befehls.</td></tr><tr><td><code>1d</code>, <code>1w</code></td><td>24 Stunden beziehungsweise sieben Tage. Eine Einheit darf nur einmal vorkommen.</td></tr><tr><td><code>20:00</code>, <code>20:00:30</code></td><td>Heute zur angegebenen Ortszeit. Keine automatische Verschiebung auf morgen.</td></tr><tr><td><code>2026-11-22T20:00</code></td><td>Datum und Ortszeit; <code>@</code> statt <code>T</code> ist ebenfalls möglich.</td></tr><tr><td><code>2026-11-22T20:00+01:00</code></td><td>Datum mit ausdrücklichem UTC-Offset; <code>Z</code> steht für UTC.</td></tr><tr><td><code>perm</code></td><td>Bis zur manuellen Freigabe.</td></tr></tbody></table></div><p>Einheiten: <code>s</code> Sekunden, <code>m</code> Minuten, <code>h</code> Stunden, <code>d</code> Tage, <code>w</code> Wochen. Positive ganze Werte sind nötig. <code>0m</code>, <code>-1h</code> und <code>1h1h</code> werden abgewiesen. Zeitangaben dürfen höchstens 128 Zeichen enthalten.</p><h2 data-anchor="ortszeit-und-zeitumstellung">Ortszeit und Zeitumstellung</h2><p>Uhrzeiten ohne Offset beziehen sich auf die <code>zeitzone</code> in <a href="#/config-general">general.yml</a>, standardmäßig <code>Europe/Berlin</code>. Bei der Zeitumstellung können Ortszeiten fehlen oder zweimal vorkommen. Solche Eingaben lehnt ItemLock ab.</p><p>Gib in diesem Fall den UTC-Offset mit an. So ist zum Beispiel eindeutig, welche der beiden Uhrzeiten um 02:30 gemeint ist:</p><pre data-lang="cmd">/itemlock lock mace 2027-10-31T02:30+01:00 Nacht-Event</pre><h2 data-anchor="ablauf-und-neustart">Ablauf und Neustart</h2><p>Der Speicher enthält absolute UTC-Zeitpunkte. Die Uhr läuft weiter, während der Server ausgeschaltet ist. Abgelaufene Sperren sind unmittelbar inaktiv; ihre Anzeigen werden beim nächsten regelmäßigen Abgleich aktualisiert. Dieser läuft einmal pro Sekunde. Die nächste Speicheränderung entfernt abgelaufene Regeln aus der Datei.</p><div class="callout"><div><span class="ttl">Datum für morgen angeben</span><p>Liegt <code>20:00</code> heute bereits in der Vergangenheit, wird die Eingabe abgewiesen. Verwende ein ausdrückliches Datum für den nächsten Tag.</p></div></div>
+</section>
+
+<section class="page" id="schutz" data-title="Schutzumfang" data-group="Schutz und Originale" data-id="schutz">
+<h1>Was ItemLock schützt</h1>
+<p class="lead">Eine Sperre gilt für den gesamten Itemtyp – auch für umbenannte, verzauberte oder mit eigenen Daten versehene Exemplare.</p>
+<h2 data-anchor="inventar-und-benutzung">Inventar und Benutzung</h2><div class="tbl"><table><thead><tr><th scope="col">Bereich</th><th scope="col">Prüfung</th></tr></thead><tbody><tr><td>Inventaraktionen</td><td>Klick, Shift, Nummerntasten, Nebenhand, Cursor, Ziehen, Wegwerfen und Creative-Aktionen.</td></tr><tr><td>Ausrüstung und Kampf</td><td>Angriffe mit gesperrtem Item, Verbrauch, Werfen, Bögen samt Munition, Totems und Elytra-Flug.</td></tr><tr><td>Interaktion</td><td>Platzieren, Abbauen, Eimer, Angeln, Itemrahmen und Rüstungsständer einschließlich gezielter Entity-Klicks.</td></tr><tr><td>Herstellung und Handel</td><td>Werkbank, Crafter, Anvil/Schmiedetisch, Handel und Verzauberung; Zutaten und Resultate werden geprüft.</td></tr><tr><td>Verarbeitung</td><td>Öfen, Lagerfeuer und Braustände einschließlich Brennstoff und Resultaten.</td></tr><tr><td>Transport</td><td>Trichter, Auswerfer und die Item-Aufnahme durch Mobs.</td></tr></tbody></table></div><p>Bereits begonnene Benutzung, beispielsweise das Blocken mit einem Schild, wird beim Abgleich beendet. Für bereits angelegte Rüstung gilt das unter <a href="#/ausruestung">Ausrüstung und Wiederherstellung</a> beschriebene Trägerverfahren.</p><h2 data-anchor="behaelter-und-verschachtelte-inhalte">Behälter und verschachtelte Inhalte</h2><p>Ein Bündel oder eine Shulkerbox mit gesperrtem Inhalt ist als Ganzes gesperrt. Das betrifft auch weitere verschachtelte Behälter. Die Prüfung begrenzt sich auf 16 Ebenen und 4096 Stacks je Aufruf. Überschreitung oder beschädigte Trägerdaten führen zur Sperranzeige für nicht sicher prüfbaren Inhalt.</p><p>Platzierte Behälter mit gesperrtem Inhalt lassen sich nicht zum Weiterreichen abbauen oder sprengen. Andere freie Inventarplätze bleiben bedienbar. Kisten, Enderchests und andere Serverinventare behalten ihre Originale.</p><h2 data-anchor="funde-und-verlustregeln">Funde und Verlustregeln</h2><p>Neue Beute wird nicht gelöscht. Itemrahmen behalten gesperrte Gegenstände. Spieler dürfen gesperrte Bodendrops aufnehmen; danach bleibt der Gegenstand im Inventar gesperrt. Tod, <code>keepInventory</code>, Despawn, Lava und die normalen Verlustregeln bleiben wirksam. ItemLock gewährt keinen zusätzlichen Verlustschutz.</p><h2 data-anchor="technische-grenzen">Technische Grenzen</h2><p>Der im Client eingebaute Creative-Katalog lässt sich ohne Resourcepack oder Mod nicht grau einfärben. Die Übernahme und Benutzung werden trotzdem serverseitig geprüft. Bereits verbrauchte Gegenstände und ausgelöste Effekte werden nicht rückwirkend zurückgesetzt.</p><p>Fremdplugins, die Inventare oder Weltzustände an den normalen Paper-Ereignissen vorbei ändern, benötigen eine Integrationsprüfung. Eine lokale Laufzeitprobe belegt keine vollständige Kompatibilität mit jedem Plugin oder jeder Minecraft-Clientversion.</p>
+</section>
+
+<section class="page" id="ausruestung" data-title="Ausrüstung und Wiederherstellung" data-group="Schutz und Originale" data-id="ausruestung">
+<h1>Originalitems erhalten</h1>
+<p class="lead">Im Inventar wird die Sperre nur für den Client dargestellt. Bereits angelegte Ausrüstung braucht dagegen eine andere Behandlung, damit ihre Wirkung auf dem Server ebenfalls aussetzt.</p>
+<h2 data-anchor="inventaranzeige">Inventaranzeige</h2><p>Im Inventar sieht ein Spieler für ein gesperrtes Item einen grauen Platzhalter. Diese Darstellung entsteht beim Versand an den Client; auf dem Server bleibt das Original mit Name, Verzauberungen, Haltbarkeit, Anzahl und eigenen Daten erhalten.</p><p>Auch Itemanzeigen an Entities werden für einzelne Spieler aktualisiert. Nach einem Weltwechsel oder Respawn verwirft ItemLock die alten Zuordnungen.</p><h2 data-anchor="bereits-angelegte-ruestung-und-elytren">Bereits angelegte Rüstung und Elytren</h2><p>Ist eine Rüstung oder Elytra schon angelegt, reicht eine andere Anzeige nicht aus: Das Item hätte sonst weiterhin seine Wirkung. ItemLock ersetzt es deshalb vorübergehend durch einen wirkungslosen Barrier-Träger. Das vollständige Original liegt in dessen Itemdaten; diese Sicherung ist auf 2 MiB begrenzt.</p><p>Wird die Sperre aufgehoben oder erhält der Spieler den Bypass, stellt ItemLock das Original wieder her. Das passiert auch beim normalen Verlassen und beim sauberen Beenden des Plugins; Todesdrops werden ebenfalls zurückgeführt.</p><p>Wenn die Sicherungsdaten beschädigt sind, erhalte die betroffenen Spielerdaten und prüfe das Serverlog. Überschreibe den Träger nicht durch ein Ersatzitem.</p><h2 data-anchor="nach-einem-absturz">Nach einem Absturz</h2><ol><li>Die betroffenen Spielerdaten einschließlich der Träger erhalten.</li><li>ItemLock mit derselben Serverreihe wieder starten.</li><li>Betroffene Spieler einloggen lassen und Regeln beziehungsweise Bypass prüfen.</li><li>Erst nach einer erfolgreichen Wiederherstellung und einem sauberen Serverstopp deinstallieren.</li></ol><div class="callout warn"><div><span class="ttl">Sicherungen vollständig halten</span><p>Sperrdaten allein enthalten keine Ausrüstungsoriginale. Sichere den Pluginordner, die Welten und die Spielerdaten zusammen. Eine Wiederherstellung ohne die passenden Spielerdaten kann Originale verlieren.</p></div></div><h2 data-anchor="sauber-deinstallieren">Sauber deinstallieren</h2><p>Aktive Regeln aufheben, betroffene Spieler einloggen lassen und deren Ausrüstung kontrollieren. Danach den Server normal stoppen und die ItemLock-JAR entfernen. Träger in noch nicht wieder geladenen Offline-Spielerdaten müssen zuvor mit ItemLock wiederhergestellt werden.</p>
+</section>
+
+<section class="page" id="befehle" data-title="Befehlsreferenz" data-group="Befehlsreferenz" data-id="befehle">
+<h1>Befehlsreferenz</h1>
+<!-- SHARED:command-syntax -->
+<h2 data-anchor="lesehilfe-zur-syntax">Lesehilfe zur Syntax</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Schreibweise</th><th scope="col">Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>&lt;Wert&gt;</code></td><td>Pflichtangabe. Ersetze den Platzhalter durch den passenden Wert.</td></tr>
+    <tr><td><code>[Wert]</code></td><td>Optionale Angabe. Ohne sie gilt die beim Befehl beschriebene Vorgabe.</td></tr>
+    <tr><td><code>a|b</code></td><td>Wähle eine der angegebenen Alternativen.</td></tr>
+  </tbody>
+</table></div>
+<p>Klammern und senkrechte Striche werden nicht mitgetippt. Im Spiel beginnt ein Befehl mit <code>/</code>; in der Serverkonsole lässt du den Schrägstrich weg. Ob die Konsole einen Befehl ausführen kann, steht bei seiner Beschreibung. Verwende für Spielerargumente den echten Minecraft-Namen, sofern der Befehl nichts anderes beschreibt.</p>
+<!-- /SHARED:command-syntax --><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
 <p class="lead">Alle Funktionen sind über /itemlock erreichbar. /il ist der kurze Hauptalias. Menü und hand benötigen einen Spieler; die übrige Verwaltung funktioniert auch in der Serverkonsole.</p>
-<h2 data-anchor="alle-befehle">Alle Befehle</h2><div class="tbl" id="commandIndex"><table><thead><tr><th>Befehl</th><th>Zweck</th><th>Hauptrecht</th></tr></thead><tbody><tr><td><a href="#/befehle/menu"><code>/itemlock menu</code></a></td><td>Öffnet das Hauptmenü oder einen nach technischen Namen gefilterten Katalog. Nur im Spiel verfügbar.</td><td><code>itemlock.manage</code></td></tr>
+<h2 data-anchor="alle-befehle">Alle Befehle</h2><div class="tbl" id="commandIndex"><table><thead><tr><th scope="col">Befehl</th><th scope="col">Zweck</th><th scope="col">Hauptrecht</th></tr></thead><tbody><tr><td><a href="#/befehle/menu"><code>/itemlock menu</code></a></td><td>Öffnet das Hauptmenü oder einen nach technischen Namen gefilterten Katalog. Nur im Spiel verfügbar.</td><td><code>itemlock.manage</code></td></tr>
 <tr><td><a href="#/befehle/lock"><code>/itemlock lock</code></a></td><td>Setzt eine serverweite Regel oder aktualisiert eine bestehende. Ohne Itemtyp gilt sie für das Item in der Hand. Der optionale Grund darf 256 Zeichen enthalten.</td><td><code>itemlock.manage</code></td></tr>
 <tr><td><a href="#/befehle/unlock"><code>/itemlock unlock</code></a></td><td>Hebt eine aktive Regel sofort auf. Ohne Angabe für das Item in der Hand. Der Befehl fragt nicht nach einer Bestätigung.</td><td><code>itemlock.manage</code></td></tr>
 <tr><td><a href="#/befehle/list"><code>/itemlock list</code></a></td><td>Zeigt aktive Sperren alphabetisch nach Itemtyp mit Ende, Grund und Ersteller. Eine Seite enthält höchstens zwölf Regeln; die erste Seite ist 1.</td><td><code>itemlock.view</code></td></tr>
@@ -666,33 +752,8 @@ shasum -a 256 -c SHA256SUMS.txt</pre><p>Prüfsummen erkennen abweichende Dateien
 <h2 data-anchor="itemtypen-und-tab-vorschlaege">Itemtypen und Tab-Vorschläge</h2><p>Verwende technische Namen wie <code>mace</code> und <code>elytra</code>, optional mit <code>minecraft:</code>. Luft, Legacy-Materialien und reine Blockzustände ohne Item sind keine gültigen Ziele. Tab zeigt nur Befehle, für die das jeweilige Recht vorhanden ist. Bei <code>unlock</code>, <code>entsperren</code> und <code>freigeben</code> werden aktive Sperren vorgeschlagen. Ohne Itemtyp verwenden <code>lock</code> und <code>unlock</code> das Item in der Haupthand; ohne Zeitangabe gilt <code>standard-dauer</code> aus general.yml.</p><p>Einzelrechte wie <code>itemlock.manage</code>, <code>itemlock.reload</code> und <code>itemlock.diagnostics</code> funktionieren unabhängig von <code>itemlock.view</code>. Eine ausdrücklich entzogene Ansichtsberechtigung verhindert deren Tab-Vorschläge nicht.</p>
 </section>
 
-<section class="page" id="zeiten" data-title="Dauern und Endzeiten" data-group="Verwaltung" data-id="zeiten">
-<h1>Wann endet eine Sperre?</h1>
-<p class="lead">Du kannst eine Dauer, eine Uhrzeit oder ein Datum mit Uhrzeit angeben. <code>perm</code> bedeutet dauerhaft. Ortszeiten beziehen sich standardmäßig auf <code>Europe/Berlin</code>.</p>
-<h2 data-anchor="zeitformate">Zeitformate</h2><div class="tbl"><table><thead><tr><th scope="col">Angabe</th><th scope="col">Bedeutung</th></tr></thead><tbody><tr><td><code>30s</code>, <code>30m</code>, <code>2h30m</code></td><td>Dauer ab Verarbeitung des Befehls.</td></tr><tr><td><code>1d</code>, <code>1w</code></td><td>24 Stunden beziehungsweise sieben Tage. Eine Einheit darf nur einmal vorkommen.</td></tr><tr><td><code>20:00</code>, <code>20:00:30</code></td><td>Heute zur angegebenen Ortszeit. Keine automatische Verschiebung auf morgen.</td></tr><tr><td><code>2026-11-22T20:00</code></td><td>Datum und Ortszeit; <code>@</code> statt <code>T</code> ist ebenfalls möglich.</td></tr><tr><td><code>2026-11-22T20:00+01:00</code></td><td>Datum mit ausdrücklichem UTC-Offset; <code>Z</code> steht für UTC.</td></tr><tr><td><code>perm</code></td><td>Bis zur manuellen Freigabe.</td></tr></tbody></table></div><p>Einheiten: <code>s</code> Sekunden, <code>m</code> Minuten, <code>h</code> Stunden, <code>d</code> Tage, <code>w</code> Wochen. Positive ganze Werte sind nötig. <code>0m</code>, <code>-1h</code> und <code>1h1h</code> werden abgewiesen. Zeitangaben dürfen höchstens 128 Zeichen enthalten.</p><h2 data-anchor="ortszeit-und-zeitumstellung">Ortszeit und Zeitumstellung</h2><p>Uhrzeiten ohne Offset beziehen sich auf die <code>zeitzone</code> in <a href="#/config-general">general.yml</a>, standardmäßig <code>Europe/Berlin</code>. Bei der Zeitumstellung können Ortszeiten fehlen oder zweimal vorkommen. Solche Eingaben lehnt ItemLock ab.</p><p>Gib in diesem Fall den UTC-Offset mit an. So ist zum Beispiel eindeutig, welche der beiden Uhrzeiten um 02:30 gemeint ist:</p><pre data-lang="cmd">/itemlock lock mace 2027-10-31T02:30+01:00 Nacht-Event</pre><h2 data-anchor="ablauf-und-neustart">Ablauf und Neustart</h2><p>Der Speicher enthält absolute UTC-Zeitpunkte. Die Uhr läuft weiter, während der Server ausgeschaltet ist. Abgelaufene Sperren sind unmittelbar inaktiv; ihre Anzeigen werden beim nächsten regelmäßigen Abgleich aktualisiert. Dieser läuft einmal pro Sekunde. Die nächste Speicheränderung entfernt abgelaufene Regeln aus der Datei.</p><div class="callout"><div><span class="ttl">Datum für morgen angeben</span><p>Liegt <code>20:00</code> heute bereits in der Vergangenheit, wird die Eingabe abgewiesen. Verwende ein ausdrückliches Datum für den nächsten Tag.</p></div></div>
-</section>
-
-<section class="page" id="rechte" data-title="Berechtigungen" data-group="Verwaltung" data-id="rechte">
-<h1>Berechtigungen und Bypass</h1>
-<p class="lead">Verwaltungsrechte und Bypass sind getrennt. Gib <code>itemlock.bypass</code> nur den Spielern, die gesperrte Items weiterhin benutzen sollen.</p>
-<h2 data-anchor="alle-permissions">Alle Permissions</h2><div class="tbl"><table><thead><tr><th scope="col">Permission</th><th scope="col">Standard</th><th scope="col">Funktion</th></tr></thead><tbody><tr><td><code>itemlock.view</code></td><td>Alle</td><td>Liste, Info und Hilfe.</td></tr><tr><td><code>itemlock.manage</code></td><td>OP</td><td>Menü und Sperränderungen.</td></tr><tr><td><code>itemlock.reload</code></td><td>OP</td><td>Die drei Konfigurationsdateien neu laden.</td></tr><tr><td><code>itemlock.diagnostics</code></td><td>OP</td><td>Betriebszustand abfragen.</td></tr><tr><td><code>itemlock.admin</code></td><td>OP</td><td>Bündelt view, manage, reload und diagnostics.</td></tr><tr><td><code>itemlock.bypass</code></td><td>Aus</td><td>Gesperrte Items verwenden und unverändert sehen.</td></tr></tbody></table></div><h2 data-anchor="op-creative-und-verwaltung">OP, Creative und Verwaltung</h2><p>Ein OP kann standardmäßig Sperren verwalten, ist aber nicht automatisch von ihnen ausgenommen. Das gilt auch im Creative-Modus. Wer gesperrte Items trotzdem benutzen und unverändert sehen soll, braucht <code>itemlock.bypass</code>.</p><p>Achte bei der Einrichtung darauf, ob dein Berechtigungsplugin den Bypass über Wildcards vergibt. Für einen aussagekräftigen Test sollte der Testaccount dieses Recht nicht haben.</p><h2 data-anchor="automaten">Automaten</h2><p>Trichter, Auswerfer, Crafter und sonstige automatische Verarbeitung haben keinen Spieler-Bypass. Das Recht eines Spielers neben dem Automaten setzt dessen Schutzprüfung nicht außer Kraft.</p><h2 data-anchor="rechte-waehrend-des-betriebs-aendern">Rechte während des Betriebs ändern</h2><p>Menüaktionen prüfen das Verwaltungsrecht bei der Ausführung erneut. Die sichtbare Anzeige und bereits angelegte Ausrüstung werden beim regelmäßigen Abgleich an den aktuellen Bypass angepasst. LuckPerms ist optional; ItemLock verwendet die normalen Paper-Permissions.</p>
-<p><code>itemlock.admin.update</code> erlaubt die Updateprüfung, den Status, den bestätigten Download und den Reload der Update-Einstellungen. Standard: OP.</p>
-</section>
-
-<section class="page" id="schutz" data-title="Schutzumfang" data-group="Schutz und Originale" data-id="schutz">
-<h1>Was ItemLock schützt</h1>
-<p class="lead">Eine Sperre gilt für den gesamten Itemtyp – auch für umbenannte, verzauberte oder mit eigenen Daten versehene Exemplare.</p>
-<h2 data-anchor="inventar-und-benutzung">Inventar und Benutzung</h2><div class="tbl"><table><thead><tr><th scope="col">Bereich</th><th scope="col">Prüfung</th></tr></thead><tbody><tr><td>Inventaraktionen</td><td>Klick, Shift, Nummerntasten, Nebenhand, Cursor, Ziehen, Wegwerfen und Creative-Aktionen.</td></tr><tr><td>Ausrüstung und Kampf</td><td>Angriffe mit gesperrtem Item, Verbrauch, Werfen, Bögen samt Munition, Totems und Elytra-Flug.</td></tr><tr><td>Interaktion</td><td>Platzieren, Abbauen, Eimer, Angeln, Itemrahmen und Rüstungsständer einschließlich gezielter Entity-Klicks.</td></tr><tr><td>Herstellung und Handel</td><td>Werkbank, Crafter, Anvil/Schmiedetisch, Handel und Verzauberung; Zutaten und Resultate werden geprüft.</td></tr><tr><td>Verarbeitung</td><td>Öfen, Lagerfeuer und Braustände einschließlich Brennstoff und Resultaten.</td></tr><tr><td>Transport</td><td>Trichter, Auswerfer und die Item-Aufnahme durch Mobs.</td></tr></tbody></table></div><p>Bereits begonnene Benutzung, beispielsweise das Blocken mit einem Schild, wird beim Abgleich beendet. Für bereits angelegte Rüstung gilt das unter <a href="#/ausruestung">Ausrüstung und Wiederherstellung</a> beschriebene Trägerverfahren.</p><h2 data-anchor="behaelter-und-verschachtelte-inhalte">Behälter und verschachtelte Inhalte</h2><p>Ein Bündel oder eine Shulkerbox mit gesperrtem Inhalt ist als Ganzes gesperrt. Das betrifft auch weitere verschachtelte Behälter. Die Prüfung begrenzt sich auf 16 Ebenen und 4096 Stacks je Aufruf. Überschreitung oder beschädigte Trägerdaten führen zur Sperranzeige für nicht sicher prüfbaren Inhalt.</p><p>Platzierte Behälter mit gesperrtem Inhalt lassen sich nicht zum Weiterreichen abbauen oder sprengen. Andere freie Inventarplätze bleiben bedienbar. Kisten, Enderchests und andere Serverinventare behalten ihre Originale.</p><h2 data-anchor="funde-und-verlustregeln">Funde und Verlustregeln</h2><p>Neue Beute wird nicht gelöscht. Itemrahmen behalten gesperrte Gegenstände. Spieler dürfen gesperrte Bodendrops aufnehmen; danach bleibt der Gegenstand im Inventar gesperrt. Tod, <code>keepInventory</code>, Despawn, Lava und die normalen Verlustregeln bleiben wirksam. ItemLock gewährt keinen zusätzlichen Verlustschutz.</p><h2 data-anchor="technische-grenzen">Technische Grenzen</h2><p>Der im Client eingebaute Creative-Katalog lässt sich ohne Resourcepack oder Mod nicht grau einfärben. Die Übernahme und Benutzung werden trotzdem serverseitig geprüft. Bereits verbrauchte Gegenstände und ausgelöste Effekte werden nicht rückwirkend zurückgesetzt.</p><p>Fremdplugins, die Inventare oder Weltzustände an den normalen Paper-Ereignissen vorbei ändern, benötigen eine Integrationsprüfung. Eine lokale Laufzeitprobe belegt keine vollständige Kompatibilität mit jedem Plugin oder jeder Minecraft-Clientversion.</p>
-</section>
-
-<section class="page" id="ausruestung" data-title="Ausrüstung und Wiederherstellung" data-group="Schutz und Originale" data-id="ausruestung">
-<h1>Originalitems erhalten</h1>
-<p class="lead">Im Inventar wird die Sperre nur für den Client dargestellt. Bereits angelegte Ausrüstung braucht dagegen eine andere Behandlung, damit ihre Wirkung auf dem Server ebenfalls aussetzt.</p>
-<h2 data-anchor="inventaranzeige">Inventaranzeige</h2><p>Im Inventar sieht ein Spieler für ein gesperrtes Item einen grauen Platzhalter. Diese Darstellung entsteht beim Versand an den Client; auf dem Server bleibt das Original mit Name, Verzauberungen, Haltbarkeit, Anzahl und eigenen Daten erhalten.</p><p>Auch Itemanzeigen an Entities werden für einzelne Spieler aktualisiert. Nach einem Weltwechsel oder Respawn verwirft ItemLock die alten Zuordnungen.</p><h2 data-anchor="bereits-angelegte-ruestung-und-elytren">Bereits angelegte Rüstung und Elytren</h2><p>Ist eine Rüstung oder Elytra schon angelegt, reicht eine andere Anzeige nicht aus: Das Item hätte sonst weiterhin seine Wirkung. ItemLock ersetzt es deshalb vorübergehend durch einen wirkungslosen Barrier-Träger. Das vollständige Original liegt in dessen Itemdaten; diese Sicherung ist auf 2 MiB begrenzt.</p><p>Wird die Sperre aufgehoben oder erhält der Spieler den Bypass, stellt ItemLock das Original wieder her. Das passiert auch beim normalen Verlassen und beim sauberen Beenden des Plugins; Todesdrops werden ebenfalls zurückgeführt.</p><p>Wenn die Sicherungsdaten beschädigt sind, erhalte die betroffenen Spielerdaten und prüfe das Serverlog. Überschreibe den Träger nicht durch ein Ersatzitem.</p><h2 data-anchor="nach-einem-absturz">Nach einem Absturz</h2><ol><li>Die betroffenen Spielerdaten einschließlich der Träger erhalten.</li><li>ItemLock mit derselben Serverreihe wieder starten.</li><li>Betroffene Spieler einloggen lassen und Regeln beziehungsweise Bypass prüfen.</li><li>Erst nach einer erfolgreichen Wiederherstellung und einem sauberen Serverstopp deinstallieren.</li></ol><div class="callout warn"><div><span class="ttl">Sicherungen vollständig halten</span><p>Sperrdaten allein enthalten keine Ausrüstungsoriginale. Sichere den Pluginordner, die Welten und die Spielerdaten zusammen. Eine Wiederherstellung ohne die passenden Spielerdaten kann Originale verlieren.</p></div></div><h2 data-anchor="sauber-deinstallieren">Sauber deinstallieren</h2><p>Aktive Regeln aufheben, betroffene Spieler einloggen lassen und deren Ausrüstung kontrollieren. Danach den Server normal stoppen und die ItemLock-JAR entfernen. Träger in noch nicht wieder geladenen Offline-Spielerdaten müssen zuvor mit ItemLock wiederhergestellt werden.</p>
-</section>
-
-<section class="page" id="config-uebersicht" data-title="Dateien und Zuständigkeiten" data-group="Konfiguration" data-id="config-uebersicht">
-<h1>Konfiguration im Überblick</h1>
+<section class="page" id="config-uebersicht" data-title="Dateien und Zuständigkeiten" data-group="Konfiguration und Rechte" data-id="config-uebersicht">
+<h1>Dateien und Zuständigkeiten</h1>
 <p class="lead">Unter <code>plugins/ItemLock/config/</code> liegen Einstellungen, Nachrichtentexte und Menüanordnung in drei getrennten Dateien.</p>
 <h2 data-anchor="welche-datei-aendern">Welche Datei ändern?</h2><div class="tbl"><table><thead><tr><th scope="col">Datei</th><th scope="col">Inhalt</th><th scope="col">Anwenden</th></tr></thead><tbody><tr><td><a href="#/config-general"><code>config/general.yml</code></a></td><td>Zeitzone, Standarddauer und Abstand zwischen Sperrhinweisen.</td><td><code>/itemlock reload</code></td></tr><tr><td><a href="#/config-gui"><code>config/gui.yml</code></a></td><td>Platzhalter, Menüplätze und Dauer-Schaltflächen.</td><td><code>/itemlock reload</code></td></tr><tr><td><a href="#/config-messages"><code>config/messages.yml</code></a></td><td>Nachrichten, Menütitel und Itembeschreibungen.</td><td><code>/itemlock reload</code></td></tr><tr><td><a href="#/speicher"><code>sperren.yml</code></a></td><td>Gespeicherte Itemregeln.</td><td>Nur gestoppt bearbeiten, normal starten.</td></tr><tr><td><code>sperren.yml.bak</code></td><td>Unmittelbar vorheriger Speicherstand.</td><td>Nur nach gezielter Wiederherstellung.</td></tr></tbody></table></div><h2 data-anchor="aenderungen-sicher-uebernehmen">Änderungen sicher übernehmen</h2><ol><li>Sichere die Datei, die du ändern möchtest.</li><li>Bearbeite sie als UTF-8 und achte auf die YAML-Einrückung. Verwende keine Tabs.</li><li>Führe <code>/itemlock reload</code> aus und prüfe die Rückmeldung sowie das Serverlog.</li><li>Teste anschließend die Einstellung im Spiel.</li></ol><p>Beim Reload prüft ItemLock alle vier Konfigurationsdateien gemeinsam. Ist eine davon ungültig, bleibt die bisherige Konfiguration aktiv. <code>sperren.yml</code> wird dabei nicht erneut eingelesen. Fehlende Standarddateien werden angelegt; vorhandene bleiben erhalten.</p><h2 data-anchor="haeufige-yaml-fehler">Häufige YAML-Fehler</h2><p>Doppelte Schlüssel, fehlerhafte Einrückung, fehlende Pflichtfelder und unpassende Werttypen werden abgewiesen. Zahlenfelder benötigen ganze YAML-Zahlen, keine in Anführungszeichen gesetzten Texte. Eine Datei darf höchstens 2 MiB groß sein. Weitere Grenzen stehen in den jeweiligen Referenzen.</p>
 <h2 data-anchor="eventvorlagen">Eventvorlagen</h2><p><code>config/presets.yml</code> gehört zum selben Reload wie general, gui und messages. Alle vier Dateien werden zuerst geprüft. Es sind bis zu 64 benannte Vorlagen mit je 1–256 unterschiedlichen Itemtypen möglich. Eine leere <code>vorlagen: {}</code>-Sektion schaltet die Vorlagenliste leer.</p><pre data-lang="yaml" data-source="paper/src/main/resources/config/presets.yml"># Wiederverwendbare Eventregeln. /itemlock preset list zeigt die Vorlagen.
@@ -737,7 +798,14 @@ nachrichten:
   fehler: &#x27;&lt;red&gt;Das Update konnte nicht vorbereitet werden. Laufende JAR und vorhandene Update-Datei bleiben erhalten; Einzelheiten stehen im Serverlog.&lt;/red&gt;&#x27;</pre>
 </section>
 
-<section class="page" id="config-general" data-title="general.yml" data-group="Konfiguration" data-id="config-general">
+<section class="page" id="rechte" data-title="Berechtigungen" data-group="Konfiguration und Rechte" data-id="rechte">
+<h1>Berechtigungen</h1>
+<p class="lead">Verwaltungsrechte und Bypass sind getrennt. Gib <code>itemlock.bypass</code> nur den Spielern, die gesperrte Items weiterhin benutzen sollen.</p>
+<h2 data-anchor="alle-permissions">Alle Berechtigungen</h2><div class="tbl"><table><thead><tr><th scope="col">Berechtigung</th><th scope="col">Standard</th><th scope="col">Funktion</th></tr></thead><tbody><tr><td><code>itemlock.view</code></td><td>Alle</td><td>Liste, Info und Hilfe.</td></tr><tr><td><code>itemlock.manage</code></td><td>OP</td><td>Menü und Sperränderungen.</td></tr><tr><td><code>itemlock.reload</code></td><td>OP</td><td>Die drei Konfigurationsdateien neu laden.</td></tr><tr><td><code>itemlock.diagnostics</code></td><td>OP</td><td>Betriebszustand abfragen.</td></tr><tr><td><code>itemlock.admin</code></td><td>OP</td><td>Bündelt view, manage, reload und diagnostics.</td></tr><tr><td><code>itemlock.bypass</code></td><td>Aus</td><td>Gesperrte Items verwenden und unverändert sehen.</td></tr></tbody></table></div><h2 data-anchor="op-creative-und-verwaltung">OP, Creative und Verwaltung</h2><p>Ein OP kann standardmäßig Sperren verwalten, ist aber nicht automatisch von ihnen ausgenommen. Das gilt auch im Creative-Modus. Wer gesperrte Items trotzdem benutzen und unverändert sehen soll, braucht <code>itemlock.bypass</code>.</p><p>Achte bei der Einrichtung darauf, ob dein Berechtigungsplugin den Bypass über Wildcards vergibt. Für einen aussagekräftigen Test sollte der Testaccount dieses Recht nicht haben.</p><h2 data-anchor="automaten">Automaten</h2><p>Trichter, Auswerfer, Crafter und sonstige automatische Verarbeitung haben keinen Spieler-Bypass. Das Recht eines Spielers neben dem Automaten setzt dessen Schutzprüfung nicht außer Kraft.</p><h2 data-anchor="rechte-waehrend-des-betriebs-aendern">Rechte während des Betriebs ändern</h2><p>Menüaktionen prüfen das Verwaltungsrecht bei der Ausführung erneut. Die sichtbare Anzeige und bereits angelegte Ausrüstung werden beim regelmäßigen Abgleich an den aktuellen Bypass angepasst. LuckPerms ist optional; ItemLock verwendet die normalen Paper-Berechtigungen.</p>
+<p><code>itemlock.admin.update</code> erlaubt die Updateprüfung, den Status, den bestätigten Download und den Reload der Update-Einstellungen. Standard: OP.</p>
+</section>
+
+<section class="page" id="config-general" data-title="general.yml" data-group="Konfiguration und Rechte" data-id="config-general">
 <h1>Zeitzone, Standarddauer und Sperrhinweise</h1>
 <p class="lead"><code>general.yml</code> enthält Zeitzone, Standarddauer und Prüfintervall. Ein Wechsel der Zeitzone ändert bereits gespeicherte UTC-Endzeiten nicht.</p>
 <h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-source="paper/src/main/resources/config/general.yml"># Ortszeiten ohne UTC-Offset beziehen sich auf diese Zone.
@@ -749,7 +817,7 @@ hinweis-abstand-ms: 1000
 standard-dauer: 2h</pre><h2 data-anchor="werte-und-grenzen">Werte und Grenzen</h2><div class="tbl"><table><thead><tr><th scope="col">Schlüssel</th><th scope="col">Standard</th><th scope="col">Zulässig und Wirkung</th></tr></thead><tbody><tr><td><code>zeitzone</code></td><td><code>Europe/Berlin</code></td><td>Gültige Java-Zeitzone, beispielsweise Europe/Berlin oder UTC. Bestimmt die Eingabe von Ortszeiten und deren Anzeige.</td></tr><tr><td><code>hinweis-abstand-ms</code></td><td><code>1000</code></td><td>Ganze Zahl von 0 bis 60000 Millisekunden. Mindestabstand zwischen Actionbar-Sperrhinweisen desselben Spielers; 0 zeigt jeden Hinweis.</td></tr><tr><td><code>standard-dauer</code></td><td><code>2h</code></td><td>Dauer wie <code>30m</code> oder <code>2h</code>, die <code>/itemlock lock</code> ohne Zeitangabe verwendet. <code>perm</code> ist nicht zulässig. Fehlt der Schlüssel, gilt <code>2h</code>.</td></tr></tbody></table></div><h2 data-anchor="nach-dem-aendern">Nach dem Ändern</h2><p><code>/itemlock reload</code> ausführen und eine Zeiteingabe beziehungsweise einen Sperrhinweis prüfen. Eine ungültige Zone wird als Konfigurationsfehler mit Kontext gemeldet.</p>
 </section>
 
-<section class="page" id="config-gui" data-title="gui.yml" data-group="Konfiguration" data-id="config-gui">
+<section class="page" id="config-gui" data-title="gui.yml" data-group="Konfiguration und Rechte" data-id="config-gui">
 <h1>Inventarmenüs anpassen</h1>
 <p class="lead">In <code>gui.yml</code> legst du Plätze und Dauer-Knöpfe fest. Namen, Beschreibungen und Menütitel stehen in <code>messages.yml</code>.</p>
 <h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-source="paper/src/main/resources/config/gui.yml"># Das Originalitem bleibt erhalten. Dieses Material wird als Sperrsymbol angezeigt.
@@ -782,7 +850,7 @@ dauern:
   - {wert: &#x27;perm&#x27;, slot: 24}</pre><h2 data-anchor="werte-und-grenzen">Werte und Grenzen</h2><div class="tbl"><table><thead><tr><th scope="col">Bereich</th><th scope="col">Regel</th></tr></thead><tbody><tr><td><code>platzhalter</code></td><td>Gültiges Itemmaterial außer Luft. Standard: GRAY_STAINED_GLASS_PANE. Ändert nur das Sperrsymbol in der Anzeige.</td></tr><tr><td><code>seiten.zeilen</code></td><td>Ganze Zahl von 3 bis 6; die letzte Zeile ist für Navigation reserviert.</td></tr><tr><td><code>seiten.vorherige</code>, <code>zurueck</code>, <code>naechste</code></td><td>Drei unterschiedliche Plätze innerhalb der letzten Katalogzeile.</td></tr><tr><td><code>haupt.*</code></td><td>Drei unterschiedliche Plätze von 0 bis 26 für katalog, aktiv und hand.</td></tr><tr><td><code>editor.*</code></td><td>Sechs unterschiedliche Plätze von 0 bis 44 für item, zeit, grund, bestaetigen, entfernen und zurueck.</td></tr><tr><td><code>dauern</code></td><td>1 bis 12 Einträge mit String wert und ganzzahligem slot von 0 bis 44. Keine Überschneidung mit anderen Editorplätzen.</td></tr></tbody></table></div><h2 data-anchor="plaetze-zaehlen">Plätze zählen</h2><p>Plätze beginnen bei <strong>0</strong>. Die erste Zeile umfasst 0–8, die zweite 9–17. Bei sechs Katalogzeilen sind 45–53 für Navigation reserviert. Änderst du die Zeilenzahl, müssen die Navigationsplätze dazu passen. Das Hauptmenü hat immer 27, der Editor immer 45 Plätze.</p><h2 data-anchor="dauer-schaltflaechen">Dauer-Schaltflächen</h2><p>Verwende für wiederverwendbare Schaltflächen relative Dauern wie <code>30m</code> oder <code>perm</code>. Der Parser prüft die Zeitangabe beim Laden. Eine feste Endzeit in der Vergangenheit würde einen späteren Start oder Reload verhindern.</p><p>Mit <code>/itemlock reload</code> übernehmen und das Menü neu öffnen, damit auch ein bereits offener Editor die neue Anordnung verwendet.</p>
 </section>
 
-<section class="page" id="config-messages" data-title="messages.yml" data-group="Konfiguration" data-id="config-messages">
+<section class="page" id="config-messages" data-title="messages.yml" data-group="Konfiguration und Rechte" data-id="config-messages">
 <h1>Nachrichten und MiniMessage</h1>
 <p class="lead">Hier stehen Nachrichten, Titel und Itembeschreibungen. Die Vorlagen verwenden MiniMessage; eingesetzte Spielernamen und Gründe bleiben Text.</p>
 <h2 data-anchor="texte-bearbeiten">Texte bearbeiten</h2><p>Bestehende Schlüssel erhalten und nur ihre Textwerte ändern. Beispielsweise färbt <code>&lt;red&gt;Text&lt;/red&gt;</code> eine Meldung rot. Nutzereingaben wie Gründe und Namen werden als Text eingesetzt und nicht als MiniMessage-Befehle interpretiert.</p><pre data-lang="yaml">sperre:
@@ -880,8 +948,8 @@ vorlage:
   permanent: &#x27;Eine dauerhafte Sperre braucht keine Verlängerung. Mit lock kannst du eine Endzeit festlegen.&#x27;</pre></div></details><h2 data-anchor="aenderung-pruefen">Änderung prüfen</h2><p><code>/itemlock reload</code> ausführen und die bearbeitete Meldung gezielt auslösen. Die YAML-Prüfung ersetzt keine visuelle Kontrolle der gewünschten MiniMessage-Darstellung.</p>
 </section>
 
-<section class="page" id="speicher" data-title="Sperrdaten und Sicherungen" data-group="Betrieb" data-id="speicher">
-<h1>Sperren zuverlässig speichern</h1>
+<section class="page" id="speicher" data-title="Speicherung und Sicherungen" data-group="Betrieb" data-id="speicher">
+<h1>Speicherung und Sicherungen</h1>
 <p class="lead">Die Regeln liegen lokal in <code>sperren.yml</code>. Das Dateiformat bleibt <code>1</code>; vorhandene Sperren brauchen keine Migration.</p>
 <h2 data-anchor="dateiformat">Dateiformat</h2><pre data-lang="yaml">format: 1
 sperren:
@@ -893,8 +961,8 @@ sperren:
 <h2 data-anchor="dateigroesse">Größenbegrenzte Dateien</h2><p>Die YAML-Dateien dürfen je Datei höchstens 2 MiB UTF-8-Daten enthalten. Diese Grenze wird auch vor einer Änderung geprüft. Ein zu großer neuer Stand wird abgewiesen, bevor Hauptdatei oder Sicherung ersetzt werden; der aktive Stand bleibt erhalten. Die Zahl der Zeichen allein genügt dafür nicht, weil Umlaute und andere Unicode-Zeichen mehrere Bytes brauchen können.</p>
 </section>
 
-<section class="page" id="betrieb" data-title="Updates und Event-Prüfung" data-group="Betrieb" data-id="betrieb">
-<h1>Updates und laufender Betrieb</h1>
+<section class="page" id="betrieb" data-title="Betrieb und Updates" data-group="Betrieb" data-id="betrieb">
+<h1>Betrieb und Updates</h1>
 <p class="lead">Wechsle die JAR bei gestopptem Server. Prüfe nach dem Start eine Sperre mit den Rechten und Plugins, die auch beim Event verwendet werden.</p>
 <h2 data-anchor="von-v0-1-0-alpha-bis-v0-1-2-alpha-aktualisieren">Von v0.1.0-alpha bis v0.1.2-alpha aktualisieren</h2><ol><li>Pluginordner, Welten und Spielerdaten sichern.</li><li>Server normal stoppen und die bisherige JAR entfernen.</li><li>Die passende JAR von v0.3.1 einsetzen. Die vorhandenen Konfigurations- und Sperrdateien bleiben verwendbar; es kommen keine Pflichtschlüssel hinzu.</li><li>Server normal starten, Aktivierung und <code>/itemlock diagnostics</code> prüfen.</li><li>Rüstungsständer, Weltwechsel und eine Menüeingabe mit einem Testaccount prüfen.</li></ol><p>Das Update ändert das Speicherformat und die Permissionnamen nicht. Es installiert oder startet keinen bestehenden Server automatisch. Verwende keinen allgemeinen Server-Plugin-Reload als Ersatz für einen normalen Neustart.</p><h2 data-anchor="vor-jedem-event-pruefen">Vor jedem Event prüfen</h2><ol><li>Mace, Elytra und eigene Eventitems vorbereiten: Inventar, Enderchest, Kiste, Itemrahmen, Rüstungsständer, Shulkerbox und Bündel.</li><li>Als Verwalter ohne Bypass sperren. Klick, Shift, Nummerntasten, Nebenhand, Ziehen und Wegwerfen testen.</li><li>Benutzung, Angriff, Elytra-Flug und bereits angelegte Ausrüstung prüfen.</li><li>Herstellung, Handel, Crafter, Trichter und eingesetzte Fremdplugins testen.</li><li>Bodendrop aufnehmen und einen Tod mit und ohne keepInventory prüfen.</li><li>Bypass ausdrücklich vergeben und wieder entfernen; Rechteentzug bei offenem Menü testen.</li><li>Mit zwei Verwaltern dieselbe Regel bearbeiten; einen Konflikt kontrollieren.</li><li>Kurzzeitige Sperre ablaufen lassen, eine permanente Sperre über Neustart prüfen.</li><li>Welt wechseln und Itemrahmen beziehungsweise andere Entity-Anzeigen prüfen.</li><li>Nach Freigabe Name, Daten, Verzauberungen, Haltbarkeit und Anzahl mit den Originalen vergleichen.</li></ol><h2 data-anchor="diagnose-einordnen">Diagnose einordnen</h2><pre data-lang="cmd">/itemlock diagnostics</pre><p>Die Ausgabe zeigt Plugin- und Minecraft-Version, die Zahl aktiver Sperren, wartende Speicheraufträge und die eingebettete Anzeigebibliothek. Im Normalfall warten keine Aufträge. Falls etwas nicht funktioniert, sieh auch im Serverlog nach und prüfe die betroffene Funktion im Spiel.</p><h2 data-anchor="version-zuruecksetzen">Version zurücksetzen</h2><p>Bei einem notwendigen Rückwechsel den Server stoppen und eine zusammenpassende Sicherung von JAR, Pluginordner, Welten und Spielerdaten verwenden. Änderungen an Sperren seit dieser Sicherung gehen bei der Wiederherstellung verloren. Bereits gespeicherte Itemdaten nicht zwischen inkompatiblen Minecraft-Versionen verschieben.</p>
 <h2 data-anchor="plugin-updates">Updates im Spiel oder über die Konsole</h2>
@@ -907,25 +975,8 @@ sperren:
 <p>Ist <code>settings.update-folder</code> in <code>bukkit.yml</code> leer, ist die Vorbereitung deaktiviert. Verwende einen eigenen Update-Ordner, üblicherweise <code>update</code>, und keinen Pfad zum laufenden Pluginordner. Eine fehlgeschlagene Prüfung oder ein fehlgeschlagener Download ersetzt weder die laufende JAR noch ein bereits vorhandenes Update.</p>
 </section>
 
-<section class="page" id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Betrieb" data-id="fehlerbehebung">
-<h1>Vom Symptom zur Prüfung</h1>
-<p class="lead">Lies die Aktivierungsmeldung im Serverlog und führe <code>/itemlock diagnostics</code> aus. Die Tabelle hilft dir, die betroffene Einstellung oder Datei zu finden.</p>
-<h2 data-anchor="haeufige-symptome">Häufige Symptome</h2><div class="tbl"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Prüfung und nächster Schritt</th></tr></thead><tbody><tr><td>ItemLock ist deaktiviert oder der Befehl fehlt.</td><td>Ersten ItemLock-Fehler im Serverlog lesen. Java und JAR-Variante prüfen; danach Konfiguration und Sperrdatei korrigieren.</td></tr><tr><td>Eine Sperre wirkt für einen Spieler nicht.</td><td>Aktive Regel mit info prüfen. Effektives itemlock.bypass einschließlich Wildcards im Berechtigungsplugin kontrollieren.</td></tr><tr><td>Tab zeigt eine erwartete Aktion nicht.</td><td>Das Recht dieser Aktion prüfen: manage, view, reload oder diagnostics. Deutsche Aliase verwenden dieselbe Prüfung.</td></tr><tr><td>Item lässt sich nicht bewegen, sieht aber normal aus.</td><td>Log auf „Graue Itemanzeige fehlgeschlagen“ prüfen. Server- und Protokollplugins in einer Testumgebung gemeinsam prüfen; serverseitige Sperren können weiter aktiv sein.</td></tr><tr><td>„Die Sperre wurde inzwischen geändert“.</td><td>Regel oder Endzeit hat sich seit Öffnen der Ansicht geändert. Menü neu öffnen oder info erneut abfragen.</td></tr><tr><td>„Die Speicherwarteschlange ist voll“.</td><td>Kurz warten, diagnostics prüfen und bei anhaltender Last Datenträger und Serverlog untersuchen.</td></tr><tr><td>„Die Änderung konnte nicht gespeichert werden“.</td><td>Schreibrechte, freien Speicherplatz und Dateisperren prüfen. Der vorherige Sperrstand bleibt aktiv.</td></tr><tr><td>Reload wird abgewiesen.</td><td>Datei und Schlüssel aus der Logursache prüfen: Zone, Zahlenbereiche, überlappende Plätze, fehlende Texte oder YAML-Fehler.</td></tr><tr><td>„Endzeit muss in der Zukunft liegen“.</td><td>Eine Uhrzeit gilt heute. Für morgen ein Datum angeben und die konfigurierte Zeitzone prüfen.</td></tr><tr><td>„Uhrzeit ist wegen der Zeitumstellung nicht eindeutig“.</td><td>Datum und Uhrzeit mit ausdrücklichem UTC-Offset verwenden.</td></tr><tr><td>Barrier-Träger bleibt nach Freigabe sichtbar.</td><td>ItemLock aktivieren, Spieler einloggen und Ausrüstung prüfen. Originaldaten erhalten; bei beschädigtem Träger das Log und eine vollständige Sicherung heranziehen.</td></tr><tr><td>„Sperrdatei fehlt, aber Sicherung vorhanden“.</td><td>Gestoppt eine intakte Hauptdatei aus der Sicherung wiederherstellen; die .bak nicht vorschnell löschen.</td></tr></tbody></table></div><h2 data-anchor="startfehler-auf-paper-26-3-mit-aelteren-itemlock-versionen">Startfehler auf Paper 26.3 mit älteren ItemLock-Versionen</h2><p>Die Meldung <code>NMS_ITEM_STACK_CLASS is null</code> in PacketEvents entsteht mit der in ItemLock v0.1.1-alpha und v0.1.2-alpha eingebetteten Version 2.13.0 auf Paper 26.3. ItemLock bleibt danach deaktiviert; „plugin is disabled“ beim Befehl ist ein Folgefehler. Bei gestopptem Server die passende ItemLock-JAR ab v0.1.4-alpha mit PacketEvents 2.14.0 einsetzen und normal neu starten. Ein separates PacketEvents-Plugin ersetzt die eingebettete Bibliothek nicht.</p><h2 data-anchor="fehler-nachvollziehbar-melden">Fehler nachvollziehbar melden</h2><p>Pluginversion, Minecraft-/Paper-Version, Java-Version, genaue Schritte, erwartetes Verhalten und die erste zugehörige Ausnahme mit Ursache festhalten. Relevante Konfigurationsschlüssel und andere beteiligte Plugins nennen. Private Spielerdaten und vollständige Serversicherungen nicht öffentlich hochladen.</p><h2 data-anchor="kontrolliert-eingrenzen">Kontrolliert eingrenzen</h2><p>Eine separate Testinstanz mit derselben Serverreihe und einer Kopie der relevanten Konfiguration verwenden. Zuerst ohne weitere Plugins prüfen, dann die tatsächlich beteiligten Plugins schrittweise ergänzen. Originalitems und Weltdaten vor Veränderungen sichern.</p>
-</section>
-
-<section class="page" id="entwickeln" data-title="Bauen und Prüfen" data-group="Entwicklung" data-id="entwickeln">
-<h1>Projekt, Build und Prüfungen</h1>
-<p class="lead">Das Maven-Projekt baut unabhängig von benachbarten Plugins. Beide Paper-Varianten verwenden dieselben Quellen und Tests.</p>
-<h2 data-anchor="module-und-werkzeuge">Module und Werkzeuge</h2><div class="tbl"><table><thead><tr><th scope="col">Pfad</th><th scope="col">Aufgabe</th></tr></thead><tbody><tr><td><code>common/</code></td><td>Regelmodell, Zeitparser, Sperrdienst und Speichervertrag; ohne Paper-Abhängigkeit.</td></tr><tr><td><code>protocol/</code></td><td>PacketEvents-Anbindung und private, versetzte Bibliotheken.</td></tr><tr><td><code>paper/</code></td><td>Plugin, Befehle, Konfiguration, Menü, Schutz und YAML-Speicher für Paper/Purpur 26.1 und kompatible neuere Stände.</td></tr><tr><td><code>paper-1.21/</code></td><td>Kompiliert dieselben Paper-Quellen und Tests gegen die 1.21-API.</td></tr><tr><td><code>scripts/</code></td><td>Build, Versionierung, Dokumentations- und Artefaktprüfung.</td></tr><tr><td><code>docs/</code></td><td>Offline-Handbuch mit lokalen Styles und JavaScript.</td></tr><tr><td><code>dist/</code></td><td>Geprüfte JARs, Quellarchiv und SHA256SUMS.txt.</td></tr></tbody></table></div><p>Du brauchst JDK 25 oder neuer und Python ab 3.10. Das Windows-Skript läuft mit PowerShell 5.1 oder 7 und findet Maven im PATH oder unter <code>.tools/</code>. Einen eigenen Pfad kannst du mit <code>-MavenPath</code> angeben. Fehlt Maven, wird Version 3.9.11 mit SHA-512-Prüfung geladen; <code>-Offline</code> verhindert diesen Download.</p><h2 data-anchor="vollstaendiger-build-unter-windows">Vollständiger Build unter Windows</h2><pre data-lang="shell">build_all_jars.bat -Coverage
-build_all_jars.bat -Coverage -Offline</pre><p>Der Build prüft Versionen und Dokumentation, führt die Skript- und Maven-Tests aus, erstellt beide JARs und prüft deren Metadaten, Bytecode und Paketisolierung. Erst danach werden die Dateien für <code>dist/</code> vorbereitet. Das Quellarchiv enthält Quellen, Ressourcen und Builddateien. Ignorierte lokale Daten und Buildausgaben bleiben draußen.</p><h2 data-anchor="mit-eigenem-maven">Mit eigenem Maven</h2><pre data-lang="shell">python scripts/check-version.py
-python scripts/check-docs.py
-python -m unittest discover -s scripts -p test_project_tools.py
-mvn -B -ntp -Pcoverage clean verify
-python scripts/prepare-release.py</pre><h2 data-anchor="pruefumfang">Was die Prüfungen belegen</h2><p>JUnit prüft Zeitangaben einschließlich Zeitumstellung, Ablauf und Speicherfehler, Verwaltungsrechte, Menüs, Konfigurationsvalidierung, Schutzereignisse und den Anzeige-Cache. Die gemeinsamen Paper-Tests laufen gegen beide APIs. Python prüft Dokumentationsverweise und die Zusammenstellung des Quellarchivs. Die Artefaktprüfung kontrolliert die fertigen JARs und Prüfsummen.</p><p>JaCoCo-Berichte stehen nach <code>-Coverage</code> unter <code>common/target/site/jacoco/</code>, <code>protocol/target/site/jacoco/</code>, <code>paper/target/site/jacoco/</code> und <code>paper-1.21/target/site/jacoco/</code>. Unit-Tests sind keine Aussage über vollständige Client- oder Fremdplugin-Kompatibilität. Für ein Event die <a href="#/betrieb/vor-jedem-event-pruefen">Spielerprüfliste</a> ausführen.</p><h2 data-anchor="optionale-lokale-laufzeitprobe">Optionale lokale Laufzeitprobe</h2><p><code>powershell -File scripts/test-runtime.ps1</code> prüft vorhandene, ausschließlich an 127.0.0.1 gebundene Testserver unter <code>.tools/runtime-1.21/</code>, <code>.tools/runtime-26/</code> und <code>.tools/runtime-26.3/</code>. Vorausgesetzt werden deren paper.jar, Bibliotheken, Konfiguration und bereits akzeptierte EULA sowie ein erfolgreicher Build. Das Skript lädt keine Server herunter und verändert keine EULA. Es baut eine eigene Prüfplugin-JAR, startet jede Instanz zweimal und prüft Ergebnisse gegen den Hash der aktuellen Plugin-JAR. Die Prüfquelle liegt unter <code>scripts/runtime-probe/</code>.</p><p>Diese Probe verwendet native ItemStacks, echte Paper-Ereignisregistrierung mit synthetischen Spielerevents und Paketserialisierung. Sie verbindet keinen Minecraft-Client und ersetzt die Spielerprüfliste nicht.</p><h2 data-anchor="versionen-pflegen">Versionen pflegen</h2><pre data-lang="shell">python scripts/set-version.py --increment patch</pre><p>Der Versionshelfer aktualisiert die Maven-Versionen. README und aktuelle Versionsanzeige werden anschließend angepasst; alte Changelog-Einträge bleiben erhalten. Neue Änderungen, Datum und Update-Hinweise anschließend im Changelog eintragen. Ein lokaler Build veröffentlicht und installiert nichts.</p><h2 data-anchor="automatischer-build">Automatischer Build</h2><p>Die Datei <code>.github/workflows/build.yml</code> beschreibt denselben Prüflauf für GitHub Actions und stellt die geprüften Dateien als Build-Artefakt bereit. Ein zur Projektversion passender <code>v*</code>-Tag veröffentlicht nach erfolgreicher Prüfung beide JARs, das Quellarchiv und <code>SHA256SUMS.txt</code> als GitHub Release. Neue Releases verwenden stabile Versionen ohne Vorabkennung. Neue Tags erst nach erfolgreichem Build auf <code>main</code> pushen. Die Datei <code>.github/workflows/pages.yml</code> veröffentlicht das Handbuch aus <code>docs/</code> über GitHub Pages. Es wird kein Server installiert.</p>
-</section>
-
-<section class="page" id="changelogVersions" id="changelog" data-title="Changelog" data-group="Entwicklung" data-id="changelog">
-<h1>Änderungen und Update-Hinweise</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<section class="page" id="changelogVersions" id="changelog" data-title="Changelog" data-group="Betrieb" data-id="changelog">
+<h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
 <h2 data-anchor="v0-3-1">v0.3.1</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
 <ul><li>Das Startbanner verwendet die eigene Handbuchfarbe.</li><li>Updateprüfung, Status und bestätigter Download für den nächsten normalen Serverstart. Die installierte Plattformvariante bleibt erhalten; ungültige Downloads ersetzen keine Dateien.</li><li>YAML-Änderungen werden vor dem Dateiaustausch gegen dieselbe UTF-8-Größengrenze wie beim Laden geprüft. Zu große Änderungen lassen Daten, aktive Zustände und die Vorgängersicherung erhalten.</li><li>Regressionstests prüfen Umlaute, die unveränderte Sicherung und das erneute Laden nach einer abgewiesenen Änderung.</li></ul>
@@ -961,15 +1012,24 @@ python scripts/prepare-release.py</pre><h2 data-anchor="pruefumfang">Was die Pr�
 <h2 data-anchor="v0-1-1-alpha">v0.1.1-alpha</h2><p class=""><time datetime="2026-11-21">21.11.2026</time> · Qualitätsüberarbeitung</p><h3 data-anchor="fehlerbehebungen-3">Fehlerbehebungen</h3><ul><li>Eigene Prüfungen für Rüstungsständer und gezielte Entity-Interaktionen ergänzt.</li><li>Alte Entity-Anzeigen werden bei Weltwechsel und Respawn verworfen.</li><li>Ein neu geöffnetes Menü beendet eine vorherige Chat-Eingabe.</li><li>Tab-Vorschläge beachten Einzelrechte ohne zusätzliches Ansichtsrecht und unterstützen freigeben vollständig.</li><li>Ungültige Zeitzonen werden als Konfigurationsfehler gemeldet; Zeitangaben verwenden einen einheitlichen aktuellen Zeitpunkt.</li></ul><h3 data-anchor="projekt-und-dokumentation">Projekt und Dokumentation</h3><ul><li>Handbuch mit Themennavigation, Abschnittslinks, Volltextsuche, Farbschemata, Druckansicht, Befehlsfilter und Befehlsvorschau. Die Gestaltung und eingebetteten Schriften sind direkt aus der PunishSystem-index.html übernommen; ItemLock verwendet einen türkisen Akzent.</li><li>Vollständige Konfigurationsreferenzen, Wiederherstellung, Update-Anleitung und Fehlersuche ergänzt.</li><li>Regressionstests, Dokumentationsprüfung und abgesicherte Artefaktvorbereitung ergänzt; Maven-Dateien strukturiert.</li><li>Quellcode auf GitHub, geprüfte Downloads als Vorabversion und Online-Handbuch über GitHub Pages veröffentlicht; Release- und Pages-Workflows ergänzt.</li></ul><h3 data-anchor="update-4">Update</h3><p>Die JAR bei gestopptem Server ersetzen. Konfigurationsschlüssel, Permissions und Speicherformat 1 bleiben kompatibel. Keine neuen Pflichtfelder und keine Datenmigration. Die Version bleibt eine Alpha; konkrete Serverplugins und Clientdarstellung vor dem Event prüfen.</p><h2 data-anchor="v0-1-0-alpha">v0.1.0-alpha</h2><p class=""><time datetime="2026-11-21">21.11.2026</time> · erste lokale Alpha</p><p>Serverweite Itemtyp-Sperren mit Dauern und Endzeiten, graue Anzeige ohne Resourcepack, Menü- und Befehlsverwaltung, ausdrücklicher Bypass, YAML-Speicherung und zwei Paper-Varianten.</p>
 </section>
 
-<section class="page" id="lizenz" data-title="Lizenz und Bibliotheken" data-group="Entwicklung" data-id="lizenz">
-<h1>Lizenz und eingebettete Bibliotheken</h1>
-<p class="lead">ItemLock und das zugehörige Quellarchiv stehen unter GPL-3.0. Hier findest du auch die Lizenzhinweise der eingebetteten Bibliotheken.</p>
-<h2 data-anchor="itemlock">ItemLock</h2><p>Der vollständige Text steht in <a href="licenses/PROJECT.txt">LICENSE</a> und in jeder JAR unter <code>META-INF/LICENSE</code>. Herkunft, Versionen und Quellen der eingebetteten Bibliotheken stehen in <a href="licenses/THIRD_PARTY.txt">THIRD_PARTY.md</a>. Das zugehörige Quellarchiv liegt neben den JARs unter <code>dist/</code>.</p><h2 data-anchor="bibliotheken">Bibliotheken</h2><div class="tbl"><table><thead><tr><th scope="col">Bibliothek</th><th scope="col">Version</th><th scope="col">Lizenz und Einbettung</th></tr></thead><tbody><tr><td>PacketEvents API, Spigot und Netty-Common</td><td>2.14.0</td><td>GPL-3.0, mit eigenen Paketnamen eingebettet.</td></tr><tr><td>Adventure API, Key und NBT</td><td>4.26.1</td><td>MIT, private Kopie im Protokollmodul.</td></tr><tr><td>Examination API und String</td><td>1.3.0</td><td>MIT, private Kopie im Protokollmodul.</td></tr><tr><td>Gson</td><td>2.13.2</td><td>Apache-2.0, private Kopie im Protokollmodul.</td></tr></tbody></table></div><p>Die unveränderten Lizenzhinweise zusätzlicher Bibliotheken liegen in der JAR unter <code>META-INF/licenses/</code>. Paper stellt seine API, Netty, native Adventure-Texte und SnakeYAML zur Laufzeit bereit. Die getrennten Paketnamen verhindern eine Vermischung der privaten Protokollbibliotheken mit Papers nativen Adventure-Typen.</p><h2 data-anchor="handbuch">Handbuch</h2><p>Das Handbuch basiert auf der HTML-Vorlage von PunishSystem. Gestaltung, Navigation, Suche und Druckansicht sind übernommen; Inhalte und Befehlsvorschau gehören zu ItemLock. Poppins und JetBrains Mono sind für die Offline-Nutzung eingebettet und stehen unter SIL Open Font License 1.1. Die zugehörigen Copyright-Hinweise bleiben im HTML-Quelltext erhalten. Suche und Beispiele übertragen keine Daten an externe Dienste. Die Farbschemawahl wird, sofern der Browser es erlaubt, nur lokal gespeichert.</p>
+<section class="page" id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Hilfe" data-id="fehlerbehebung">
+<h1>Fehlerbehebung</h1>
+<p class="lead">Lies die Aktivierungsmeldung im Serverlog und führe <code>/itemlock diagnostics</code> aus. Die Tabelle hilft dir, die betroffene Einstellung oder Datei zu finden.</p>
+<h2 data-anchor="haeufige-symptome">Häufige Symptome</h2><div class="tbl"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Prüfung und nächster Schritt</th></tr></thead><tbody><tr><td>ItemLock ist deaktiviert oder der Befehl fehlt.</td><td>Ersten ItemLock-Fehler im Serverlog lesen. Java und JAR-Variante prüfen; danach Konfiguration und Sperrdatei korrigieren.</td></tr><tr><td>Eine Sperre wirkt für einen Spieler nicht.</td><td>Aktive Regel mit info prüfen. Effektives itemlock.bypass einschließlich Wildcards im Berechtigungsplugin kontrollieren.</td></tr><tr><td>Tab zeigt eine erwartete Aktion nicht.</td><td>Das Recht dieser Aktion prüfen: manage, view, reload oder diagnostics. Deutsche Aliase verwenden dieselbe Prüfung.</td></tr><tr><td>Item lässt sich nicht bewegen, sieht aber normal aus.</td><td>Log auf „Graue Itemanzeige fehlgeschlagen“ prüfen. Server- und Protokollplugins in einer Testumgebung gemeinsam prüfen; serverseitige Sperren können weiter aktiv sein.</td></tr><tr><td>„Die Sperre wurde inzwischen geändert“.</td><td>Regel oder Endzeit hat sich seit Öffnen der Ansicht geändert. Menü neu öffnen oder info erneut abfragen.</td></tr><tr><td>„Die Speicherwarteschlange ist voll“.</td><td>Kurz warten, diagnostics prüfen und bei anhaltender Last Datenträger und Serverlog untersuchen.</td></tr><tr><td>„Die Änderung konnte nicht gespeichert werden“.</td><td>Schreibrechte, freien Speicherplatz und Dateisperren prüfen. Der vorherige Sperrstand bleibt aktiv.</td></tr><tr><td>Reload wird abgewiesen.</td><td>Datei und Schlüssel aus der Logursache prüfen: Zone, Zahlenbereiche, überlappende Plätze, fehlende Texte oder YAML-Fehler.</td></tr><tr><td>„Endzeit muss in der Zukunft liegen“.</td><td>Eine Uhrzeit gilt heute. Für morgen ein Datum angeben und die konfigurierte Zeitzone prüfen.</td></tr><tr><td>„Uhrzeit ist wegen der Zeitumstellung nicht eindeutig“.</td><td>Datum und Uhrzeit mit ausdrücklichem UTC-Offset verwenden.</td></tr><tr><td>Barrier-Träger bleibt nach Freigabe sichtbar.</td><td>ItemLock aktivieren, Spieler einloggen und Ausrüstung prüfen. Originaldaten erhalten; bei beschädigtem Träger das Log und eine vollständige Sicherung heranziehen.</td></tr><tr><td>„Sperrdatei fehlt, aber Sicherung vorhanden“.</td><td>Gestoppt eine intakte Hauptdatei aus der Sicherung wiederherstellen; die .bak nicht vorschnell löschen.</td></tr></tbody></table></div><h2 data-anchor="startfehler-auf-paper-26-3-mit-aelteren-itemlock-versionen">Startfehler auf Paper 26.3 mit älteren ItemLock-Versionen</h2><p>Die Meldung <code>NMS_ITEM_STACK_CLASS is null</code> in PacketEvents entsteht mit der in ItemLock v0.1.1-alpha und v0.1.2-alpha eingebetteten Version 2.13.0 auf Paper 26.3. ItemLock bleibt danach deaktiviert; „plugin is disabled“ beim Befehl ist ein Folgefehler. Bei gestopptem Server die passende ItemLock-JAR ab v0.1.4-alpha mit PacketEvents 2.14.0 einsetzen und normal neu starten. Ein separates PacketEvents-Plugin ersetzt die eingebettete Bibliothek nicht.</p><h2 data-anchor="fehler-nachvollziehbar-melden">Fehler nachvollziehbar melden</h2><p>Pluginversion, Minecraft-/Paper-Version, Java-Version, genaue Schritte, erwartetes Verhalten und die erste zugehörige Ausnahme mit Ursache festhalten. Relevante Konfigurationsschlüssel und andere beteiligte Plugins nennen. Private Spielerdaten und vollständige Serversicherungen nicht öffentlich hochladen.</p><h2 data-anchor="kontrolliert-eingrenzen">Kontrolliert eingrenzen</h2><p>Eine separate Testinstanz mit derselben Serverreihe und einer Kopie der relevanten Konfiguration verwenden. Zuerst ohne weitere Plugins prüfen, dann die tatsächlich beteiligten Plugins schrittweise ergänzen. Originalitems und Weltdaten vor Veränderungen sichern.</p>
 </section>
 
+<section class="page" data-id="faq" data-group="Hilfe" data-title="Häufige Fragen">
+<h1>Häufige Fragen</h1>
+<p class="lead">Antworten zu Benutzung und Betrieb. Für konkrete Fehlermeldungen nutze die <a href="#/fehlerbehebung">Fehlerbehebung</a>.</p>
+<details><summary>Umgeht das Verwaltungsrecht die Sperren?</summary><div><p>Nein. Dafür ist das gesonderte Recht <code>itemlock.bypass</code> nötig. Es ist standardmäßig nicht vergeben und gilt nicht für Automaten.</p></div></details>
+<details><summary>Teilen mehrere Server ihre Sperrlisten?</summary><div><p>Nein. Eine Sperre gilt auf einem Server in allen Welten und Spielmodi. Mehrere Server haben unabhängige Sperrlisten.</p></div></details>
+<details><summary>Wird ein vorbereitetes Update sofort aktiv?</summary><div><p>Nein. Die geprüfte JAR wird für den nächsten normalen Serverstart vorbereitet. Sichere vorher die Daten und folge <a href="#/betrieb">Betrieb und Updates</a>.</p></div></details>
+</section>
+
+<!-- SHARED:development-guide -->
 <section class="page" data-id="projektstandard" data-title="Entwicklung" data-group="Projekt">
 <h1>Entwicklung</h1>
-<p><code>common/</code> enthält die Logik ohne Server-API. Die Module <code>paper, paper-1.21</code> bauen die jeweiligen Server-JARs. Die Befehle zum Bauen und Veröffentlichen sind in allen Projekten gleich und stammen aus PunishSystem.</p>
+<p><code>common/</code> enthält die Logik ohne Server-API. Die Plattformmodule binden sie an den jeweiligen Server an. Alle Module stehen in <code>pom.xml</code>; <code>scripts/project.json</code> nennt die Module, deren JARs veröffentlicht werden. Fachlich benötigte Zusatzmodule bleiben Teil des jeweiligen Projekts.</p>
 <h2 data-anchor="verbindliche-ablage">Die wichtigsten Dateien</h2>
 <p>Das Offline-Handbuch liegt in <code>docs/index.html</code>. Unter <code>scripts/</code> stehen die Werkzeuge; <code>scripts/project.json</code> nennt Projekt, Repository und Release-Module. <code>target/</code>, <code>dist/</code> und <code>.tools/</code> sind lokale Ausgaben. Auch <code>AGENTS.md</code> bleibt lokal.</p>
 <h2 data-anchor="build-und-pruefung">Bauen</h2>
@@ -986,14 +1046,948 @@ python scripts/prepare-release.py</pre>
 <h2 data-anchor="versionen-und-releases">Eine Version veröffentlichen</h2>
 <p>Ein Build ändert keine Versionsnummer. Für Fehlerkorrekturen und kleine Erweiterungen erhöhen wir Patch, für größere Funktionspakete Minor. Jede Plugin-Reihe behält ihre Hauptnummer. Reine Dokumentations- und Werkzeugpflege braucht keinen Plugin-Release.</p>
 <pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch</pre>
-<p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build und Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
+<p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build auf Windows und Linux sowie Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
 <h2 data-anchor="gemeinsamen-standard-pflegen">Die gemeinsame Vorlage pflegen</h2>
-<p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Plugin-Inhalte und Versionsnummern werden dabei nicht übernommen.</p>
+<p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Die gemeinsame Oberfläche und markierte Textbausteine werden identisch übertragen. Plugin-Inhalte, Plattformmodule, Lizenzbedingungen und Versionsnummern bleiben projektspezifisch.</p>
 <h2 data-anchor="grenzen-der-automatischen-pruefung">Was der Build prüft</h2>
 <p>Der Build prüft Quellen, Tests, Handbuchlinks und fertige Archive. Das ist kein Spielertest: Das Zusammenspiel mit deinen Plugins, vorhandenen Welten und Clients muss auf einem getrennten Server geprüft werden. Die Werkzeuge installieren nichts auf einem laufenden Server.</p>
 </section>
+<!-- /SHARED:development-guide -->
 
-  </main>
+<section class="page" id="entwickeln" data-title="Bauen und Prüfen" data-group="Projekt" data-id="entwickeln">
+<h1>Projekt, Build und Prüfungen</h1>
+<p class="lead">Das Maven-Projekt baut unabhängig von benachbarten Plugins. Beide Paper-Varianten verwenden dieselben Quellen und Tests.</p>
+<h2 data-anchor="module-und-werkzeuge">Module und Werkzeuge</h2><div class="tbl"><table><thead><tr><th scope="col">Pfad</th><th scope="col">Aufgabe</th></tr></thead><tbody><tr><td><code>common/</code></td><td>Regelmodell, Zeitparser, Sperrdienst und Speichervertrag; ohne Paper-Abhängigkeit.</td></tr><tr><td><code>protocol/</code></td><td>PacketEvents-Anbindung und private, versetzte Bibliotheken.</td></tr><tr><td><code>paper/</code></td><td>Plugin, Befehle, Konfiguration, Menü, Schutz und YAML-Speicher für Paper/Purpur 26.1 und kompatible neuere Stände.</td></tr><tr><td><code>paper-1.21/</code></td><td>Kompiliert dieselben Paper-Quellen und Tests gegen die 1.21-API.</td></tr><tr><td><code>scripts/</code></td><td>Build, Versionierung, Dokumentations- und Artefaktprüfung.</td></tr><tr><td><code>docs/</code></td><td>Offline-Handbuch mit lokalen Styles und JavaScript.</td></tr><tr><td><code>dist/</code></td><td>Geprüfte JARs, Quellarchiv und SHA256SUMS.txt.</td></tr></tbody></table></div><p>Du brauchst JDK 25 oder neuer und Python ab 3.10. Das Windows-Skript läuft mit PowerShell 5.1 oder 7 und findet Maven im PATH oder unter <code>.tools/</code>. Einen eigenen Pfad kannst du mit <code>-MavenPath</code> angeben. Fehlt Maven, wird Version 3.9.11 mit SHA-512-Prüfung geladen; <code>-Offline</code> verhindert diesen Download.</p><h2 data-anchor="vollstaendiger-build-unter-windows">Vollständiger Build unter Windows</h2><pre data-lang="shell">build_all_jars.bat -Coverage
+build_all_jars.bat -Coverage -Offline</pre><p>Der Build prüft Versionen und Dokumentation, führt die Skript- und Maven-Tests aus, erstellt beide JARs und prüft deren Metadaten, Bytecode und Paketisolierung. Erst danach werden die Dateien für <code>dist/</code> vorbereitet. Das Quellarchiv enthält Quellen, Ressourcen und Builddateien. Ignorierte lokale Daten und Buildausgaben bleiben draußen.</p><h2 data-anchor="mit-eigenem-maven">Mit eigenem Maven</h2><pre data-lang="shell">python scripts/check-version.py
+python scripts/check-docs.py
+python -m unittest discover -s scripts -p test_project_tools.py
+mvn -B -ntp -Pcoverage clean verify
+python scripts/prepare-release.py</pre><h2 data-anchor="pruefumfang">Was die Prüfungen belegen</h2><p>JUnit prüft Zeitangaben einschließlich Zeitumstellung, Ablauf und Speicherfehler, Verwaltungsrechte, Menüs, Konfigurationsvalidierung, Schutzereignisse und den Anzeige-Cache. Die gemeinsamen Paper-Tests laufen gegen beide APIs. Python prüft Dokumentationsverweise und die Zusammenstellung des Quellarchivs. Die Artefaktprüfung kontrolliert die fertigen JARs und Prüfsummen.</p><p>JaCoCo-Berichte stehen nach <code>-Coverage</code> unter <code>common/target/site/jacoco/</code>, <code>protocol/target/site/jacoco/</code>, <code>paper/target/site/jacoco/</code> und <code>paper-1.21/target/site/jacoco/</code>. Unit-Tests sind keine Aussage über vollständige Client- oder Fremdplugin-Kompatibilität. Für ein Event die <a href="#/betrieb/vor-jedem-event-pruefen">Spielerprüfliste</a> ausführen.</p><h2 data-anchor="optionale-lokale-laufzeitprobe">Optionale lokale Laufzeitprobe</h2><p><code>powershell -File scripts/test-runtime.ps1</code> prüft vorhandene, ausschließlich an 127.0.0.1 gebundene Testserver unter <code>.tools/runtime-1.21/</code>, <code>.tools/runtime-26/</code> und <code>.tools/runtime-26.3/</code>. Vorausgesetzt werden deren paper.jar, Bibliotheken, Konfiguration und bereits akzeptierte EULA sowie ein erfolgreicher Build. Das Skript lädt keine Server herunter und verändert keine EULA. Es baut eine eigene Prüfplugin-JAR, startet jede Instanz zweimal und prüft Ergebnisse gegen den Hash der aktuellen Plugin-JAR. Die Prüfquelle liegt unter <code>scripts/runtime-probe/</code>.</p><p>Diese Probe verwendet native ItemStacks, echte Paper-Ereignisregistrierung mit synthetischen Spielerevents und Paketserialisierung. Sie verbindet keinen Minecraft-Client und ersetzt die Spielerprüfliste nicht.</p><h2 data-anchor="versionen-pflegen">Versionen pflegen</h2><pre data-lang="shell">python scripts/set-version.py --increment patch</pre><p>Der Versionshelfer aktualisiert die Maven-Versionen. README und aktuelle Versionsanzeige werden anschließend angepasst; alte Changelog-Einträge bleiben erhalten. Neue Änderungen, Datum und Update-Hinweise anschließend im Changelog eintragen. Ein lokaler Build veröffentlicht und installiert nichts.</p><h2 data-anchor="automatischer-build">Automatischer Build</h2><p>Die Datei <code>.github/workflows/build.yml</code> beschreibt denselben Prüflauf für GitHub Actions und stellt die geprüften Dateien als Build-Artefakt bereit. Ein zur Projektversion passender <code>v*</code>-Tag veröffentlicht nach erfolgreicher Prüfung beide JARs, das Quellarchiv und <code>SHA256SUMS.txt</code> als GitHub Release. Neue Releases verwenden stabile Versionen ohne Vorabkennung. Neue Tags erst nach erfolgreichem Build auf <code>main</code> pushen. Die Datei <code>.github/workflows/pages.yml</code> veröffentlicht das Handbuch aus <code>docs/</code> über GitHub Pages. Es wird kein Server installiert.</p>
+</section>
+
+<section class="page" data-id="lizenz" data-anchor-aliases="handbuch: itemlock:" data-group="Projekt" data-title="Lizenzen">
+<h1>Lizenzen</h1>
+<p class="lead">Plugin, Handbuchoberfläche und Schriften haben die folgenden Lizenzbedingungen. Die vollständigen Texte sind auch offline enthalten.</p>
+<h2 data-anchor="plugin">Plugin und Quellcode</h2>
+<p>Plugin und Quellcode stehen unter der <a href="licenses/PROJECT.txt">GPL-3.0-Lizenz</a>. Maßgeblich ist die Datei <code>LICENSE</code> im Repository.</p>
+<details data-anchor="vollstaendige-pluginlizenz"><summary>Vollständige GPL-3.0-Lizenz</summary><div><pre class="license-text" data-source="LICENSE">                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. &lt;https://fsf.org/&gt;
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+                            Preamble
+
+  The GNU General Public License is a free, copyleft license for
+software and other kinds of works.
+
+  The licenses for most software and other practical works are designed
+to take away your freedom to share and change the works.  By contrast,
+the GNU General Public License is intended to guarantee your freedom to
+share and change all versions of a program--to make sure it remains free
+software for all its users.  We, the Free Software Foundation, use the
+GNU General Public License for most of our software; it applies also to
+any other work released this way by its authors.  You can apply it to
+your programs, too.
+
+  When we speak of free software, we are referring to freedom, not
+price.  Our General Public Licenses are designed to make sure that you
+have the freedom to distribute copies of free software (and charge for
+them if you wish), that you receive source code or can get it if you
+want it, that you can change the software or use pieces of it in new
+free programs, and that you know you can do these things.
+
+  To protect your rights, we need to prevent others from denying you
+these rights or asking you to surrender the rights.  Therefore, you have
+certain responsibilities if you distribute copies of the software, or if
+you modify it: responsibilities to respect the freedom of others.
+
+  For example, if you distribute copies of such a program, whether
+gratis or for a fee, you must pass on to the recipients the same
+freedoms that you received.  You must make sure that they, too, receive
+or can get the source code.  And you must show them these terms so they
+know their rights.
+
+  Developers that use the GNU GPL protect your rights with two steps:
+(1) assert copyright on the software, and (2) offer you this License
+giving you legal permission to copy, distribute and/or modify it.
+
+  For the developers' and authors' protection, the GPL clearly explains
+that there is no warranty for this free software.  For both users' and
+authors' sake, the GPL requires that modified versions be marked as
+changed, so that their problems will not be attributed erroneously to
+authors of previous versions.
+
+  Some devices are designed to deny users access to install or run
+modified versions of the software inside them, although the manufacturer
+can do so.  This is fundamentally incompatible with the aim of
+protecting users' freedom to change the software.  The systematic
+pattern of such abuse occurs in the area of products for individuals to
+use, which is precisely where it is most unacceptable.  Therefore, we
+have designed this version of the GPL to prohibit the practice for those
+products.  If such problems arise substantially in other domains, we
+stand ready to extend this provision to those domains in future versions
+of the GPL, as needed to protect the freedom of users.
+
+  Finally, every program is threatened constantly by software patents.
+States should not allow patents to restrict development and use of
+software on general-purpose computers, but in those that do, we wish to
+avoid the special danger that patents applied to a free program could
+make it effectively proprietary.  To prevent this, the GPL assures that
+patents cannot be used to render the program non-free.
+
+  The precise terms and conditions for copying, distribution and
+modification follow.
+
+                       TERMS AND CONDITIONS
+
+  0. Definitions.
+
+  "This License" refers to version 3 of the GNU General Public License.
+
+  "Copyright" also means copyright-like laws that apply to other kinds of
+works, such as semiconductor masks.
+
+  "The Program" refers to any copyrightable work licensed under this
+License.  Each licensee is addressed as "you".  "Licensees" and
+"recipients" may be individuals or organizations.
+
+  To "modify" a work means to copy from or adapt all or part of the work
+in a fashion requiring copyright permission, other than the making of an
+exact copy.  The resulting work is called a "modified version" of the
+earlier work or a work "based on" the earlier work.
+
+  A "covered work" means either the unmodified Program or a work based
+on the Program.
+
+  To "propagate" a work means to do anything with it that, without
+permission, would make you directly or secondarily liable for
+infringement under applicable copyright law, except executing it on a
+computer or modifying a private copy.  Propagation includes copying,
+distribution (with or without modification), making available to the
+public, and in some countries other activities as well.
+
+  To "convey" a work means any kind of propagation that enables other
+parties to make or receive copies.  Mere interaction with a user through
+a computer network, with no transfer of a copy, is not conveying.
+
+  An interactive user interface displays "Appropriate Legal Notices"
+to the extent that it includes a convenient and prominently visible
+feature that (1) displays an appropriate copyright notice, and (2)
+tells the user that there is no warranty for the work (except to the
+extent that warranties are provided), that licensees may convey the
+work under this License, and how to view a copy of this License.  If
+the interface presents a list of user commands or options, such as a
+menu, a prominent item in the list meets this criterion.
+
+  1. Source Code.
+
+  The "source code" for a work means the preferred form of the work
+for making modifications to it.  "Object code" means any non-source
+form of a work.
+
+  A "Standard Interface" means an interface that either is an official
+standard defined by a recognized standards body, or, in the case of
+interfaces specified for a particular programming language, one that
+is widely used among developers working in that language.
+
+  The "System Libraries" of an executable work include anything, other
+than the work as a whole, that (a) is included in the normal form of
+packaging a Major Component, but which is not part of that Major
+Component, and (b) serves only to enable use of the work with that
+Major Component, or to implement a Standard Interface for which an
+implementation is available to the public in source code form.  A
+"Major Component", in this context, means a major essential component
+(kernel, window system, and so on) of the specific operating system
+(if any) on which the executable work runs, or a compiler used to
+produce the work, or an object code interpreter used to run it.
+
+  The "Corresponding Source" for a work in object code form means all
+the source code needed to generate, install, and (for an executable
+work) run the object code and to modify the work, including scripts to
+control those activities.  However, it does not include the work's
+System Libraries, or general-purpose tools or generally available free
+programs which are used unmodified in performing those activities but
+which are not part of the work.  For example, Corresponding Source
+includes interface definition files associated with source files for
+the work, and the source code for shared libraries and dynamically
+linked subprograms that the work is specifically designed to require,
+such as by intimate data communication or control flow between those
+subprograms and other parts of the work.
+
+  The Corresponding Source need not include anything that users
+can regenerate automatically from other parts of the Corresponding
+Source.
+
+  The Corresponding Source for a work in source code form is that
+same work.
+
+  2. Basic Permissions.
+
+  All rights granted under this License are granted for the term of
+copyright on the Program, and are irrevocable provided the stated
+conditions are met.  This License explicitly affirms your unlimited
+permission to run the unmodified Program.  The output from running a
+covered work is covered by this License only if the output, given its
+content, constitutes a covered work.  This License acknowledges your
+rights of fair use or other equivalent, as provided by copyright law.
+
+  You may make, run and propagate covered works that you do not
+convey, without conditions so long as your license otherwise remains
+in force.  You may convey covered works to others for the sole purpose
+of having them make modifications exclusively for you, or provide you
+with facilities for running those works, provided that you comply with
+the terms of this License in conveying all material for which you do
+not control copyright.  Those thus making or running the covered works
+for you must do so exclusively on your behalf, under your direction
+and control, on terms that prohibit them from making any copies of
+your copyrighted material outside their relationship with you.
+
+  Conveying under any other circumstances is permitted solely under
+the conditions stated below.  Sublicensing is not allowed; section 10
+makes it unnecessary.
+
+  3. Protecting Users' Legal Rights From Anti-Circumvention Law.
+
+  No covered work shall be deemed part of an effective technological
+measure under any applicable law fulfilling obligations under article
+11 of the WIPO copyright treaty adopted on 20 December 1996, or
+similar laws prohibiting or restricting circumvention of such
+measures.
+
+  When you convey a covered work, you waive any legal power to forbid
+circumvention of technological measures to the extent such circumvention
+is effected by exercising rights under this License with respect to
+the covered work, and you disclaim any intention to limit operation or
+modification of the work as a means of enforcing, against the work's
+users, your or third parties' legal rights to forbid circumvention of
+technological measures.
+
+  4. Conveying Verbatim Copies.
+
+  You may convey verbatim copies of the Program's source code as you
+receive it, in any medium, provided that you conspicuously and
+appropriately publish on each copy an appropriate copyright notice;
+keep intact all notices stating that this License and any
+non-permissive terms added in accord with section 7 apply to the code;
+keep intact all notices of the absence of any warranty; and give all
+recipients a copy of this License along with the Program.
+
+  You may charge any price or no price for each copy that you convey,
+and you may offer support or warranty protection for a fee.
+
+  5. Conveying Modified Source Versions.
+
+  You may convey a work based on the Program, or the modifications to
+produce it from the Program, in the form of source code under the
+terms of section 4, provided that you also meet all of these conditions:
+
+    a) The work must carry prominent notices stating that you modified
+    it, and giving a relevant date.
+
+    b) The work must carry prominent notices stating that it is
+    released under this License and any conditions added under section
+    7.  This requirement modifies the requirement in section 4 to
+    "keep intact all notices".
+
+    c) You must license the entire work, as a whole, under this
+    License to anyone who comes into possession of a copy.  This
+    License will therefore apply, along with any applicable section 7
+    additional terms, to the whole of the work, and all its parts,
+    regardless of how they are packaged.  This License gives no
+    permission to license the work in any other way, but it does not
+    invalidate such permission if you have separately received it.
+
+    d) If the work has interactive user interfaces, each must display
+    Appropriate Legal Notices; however, if the Program has interactive
+    interfaces that do not display Appropriate Legal Notices, your
+    work need not make them do so.
+
+  A compilation of a covered work with other separate and independent
+works, which are not by their nature extensions of the covered work,
+and which are not combined with it such as to form a larger program,
+in or on a volume of a storage or distribution medium, is called an
+"aggregate" if the compilation and its resulting copyright are not
+used to limit the access or legal rights of the compilation's users
+beyond what the individual works permit.  Inclusion of a covered work
+in an aggregate does not cause this License to apply to the other
+parts of the aggregate.
+
+  6. Conveying Non-Source Forms.
+
+  You may convey a covered work in object code form under the terms
+of sections 4 and 5, provided that you also convey the
+machine-readable Corresponding Source under the terms of this License,
+in one of these ways:
+
+    a) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by the
+    Corresponding Source fixed on a durable physical medium
+    customarily used for software interchange.
+
+    b) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by a
+    written offer, valid for at least three years and valid for as
+    long as you offer spare parts or customer support for that product
+    model, to give anyone who possesses the object code either (1) a
+    copy of the Corresponding Source for all the software in the
+    product that is covered by this License, on a durable physical
+    medium customarily used for software interchange, for a price no
+    more than your reasonable cost of physically performing this
+    conveying of source, or (2) access to copy the
+    Corresponding Source from a network server at no charge.
+
+    c) Convey individual copies of the object code with a copy of the
+    written offer to provide the Corresponding Source.  This
+    alternative is allowed only occasionally and noncommercially, and
+    only if you received the object code with such an offer, in accord
+    with subsection 6b.
+
+    d) Convey the object code by offering access from a designated
+    place (gratis or for a charge), and offer equivalent access to the
+    Corresponding Source in the same way through the same place at no
+    further charge.  You need not require recipients to copy the
+    Corresponding Source along with the object code.  If the place to
+    copy the object code is a network server, the Corresponding Source
+    may be on a different server (operated by you or a third party)
+    that supports equivalent copying facilities, provided you maintain
+    clear directions next to the object code saying where to find the
+    Corresponding Source.  Regardless of what server hosts the
+    Corresponding Source, you remain obligated to ensure that it is
+    available for as long as needed to satisfy these requirements.
+
+    e) Convey the object code using peer-to-peer transmission, provided
+    you inform other peers where the object code and Corresponding
+    Source of the work are being offered to the general public at no
+    charge under subsection 6d.
+
+  A separable portion of the object code, whose source code is excluded
+from the Corresponding Source as a System Library, need not be
+included in conveying the object code work.
+
+  A "User Product" is either (1) a "consumer product", which means any
+tangible personal property which is normally used for personal, family,
+or household purposes, or (2) anything designed or sold for incorporation
+into a dwelling.  In determining whether a product is a consumer product,
+doubtful cases shall be resolved in favor of coverage.  For a particular
+product received by a particular user, "normally used" refers to a
+typical or common use of that class of product, regardless of the status
+of the particular user or of the way in which the particular user
+actually uses, or expects or is expected to use, the product.  A product
+is a consumer product regardless of whether the product has substantial
+commercial, industrial or non-consumer uses, unless such uses represent
+the only significant mode of use of the product.
+
+  "Installation Information" for a User Product means any methods,
+procedures, authorization keys, or other information required to install
+and execute modified versions of a covered work in that User Product from
+a modified version of its Corresponding Source.  The information must
+suffice to ensure that the continued functioning of the modified object
+code is in no case prevented or interfered with solely because
+modification has been made.
+
+  If you convey an object code work under this section in, or with, or
+specifically for use in, a User Product, and the conveying occurs as
+part of a transaction in which the right of possession and use of the
+User Product is transferred to the recipient in perpetuity or for a
+fixed term (regardless of how the transaction is characterized), the
+Corresponding Source conveyed under this section must be accompanied
+by the Installation Information.  But this requirement does not apply
+if neither you nor any third party retains the ability to install
+modified object code on the User Product (for example, the work has
+been installed in ROM).
+
+  The requirement to provide Installation Information does not include a
+requirement to continue to provide support service, warranty, or updates
+for a work that has been modified or installed by the recipient, or for
+the User Product in which it has been modified or installed.  Access to a
+network may be denied when the modification itself materially and
+adversely affects the operation of the network or violates the rules and
+protocols for communication across the network.
+
+  Corresponding Source conveyed, and Installation Information provided,
+in accord with this section must be in a format that is publicly
+documented (and with an implementation available to the public in
+source code form), and must require no special password or key for
+unpacking, reading or copying.
+
+  7. Additional Terms.
+
+  "Additional permissions" are terms that supplement the terms of this
+License by making exceptions from one or more of its conditions.
+Additional permissions that are applicable to the entire Program shall
+be treated as though they were included in this License, to the extent
+that they are valid under applicable law.  If additional permissions
+apply only to part of the Program, that part may be used separately
+under those permissions, but the entire Program remains governed by
+this License without regard to the additional permissions.
+
+  When you convey a copy of a covered work, you may at your option
+remove any additional permissions from that copy, or from any part of
+it.  (Additional permissions may be written to require their own
+removal in certain cases when you modify the work.)  You may place
+additional permissions on material, added by you to a covered work,
+for which you have or can give appropriate copyright permission.
+
+  Notwithstanding any other provision of this License, for material you
+add to a covered work, you may (if authorized by the copyright holders of
+that material) supplement the terms of this License with terms:
+
+    a) Disclaiming warranty or limiting liability differently from the
+    terms of sections 15 and 16 of this License; or
+
+    b) Requiring preservation of specified reasonable legal notices or
+    author attributions in that material or in the Appropriate Legal
+    Notices displayed by works containing it; or
+
+    c) Prohibiting misrepresentation of the origin of that material, or
+    requiring that modified versions of such material be marked in
+    reasonable ways as different from the original version; or
+
+    d) Limiting the use for publicity purposes of names of licensors or
+    authors of the material; or
+
+    e) Declining to grant rights under trademark law for use of some
+    trade names, trademarks, or service marks; or
+
+    f) Requiring indemnification of licensors and authors of that
+    material by anyone who conveys the material (or modified versions of
+    it) with contractual assumptions of liability to the recipient, for
+    any liability that these contractual assumptions directly impose on
+    those licensors and authors.
+
+  All other non-permissive additional terms are considered "further
+restrictions" within the meaning of section 10.  If the Program as you
+received it, or any part of it, contains a notice stating that it is
+governed by this License along with a term that is a further
+restriction, you may remove that term.  If a license document contains
+a further restriction but permits relicensing or conveying under this
+License, you may add to a covered work material governed by the terms
+of that license document, provided that the further restriction does
+not survive such relicensing or conveying.
+
+  If you add terms to a covered work in accord with this section, you
+must place, in the relevant source files, a statement of the
+additional terms that apply to those files, or a notice indicating
+where to find the applicable terms.
+
+  Additional terms, permissive or non-permissive, may be stated in the
+form of a separately written license, or stated as exceptions;
+the above requirements apply either way.
+
+  8. Termination.
+
+  You may not propagate or modify a covered work except as expressly
+provided under this License.  Any attempt otherwise to propagate or
+modify it is void, and will automatically terminate your rights under
+this License (including any patent licenses granted under the third
+paragraph of section 11).
+
+  However, if you cease all violation of this License, then your
+license from a particular copyright holder is reinstated (a)
+provisionally, unless and until the copyright holder explicitly and
+finally terminates your license, and (b) permanently, if the copyright
+holder fails to notify you of the violation by some reasonable means
+prior to 60 days after the cessation.
+
+  Moreover, your license from a particular copyright holder is
+reinstated permanently if the copyright holder notifies you of the
+violation by some reasonable means, this is the first time you have
+received notice of violation of this License (for any work) from that
+copyright holder, and you cure the violation prior to 30 days after
+your receipt of the notice.
+
+  Termination of your rights under this section does not terminate the
+licenses of parties who have received copies or rights from you under
+this License.  If your rights have been terminated and not permanently
+reinstated, you do not qualify to receive new licenses for the same
+material under section 10.
+
+  9. Acceptance Not Required for Having Copies.
+
+  You are not required to accept this License in order to receive or
+run a copy of the Program.  Ancillary propagation of a covered work
+occurring solely as a consequence of using peer-to-peer transmission
+to receive a copy likewise does not require acceptance.  However,
+nothing other than this License grants you permission to propagate or
+modify any covered work.  These actions infringe copyright if you do
+not accept this License.  Therefore, by modifying or propagating a
+covered work, you indicate your acceptance of this License to do so.
+
+  10. Automatic Licensing of Downstream Recipients.
+
+  Each time you convey a covered work, the recipient automatically
+receives a license from the original licensors, to run, modify and
+propagate that work, subject to this License.  You are not responsible
+for enforcing compliance by third parties with this License.
+
+  An "entity transaction" is a transaction transferring control of an
+organization, or substantially all assets of one, or subdividing an
+organization, or merging organizations.  If propagation of a covered
+work results from an entity transaction, each party to that
+transaction who receives a copy of the work also receives whatever
+licenses to the work the party's predecessor in interest had or could
+give under the previous paragraph, plus a right to possession of the
+Corresponding Source of the work from the predecessor in interest, if
+the predecessor has it or can get it with reasonable efforts.
+
+  You may not impose any further restrictions on the exercise of the
+rights granted or affirmed under this License.  For example, you may
+not impose a license fee, royalty, or other charge for exercise of
+rights granted under this License, and you may not initiate litigation
+(including a cross-claim or counterclaim in a lawsuit) alleging that
+any patent claim is infringed by making, using, selling, offering for
+sale, or importing the Program or any portion of it.
+
+  11. Patents.
+
+  A "contributor" is a copyright holder who authorizes use under this
+License of the Program or a work on which the Program is based.  The
+work thus licensed is called the contributor's "contributor version".
+
+  A contributor's "essential patent claims" are all patent claims
+owned or controlled by the contributor, whether already acquired or
+hereafter acquired, that would be infringed by some manner, permitted
+by this License, of making, using, or selling its contributor version,
+but do not include claims that would be infringed only as a
+consequence of further modification of the contributor version.  For
+purposes of this definition, "control" includes the right to grant
+patent sublicenses in a manner consistent with the requirements of
+this License.
+
+  Each contributor grants you a non-exclusive, worldwide, royalty-free
+patent license under the contributor's essential patent claims, to
+make, use, sell, offer for sale, import and otherwise run, modify and
+propagate the contents of its contributor version.
+
+  In the following three paragraphs, a "patent license" is any express
+agreement or commitment, however denominated, not to enforce a patent
+(such as an express permission to practice a patent or covenant not to
+sue for patent infringement).  To "grant" such a patent license to a
+party means to make such an agreement or commitment not to enforce a
+patent against the party.
+
+  If you convey a covered work, knowingly relying on a patent license,
+and the Corresponding Source of the work is not available for anyone
+to copy, free of charge and under the terms of this License, through a
+publicly available network server or other readily accessible means,
+then you must either (1) cause the Corresponding Source to be so
+available, or (2) arrange to deprive yourself of the benefit of the
+patent license for this particular work, or (3) arrange, in a manner
+consistent with the requirements of this License, to extend the patent
+license to downstream recipients.  "Knowingly relying" means you have
+actual knowledge that, but for the patent license, your conveying the
+covered work in a country, or your recipient's use of the covered work
+in a country, would infringe one or more identifiable patents in that
+country that you have reason to believe are valid.
+
+  If, pursuant to or in connection with a single transaction or
+arrangement, you convey, or propagate by procuring conveyance of, a
+covered work, and grant a patent license to some of the parties
+receiving the covered work authorizing them to use, propagate, modify
+or convey a specific copy of the covered work, then the patent license
+you grant is automatically extended to all recipients of the covered
+work and works based on it.
+
+  A patent license is "discriminatory" if it does not include within
+the scope of its coverage, prohibits the exercise of, or is
+conditioned on the non-exercise of one or more of the rights that are
+specifically granted under this License.  You may not convey a covered
+work if you are a party to an arrangement with a third party that is
+in the business of distributing software, under which you make payment
+to the third party based on the extent of your activity of conveying
+the work, and under which the third party grants, to any of the
+parties who would receive the covered work from you, a discriminatory
+patent license (a) in connection with copies of the covered work
+conveyed by you (or copies made from those copies), or (b) primarily
+for and in connection with specific products or compilations that
+contain the covered work, unless you entered into that arrangement,
+or that patent license was granted, prior to 28 March 2007.
+
+  Nothing in this License shall be construed as excluding or limiting
+any implied license or other defenses to infringement that may
+otherwise be available to you under applicable patent law.
+
+  12. No Surrender of Others' Freedom.
+
+  If conditions are imposed on you (whether by court order, agreement or
+otherwise) that contradict the conditions of this License, they do not
+excuse you from the conditions of this License.  If you cannot convey a
+covered work so as to satisfy simultaneously your obligations under this
+License and any other pertinent obligations, then as a consequence you may
+not convey it at all.  For example, if you agree to terms that obligate you
+to collect a royalty for further conveying from those to whom you convey
+the Program, the only way you could satisfy both those terms and this
+License would be to refrain entirely from conveying the Program.
+
+  13. Use with the GNU Affero General Public License.
+
+  Notwithstanding any other provision of this License, you have
+permission to link or combine any covered work with a work licensed
+under version 3 of the GNU Affero General Public License into a single
+combined work, and to convey the resulting work.  The terms of this
+License will continue to apply to the part which is the covered work,
+but the special requirements of the GNU Affero General Public License,
+section 13, concerning interaction through a network will apply to the
+combination as such.
+
+  14. Revised Versions of this License.
+
+  The Free Software Foundation may publish revised and/or new versions of
+the GNU General Public License from time to time.  Such new versions will
+be similar in spirit to the present version, but may differ in detail to
+address new problems or concerns.
+
+  Each version is given a distinguishing version number.  If the
+Program specifies that a certain numbered version of the GNU General
+Public License "or any later version" applies to it, you have the
+option of following the terms and conditions either of that numbered
+version or of any later version published by the Free Software
+Foundation.  If the Program does not specify a version number of the
+GNU General Public License, you may choose any version ever published
+by the Free Software Foundation.
+
+  If the Program specifies that a proxy can decide which future
+versions of the GNU General Public License can be used, that proxy's
+public statement of acceptance of a version permanently authorizes you
+to choose that version for the Program.
+
+  Later license versions may give you additional or different
+permissions.  However, no additional obligations are imposed on any
+author or copyright holder as a result of your choosing to follow a
+later version.
+
+  15. Disclaimer of Warranty.
+
+  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
+HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY
+OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM
+IS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF
+ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+
+  16. Limitation of Liability.
+
+  IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
+WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS
+THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY
+GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE
+USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF
+DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD
+PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),
+EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGES.
+
+  17. Interpretation of Sections 15 and 16.
+
+  If the disclaimer of warranty and limitation of liability provided
+above cannot be given local legal effect according to their terms,
+reviewing courts shall apply local law that most closely approximates
+an absolute waiver of all civil liability in connection with the
+Program, unless a warranty or assumption of liability accompanies a
+copy of the Program in return for a fee.
+
+                     END OF TERMS AND CONDITIONS
+
+            How to Apply These Terms to Your New Programs
+
+  If you develop a new program, and you want it to be of the greatest
+possible use to the public, the best way to achieve this is to make it
+free software which everyone can redistribute and change under these terms.
+
+  To do so, attach the following notices to the program.  It is safest
+to attach them to the start of each source file to most effectively
+state the exclusion of warranty; and each file should have at least
+the "copyright" line and a pointer to where the full notice is found.
+
+    &lt;one line to give the program's name and a brief idea of what it does.&gt;
+    Copyright (C) &lt;year&gt;  &lt;name of author&gt;
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see &lt;https://www.gnu.org/licenses/&gt;.
+
+Also add information on how to contact you by electronic and paper mail.
+
+  If the program does terminal interaction, make it output a short
+notice like this when it starts in an interactive mode:
+
+    &lt;program&gt;  Copyright (C) &lt;year&gt;  &lt;name of author&gt;
+    This program comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+    This is free software, and you are welcome to redistribute it
+    under certain conditions; type `show c' for details.
+
+The hypothetical commands `show w' and `show c' should show the appropriate
+parts of the General Public License.  Of course, your program's commands
+might be different; for a GUI interface, you would use an "about box".
+
+  You should also get your employer (if you work as a programmer) or school,
+if any, to sign a "copyright disclaimer" for the program, if necessary.
+For more information on this, and how to apply and follow the GNU GPL, see
+&lt;https://www.gnu.org/licenses/&gt;.
+
+  The GNU General Public License does not permit incorporating your program
+into proprietary programs.  If your program is a subroutine library, you
+may consider it more useful to permit linking proprietary applications with
+the library.  If this is what you want to do, use the GNU Lesser General
+Public License instead of this License.  But first, please read
+&lt;https://www.gnu.org/licenses/why-not-lgpl.html&gt;.
+</pre></div></details>
+<h2 data-anchor="bibliotheken">Eingebettete Bibliotheken</h2>
+<p>PacketEvents und weitere Bibliotheken behalten ihre eigenen Lizenzbedingungen. Die Hinweise stehen auch in <a href="licenses/THIRD_PARTY.txt">THIRD_PARTY.txt</a>.</p>
+<details data-anchor="vollstaendige-bibliothekshinweise"><summary>Vollständige Bibliothekshinweise</summary><div><pre class="license-text" data-source="docs/licenses/THIRD_PARTY.txt"># Eingebettete Bibliotheken
+
+ItemLock v0.2.0 enthält PacketEvents 2.14.0 (API, Spigot-Implementierung und Netty-Common).
+
+- Projekt und Quellcode: https://github.com/retrooper/packetevents/tree/v2.14.0
+- Lizenz: GNU General Public License v3.0; vollständiger Text in LICENSE und in der JAR unter META-INF/LICENSE.
+- Einbettung: getrennte Paketnamen unter de.lightrixx.itemlock.libs; kein separates PacketEvents-Plugin erforderlich.
+- An PacketEvents selbst wurden keine Quellcodeänderungen vorgenommen; die Paketnamen werden beim Build versetzt.
+
+Zusätzlich enthalten sind Adventure API/Key/NBT 4.26.1 und Examination API/String 1.3.0, jeweils unter MIT-Lizenz, sowie Gson 2.13.2 unter Apache-2.0. Ihre Paketnamen liegen ebenfalls ausschließlich unter `de.lightrixx.itemlock.libs`. Die unveränderten Lizenzhinweise liegen unter `META-INF/licenses/` in der JAR.
+
+- Adventure, versioniertes Quellarchiv: https://repo.maven.apache.org/maven2/net/kyori/adventure-nbt/4.26.1/adventure-nbt-4.26.1-sources.jar
+- Examination, versioniertes Quellarchiv: https://repo.maven.apache.org/maven2/net/kyori/examination-api/1.3.0/examination-api-1.3.0-sources.jar
+- Gson: https://github.com/google/gson
+
+Paper stellt seine API, Netty, seine native Adventure-Text-API und SnakeYAML bereit. Die private Bibliothekskopie wird ausschließlich im Modul `protocol` versetzt; die Paper-Anbindung behält ihre nativen Adventure-Typen. Die JARs und der zugehörige ItemLock-Quellcode werden unter GPL-3.0 bereitgestellt.
+</pre></div></details>
+<!-- SHARED:interface-license -->
+<h2 data-anchor="handbuchoberflaeche">Handbuchoberfläche</h2>
+<p>Die gemeinsame Handbuchoberfläche stammt aus PunishSystem und steht unter der MIT-Lizenz. Der Lizenztext liegt zusätzlich unter <code>docs/licenses/PunishSystem-MIT.txt</code>.</p>
+<details data-anchor="vollstaendige-vorlagenlizenz"><summary>Vollständige Lizenz der Handbuchvorlage</summary><div><pre class="license-text" data-source="docs/licenses/PunishSystem-MIT.txt">MIT License
+
+Copyright (c) 2026 lightrixx (de.lightrixx)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></div></details>
+<!-- /SHARED:interface-license -->
+<!-- SHARED:font-licenses -->
+<h2 data-anchor="schriften">Schriften</h2>
+<p>Poppins und JetBrains Mono sind in die HTML-Datei eingebettet. Beide stehen unter der SIL Open Font License 1.1. Ihre Lizenzhinweise sind auch unter <code>docs/licenses/</code> enthalten.</p>
+<details data-anchor="vollstaendige-schriftlizenzen"><summary>Vollständige Schriftlizenzen</summary><div>
+<h3 data-anchor="poppins">Poppins</h3>
+<pre class="license-text" data-source="docs/licenses/Poppins-OFL.txt">Copyright 2014-2019 Indian Type Foundry (info@indiantypefoundry.com)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre>
+<h3 data-anchor="jetbrains-mono">JetBrains Mono</h3>
+<pre class="license-text" data-source="docs/licenses/JetBrainsMono-OFL.txt">Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre>
+</div></details>
+<!-- /SHARED:font-licenses -->
+</section>
+</main>
 
   <aside class="toc" id="toc" aria-label="Auf dieser Seite"></aside>
 </div>
@@ -1114,7 +2108,7 @@ python scripts/prepare-release.py</pre>
     }
     return out + esc(line.slice(last));
   }
-  var LABEL = { cmd: 'Befehl', yaml: 'YAML', text: 'Text', shell: 'Terminal' };
+  var LABEL = { cmd: 'Befehl', yaml: 'YAML', text: 'Text', shell: 'Terminal', powershell: 'PowerShell' };
 
   function copyText(text, btn) {
     function done() {
@@ -1162,6 +2156,11 @@ python scripts/prepare-release.py</pre>
   });
   var byId = {};
   pages.forEach(function (p) { byId[p.id] = p; });
+  pages.forEach(function (p) {
+    (p.el.getAttribute('data-aliases') || '').split(/\s+/).forEach(function (alias) {
+      if (alias) byId[alias] = p;
+    });
+  });
 
   pages.forEach(function (p) {
     var used = {};
@@ -1387,6 +2386,17 @@ python scripts/prepare-release.py</pre>
     }
     var p = byId[id];
     if (!p) { p = byId.ueberblick; anchor = ''; }
+    if (anchor && !findAnchor(p.el, anchor)) {
+      (p.el.getAttribute('data-anchor-aliases') || '').split(/\s+/).some(function (entry) {
+        var pair = entry.split(':');
+        if (pair[0] !== anchor || pair.length !== 2) return false;
+        anchor = pair[1];
+        return true;
+      });
+    }
+    if (p.id !== id || anchor !== (parts[1] ? dec(parts[1]) : '')) {
+      history.replaceState(null, '', '#/' + p.id + (anchor ? '/' + anchor : ''));
+    }
     if (p !== current) {
       current = p;
       document.title = (p.id === 'ueberblick' ? projectName + ' Handbuch' : p.title + ' | ' + projectName + ' Handbuch');
