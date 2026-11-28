@@ -24,10 +24,14 @@ class KonfigurationTest {
         when(platzhalter.isItem()).thenReturn(true);
         materialien = mockStatic(Material.class);
         materialien.when(() -> Material.matchMaterial("GRAY_STAINED_GLASS_PANE")).thenReturn(platzhalter);
+        materialien.when(() -> Material.matchMaterial("mace")).thenReturn(platzhalter);
+        var elytra = mock(Material.class);
+        when(elytra.isItem()).thenReturn(true);
+        materialien.when(() -> Material.matchMaterial("elytra")).thenReturn(elytra);
         when(plugin.getDataFolder()).thenReturn(ordner.toFile());
         when(plugin.getResource(anyString())).thenAnswer(a -> getClass().getClassLoader().getResourceAsStream(a.getArgument(0)));
         Files.createDirectories(ordner.resolve("config"));
-        for (String name : new String[]{"general.yml", "gui.yml", "messages.yml"}) {
+        for (String name : new String[]{"general.yml", "gui.yml", "messages.yml", "presets.yml"}) {
             try (var quelle = getClass().getClassLoader().getResourceAsStream("config/" + name)) {
                 Files.copy(quelle, ordner.resolve("config/" + name));
             }
@@ -78,5 +82,18 @@ class KonfigurationTest {
     private void aendern(String datei, String vorher, String nachher) throws IOException {
         Path pfad = ordner.resolve("config/" + datei);
         Files.writeString(pfad, Files.readString(pfad).replace(vorher, nachher));
+    }
+
+    @Test void vorlagenWerdenVollstaendigGeprueftUndNeueTexteBleibenOptional() throws Exception {
+        var nachrichten = ordner.resolve("config/messages.yml");
+        String original = Files.readString(nachrichten);
+        Files.writeString(nachrichten, original.substring(0, original.indexOf("version: 'ItemLock")));
+        var daten = Konfiguration.laden(plugin);
+        assertEquals(2, daten.vorlagen().size());
+        assertTrue(daten.texte().containsKey("vorlage.vorschau"));
+        aendern("presets.yml", "- mace", "- kein_item");
+        assertThrows(IOException.class, () -> Konfiguration.laden(plugin));
+        aendern("presets.yml", "- kein_item", "- mace\n      - mace");
+        assertThrows(IOException.class, () -> Konfiguration.laden(plugin));
     }
 }

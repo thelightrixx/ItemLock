@@ -561,7 +561,7 @@ details>div{padding:14px 18px 2px}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
   <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#2563b3"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="16" height="12" rx="2"/><path d="M9 12V9a5 5 0 0 1 10 0v3M14 17v3"/><circle cx="14" cy="17" r="1" fill="white" stroke="none"/></g></svg>ItemLock <small>Handbuch</small></button>
-  <span class="ver">v0.2.0</span>
+  <span class="ver">v0.3.0</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -598,7 +598,7 @@ details>div{padding:14px 18px 2px}
   </svg>
   <div class="bs-chat"><em>Eine Regel für jeden Itemtyp.</em><br><b>Alle Welten des Paper-Servers.</b></div>
 </div></div>
-<p class="doc-meta">Handbuchstand: <time datetime="2026-11-28">28.11.2026</time> · v0.2.0 · lokal und offline nutzbar</p>
+<p class="doc-meta">Handbuchstand: <time datetime="2026-11-28">28.11.2026</time> · v0.3.0 · lokal und offline nutzbar</p>
 <h2 data-anchor="was-moechtest-du-tun">Was möchtest du tun?</h2>
 <div class="cards">
 <a class="card" href="#/installation"><b>Zum ersten Mal einrichten</b><span>Passende JAR auswählen, installieren und die Aktivierung prüfen.</span></a>
@@ -613,7 +613,7 @@ details>div{padding:14px 18px 2px}
 <section class="page" id="installation" data-title="Installation" data-group="Start" data-id="installation">
 <h1>Installation und Voraussetzungen</h1><div class="callout note"><p>Wähle genau eine JAR: <code>paper-1.21</code> für Paper ab 1.21.1 mit Java 21 oder <code>paper</code> für Paper/Purpur 26.1 mit Java 25. Beide enthalten die Paketbibliothek bereits.</p></div>
 <p class="lead">Wähle genau eine Variante für deinen Server. Beide JARs enthalten dieselbe ItemLock-Funktionalität und ihre eingebettete Paketbibliothek.</p>
-<h2 data-anchor="passende-jar-auswaehlen">Passende JAR auswählen</h2><p>Alle Downloads stehen im <a href="https://github.com/thelightrixx/ItemLock/releases/tag/v0.2.0">GitHub Release v0.2.0</a> bereit. Lege die passende JAR und die Prüfsummenliste für die folgenden Prüfbeispiele in einen Ordner <code>dist/</code>.</p><div class="tbl"><table><thead><tr><th scope="col">Serverreihe</th><th scope="col">JAR im Release</th><th scope="col">Java</th></tr></thead><tbody><tr><td>Paper/Purpur 26.1 und kompatible neuere Stände</td><td><a href="https://github.com/thelightrixx/ItemLock/releases/download/v0.2.0/ItemLock-v0.2.0-paper.jar"><code>ItemLock-v0.2.0-paper.jar</code></a></td><td>25</td></tr><tr><td>Paper 1.21.x ab 1.21.1</td><td><a href="https://github.com/thelightrixx/ItemLock/releases/download/v0.2.0/ItemLock-v0.2.0-paper-1.21.jar"><code>ItemLock-v0.2.0-paper-1.21.jar</code></a></td><td>21 oder neuer</td></tr></tbody></table></div><p>Die lokalen Laufzeitproben verwenden Paper 1.21.1, 26.1.2 und 26.3 (Build 249). Andere Patchstände und zusätzliche Serverplugins brauchen eine eigene Integrationsprüfung. Folia wird nicht unterstützt.</p><h2 data-anchor="installieren">Installieren</h2><ol><li>Server einschließlich Welten und Spielerdaten sichern und stoppen.</li><li>Genau eine passende ItemLock-JAR in <code>plugins/</code> legen. Bei einem Update die vorherige ItemLock-JAR ersetzen.</li><li>Den Server normal starten. Unter <code>plugins/ItemLock/</code> entstehen drei Konfigurationsdateien und der Sperrspeicher.</li><li>Im Serverlog auf die erfolgreiche Aktivierung von ItemLock achten und <code>/itemlock diagnostics</code> ausführen.</li><li>Eine Testsperre mit einem Account ohne Bypass setzen und anschließend wieder aufheben.</li></ol><div class="callout warn"><div><span class="ttl">Startfehler zuerst beheben</span><p>Kann ItemLock seine Konfiguration, Sperrdaten oder Paketbibliothek nicht laden, deaktiviert es sich. Dann besteht kein vollständiger Item-Schutz. Die Diagnose im Serverlog vor der Eventfreigabe bearbeiten.</p></div></div><h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2><p>Die Datei <a href="https://github.com/thelightrixx/ItemLock/releases/download/v0.2.0/SHA256SUMS.txt"><code>dist/SHA256SUMS.txt</code></a> enthält die SHA-256-Werte beider JARs und des Quellarchivs. Vergleiche den Hash mit dem Eintrag des genauen Dateinamens.</p><pre data-lang="shell">Get-FileHash -Algorithm SHA256 -LiteralPath ".\dist\ItemLock-v0.2.0-paper.jar"</pre><pre data-lang="shell">cd dist
+<h2 data-anchor="passende-jar-auswaehlen">Passende JAR auswählen</h2><p>Alle Downloads stehen im <a href="https://github.com/thelightrixx/ItemLock/releases/tag/v0.3.0">GitHub Release v0.3.0</a> bereit. Lege die passende JAR und die Prüfsummenliste für die folgenden Prüfbeispiele in einen Ordner <code>dist/</code>.</p><div class="tbl"><table><thead><tr><th scope="col">Serverreihe</th><th scope="col">JAR im Release</th><th scope="col">Java</th></tr></thead><tbody><tr><td>Paper/Purpur 26.1 und kompatible neuere Stände</td><td><a href="https://github.com/thelightrixx/ItemLock/releases/download/v0.3.0/ItemLock-v0.3.0-paper.jar"><code>ItemLock-v0.3.0-paper.jar</code></a></td><td>25</td></tr><tr><td>Paper 1.21.x ab 1.21.1</td><td><a href="https://github.com/thelightrixx/ItemLock/releases/download/v0.3.0/ItemLock-v0.3.0-paper-1.21.jar"><code>ItemLock-v0.3.0-paper-1.21.jar</code></a></td><td>21 oder neuer</td></tr></tbody></table></div><p>Die lokalen Laufzeitproben verwenden Paper 1.21.1, 26.1.2 und 26.3 (Build 249). Andere Patchstände und zusätzliche Serverplugins brauchen eine eigene Integrationsprüfung. Folia wird nicht unterstützt.</p><h2 data-anchor="installieren">Installieren</h2><ol><li>Server einschließlich Welten und Spielerdaten sichern und stoppen.</li><li>Genau eine passende ItemLock-JAR in <code>plugins/</code> legen. Bei einem Update die vorherige ItemLock-JAR ersetzen.</li><li>Den Server normal starten. Unter <code>plugins/ItemLock/</code> entstehen drei Konfigurationsdateien und der Sperrspeicher.</li><li>Im Serverlog auf die erfolgreiche Aktivierung von ItemLock achten und <code>/itemlock diagnostics</code> ausführen.</li><li>Eine Testsperre mit einem Account ohne Bypass setzen und anschließend wieder aufheben.</li></ol><div class="callout warn"><div><span class="ttl">Startfehler zuerst beheben</span><p>Kann ItemLock seine Konfiguration, Sperrdaten oder Paketbibliothek nicht laden, deaktiviert es sich. Dann besteht kein vollständiger Item-Schutz. Die Diagnose im Serverlog vor der Eventfreigabe bearbeiten.</p></div></div><h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2><p>Die Datei <a href="https://github.com/thelightrixx/ItemLock/releases/download/v0.3.0/SHA256SUMS.txt"><code>dist/SHA256SUMS.txt</code></a> enthält die SHA-256-Werte beider JARs und des Quellarchivs. Vergleiche den Hash mit dem Eintrag des genauen Dateinamens.</p><pre data-lang="shell">Get-FileHash -Algorithm SHA256 -LiteralPath ".\dist\ItemLock-v0.3.0-paper.jar"</pre><pre data-lang="shell">cd dist
 sha256sum -c SHA256SUMS.txt</pre><pre data-lang="shell">cd dist
 shasum -a 256 -c SHA256SUMS.txt</pre><p>Prüfsummen erkennen abweichende Dateien; ihre Vertrauenswürdigkeit hängt von der Quelle der Prüfsummenliste ab.</p><h2 data-anchor="erste-berechtigungen">Erste Berechtigungen</h2><p>Normale Spieler können Sperren sehen. OPs dürfen sie standardmäßig verwalten. Das Verwaltungsrecht enthält keinen Bypass. Für eine Rollenverwaltung stehen <a href="#/rechte">separate Permissions</a> zur Verfügung.</p>
 </section>
@@ -632,6 +632,9 @@ shasum -a 256 -c SHA256SUMS.txt</pre><p>Prüfsummen erkennen abweichende Dateien
   <div class="wk-out" id="builder-output"></div>
   <p class="wk-note" id="builder-hint" role="status"></p>
   </form><h2 data-anchor="ein-item-aus-der-hand-waehlen">Ein Item aus der Hand wählen</h2><pre data-lang="cmd">/itemlock lock hand 30m Besondere Eventregel</pre><p><code>hand</code> wählt den <strong>Itemtyp</strong> des gehaltenen Gegenstands. Die Regel betrifft alle Exemplare dieses Typs, einschließlich umbenannter und verzauberter Varianten. Einzelne Iteminstanzen oder bestimmte Spieler sind keine eigenen Sperrziele.</p><h2 data-anchor="ueber-das-inventarmenue">Über das Inventarmenü</h2><p>Mit <code>/itemlock</code> öffnet ein Verwalter das Hauptmenü. Ohne Verwaltungsrecht erscheint die aktive Sperrliste. Die <a href="#/menue">Menüanleitung</a> beschreibt Dauer, Grund und Freigabebestätigung.</p>
+<h2 data-anchor="paket-testen">Mehrere Typen gemeinsam ändern</h2><pre>/itemlock preset show kampf
+/itemlock preset apply kampf 2h
+/itemlock preset confirm</pre><p>Prüfe die Vorschau: Sie nennt die tatsächlich betroffenen Typen und die Endzeit. <code>apply</code> ersetzt vorhandene Sperren dieser Typen. <code>release</code> hebt die aktuell aktiven Sperren der Vorlage auf, auch wenn sie zuvor einzeln angelegt wurden. Für beide Vorgänge ist eine Bestätigung nötig.</p><p>Ändert ein anderer Verwalter einen betroffenen Typ vor der Speicherung, wird das ganze Paket abgewiesen. Dasselbe gilt bei Schreibfehlern oder abgelaufenen Endzeiten. Eine geänderte Vorlage verlangt eine neue Vorschau.</p>
 </section>
 
 <section class="page" id="menue" data-title="Inventarmenü" data-group="Verwaltung" data-id="menue">
@@ -649,7 +652,7 @@ shasum -a 256 -c SHA256SUMS.txt</pre><p>Prüfsummen erkennen abweichende Dateien
 <tr><td><a href="#/befehle/info"><code>/itemlock info</code></a></td><td>Zeigt Ende, Grund und Ersteller einer aktiven Regel. Abgelaufene Regeln gelten als freigegeben.</td><td><code>itemlock.view</code></td></tr>
 <tr><td><a href="#/befehle/reload"><code>/itemlock reload</code></a></td><td>Lädt general.yml, gui.yml und messages.yml nach gemeinsamer Prüfung neu. Der Sperrspeicher wird dabei nicht neu eingelesen.</td><td><code>itemlock.reload</code></td></tr>
 <tr><td><a href="#/befehle/diagnostics"><code>/itemlock diagnostics</code></a></td><td>Zeigt Pluginversion, Minecraft-Version, Anzahl aktiver Sperren, wartende Speicheraufträge und die eingebettete Anzeige-Bibliothek. Fehlerdetails stehen zusätzlich im Serverlog.</td><td><code>itemlock.diagnostics</code></td></tr>
-<tr><td><a href="#/befehle/help"><code>/itemlock help</code></a></td><td>Zeigt verfügbare Befehlsgruppen und Zeitbeispiele entsprechend den Rechten.</td><td><code>itemlock.view</code></td></tr></tbody></table></div><article class="cmd-card" data-cmd="/itemlock menu" data-perm="itemlock.manage" data-anchor="menu" data-alias="/itemlock menue, /itemlock menü"><p>Öffnet das Hauptmenü oder einen nach technischen Namen gefilterten Katalog. Nur im Spiel verfügbar.</p><pre data-lang="cmd">/itemlock menu [Filter]</pre><pre data-lang="cmd">/itemlock menu elytra</pre></article>
+<tr><td><a href="#/befehle/help"><code>/itemlock help</code></a></td><td>Zeigt verfügbare Befehlsgruppen und Zeitbeispiele entsprechend den Rechten.</td><td><code>itemlock.view</code></td></tr><tr><td><code>/itemlock preset list</code></td><td>Verfügbare Eventvorlagen. Spiel/Konsole.</td><td><code>itemlock.view</code></td></tr><tr><td><code>/itemlock preset show &lt;Name&gt;</code></td><td>Typen, Dauer und Grund ansehen. Spiel/Konsole.</td><td><code>itemlock.view</code></td></tr><tr><td><code>/itemlock preset apply &lt;Name&gt; [Dauer]</code></td><td>Sammelsperre mit Vorschau vorbereiten. Spiel/Konsole.</td><td><code>itemlock.manage</code></td></tr><tr><td><code>/itemlock preset release &lt;Name&gt;</code></td><td>Aktive Typen der Vorlage zur Freigabe vormerken. Spiel/Konsole.</td><td><code>itemlock.manage</code></td></tr><tr><td><code>/itemlock preset confirm|cancel</code></td><td>Eigene Vorschau bestätigen oder verwerfen. Spiel/Konsole.</td><td><code>itemlock.manage</code></td></tr><tr><td><code>/itemlock extend &lt;Itemtyp|hand&gt; &lt;Dauer&gt;</code></td><td>Befristete Sperre um eine Dauer verlängern; Grund bleibt erhalten. hand nur Spiel.</td><td><code>itemlock.manage</code></td></tr><tr><td><code>/itemlock version</code></td><td>Plugin-Version anzeigen. Spiel/Konsole.</td><td><code>itemlock.view</code></td></tr></tbody></table></div><article class="cmd-card" data-cmd="/itemlock menu" data-perm="itemlock.manage" data-anchor="menu" data-alias="/itemlock menue, /itemlock menü"><p>Öffnet das Hauptmenü oder einen nach technischen Namen gefilterten Katalog. Nur im Spiel verfügbar.</p><pre data-lang="cmd">/itemlock menu [Filter]</pre><pre data-lang="cmd">/itemlock menu elytra</pre></article>
 <article class="cmd-card" data-cmd="/itemlock lock" data-perm="itemlock.manage" data-anchor="lock" data-alias="/itemlock sperren"><p>Setzt eine serverweite Regel oder aktualisiert eine bestehende. Der optionale Grund darf 256 Zeichen enthalten.</p><pre data-lang="cmd">/itemlock lock [Zeit] [Grund]
 /itemlock lock &lt;Itemtyp|hand&gt; [Zeit] [Grund]</pre><pre data-lang="cmd">/itemlock lock 2h30m Event ohne Mace
 /itemlock lock mace 2h30m Event ohne Mace</pre></article>
@@ -690,7 +693,23 @@ shasum -a 256 -c SHA256SUMS.txt</pre><p>Prüfsummen erkennen abweichende Dateien
 <section class="page" id="config-uebersicht" data-title="Dateien und Zuständigkeiten" data-group="Konfiguration" data-id="config-uebersicht">
 <h1>Konfiguration im Überblick</h1>
 <p class="lead">Unter <code>plugins/ItemLock/config/</code> liegen Einstellungen, Nachrichtentexte und Menüanordnung in drei getrennten Dateien.</p>
-<h2 data-anchor="welche-datei-aendern">Welche Datei ändern?</h2><div class="tbl"><table><thead><tr><th scope="col">Datei</th><th scope="col">Inhalt</th><th scope="col">Anwenden</th></tr></thead><tbody><tr><td><a href="#/config-general"><code>config/general.yml</code></a></td><td>Zeitzone, Standarddauer und Abstand zwischen Sperrhinweisen.</td><td><code>/itemlock reload</code></td></tr><tr><td><a href="#/config-gui"><code>config/gui.yml</code></a></td><td>Platzhalter, Menüplätze und Dauer-Schaltflächen.</td><td><code>/itemlock reload</code></td></tr><tr><td><a href="#/config-messages"><code>config/messages.yml</code></a></td><td>Nachrichten, Menütitel und Itembeschreibungen.</td><td><code>/itemlock reload</code></td></tr><tr><td><a href="#/speicher"><code>sperren.yml</code></a></td><td>Gespeicherte Itemregeln.</td><td>Nur gestoppt bearbeiten, normal starten.</td></tr><tr><td><code>sperren.yml.bak</code></td><td>Unmittelbar vorheriger Speicherstand.</td><td>Nur nach gezielter Wiederherstellung.</td></tr></tbody></table></div><h2 data-anchor="aenderungen-sicher-uebernehmen">Änderungen sicher übernehmen</h2><ol><li>Sichere die Datei, die du ändern möchtest.</li><li>Bearbeite sie als UTF-8 und achte auf die YAML-Einrückung. Verwende keine Tabs.</li><li>Führe <code>/itemlock reload</code> aus und prüfe die Rückmeldung sowie das Serverlog.</li><li>Teste anschließend die Einstellung im Spiel.</li></ol><p>Beim Reload prüft ItemLock alle drei Konfigurationsdateien gemeinsam. Ist eine davon ungültig, bleibt die bisherige Konfiguration aktiv. <code>sperren.yml</code> wird dabei nicht erneut eingelesen. Fehlende Standarddateien werden angelegt; vorhandene bleiben erhalten.</p><h2 data-anchor="haeufige-yaml-fehler">Häufige YAML-Fehler</h2><p>Doppelte Schlüssel, fehlerhafte Einrückung, fehlende Pflichtfelder und unpassende Werttypen werden abgewiesen. Zahlenfelder benötigen ganze YAML-Zahlen, keine in Anführungszeichen gesetzten Texte. Eine Datei darf höchstens 2 MiB groß sein. Weitere Grenzen stehen in den jeweiligen Referenzen.</p>
+<h2 data-anchor="welche-datei-aendern">Welche Datei ändern?</h2><div class="tbl"><table><thead><tr><th scope="col">Datei</th><th scope="col">Inhalt</th><th scope="col">Anwenden</th></tr></thead><tbody><tr><td><a href="#/config-general"><code>config/general.yml</code></a></td><td>Zeitzone, Standarddauer und Abstand zwischen Sperrhinweisen.</td><td><code>/itemlock reload</code></td></tr><tr><td><a href="#/config-gui"><code>config/gui.yml</code></a></td><td>Platzhalter, Menüplätze und Dauer-Schaltflächen.</td><td><code>/itemlock reload</code></td></tr><tr><td><a href="#/config-messages"><code>config/messages.yml</code></a></td><td>Nachrichten, Menütitel und Itembeschreibungen.</td><td><code>/itemlock reload</code></td></tr><tr><td><a href="#/speicher"><code>sperren.yml</code></a></td><td>Gespeicherte Itemregeln.</td><td>Nur gestoppt bearbeiten, normal starten.</td></tr><tr><td><code>sperren.yml.bak</code></td><td>Unmittelbar vorheriger Speicherstand.</td><td>Nur nach gezielter Wiederherstellung.</td></tr></tbody></table></div><h2 data-anchor="aenderungen-sicher-uebernehmen">Änderungen sicher übernehmen</h2><ol><li>Sichere die Datei, die du ändern möchtest.</li><li>Bearbeite sie als UTF-8 und achte auf die YAML-Einrückung. Verwende keine Tabs.</li><li>Führe <code>/itemlock reload</code> aus und prüfe die Rückmeldung sowie das Serverlog.</li><li>Teste anschließend die Einstellung im Spiel.</li></ol><p>Beim Reload prüft ItemLock alle vier Konfigurationsdateien gemeinsam. Ist eine davon ungültig, bleibt die bisherige Konfiguration aktiv. <code>sperren.yml</code> wird dabei nicht erneut eingelesen. Fehlende Standarddateien werden angelegt; vorhandene bleiben erhalten.</p><h2 data-anchor="haeufige-yaml-fehler">Häufige YAML-Fehler</h2><p>Doppelte Schlüssel, fehlerhafte Einrückung, fehlende Pflichtfelder und unpassende Werttypen werden abgewiesen. Zahlenfelder benötigen ganze YAML-Zahlen, keine in Anführungszeichen gesetzten Texte. Eine Datei darf höchstens 2 MiB groß sein. Weitere Grenzen stehen in den jeweiligen Referenzen.</p>
+<h2 data-anchor="eventvorlagen">Eventvorlagen</h2><p><code>config/presets.yml</code> gehört zum selben Reload wie general, gui und messages. Alle vier Dateien werden zuerst geprüft. Es sind bis zu 64 benannte Vorlagen mit je 1–256 unterschiedlichen Itemtypen möglich. Eine leere <code>vorlagen: {}</code>-Sektion schaltet die Vorlagenliste leer.</p><pre data-lang="yaml" data-source="paper/src/main/resources/config/presets.yml"># Wiederverwendbare Eventregeln. /itemlock preset list zeigt die Vorlagen.
+# apply und release zeigen zuerst eine Vorschau. Erst confirm führt das Paket aus.
+vorlagen:
+  kampf:
+    beschreibung: Kampf ohne Mace und Elytra
+    dauer: 2h
+    grund: Eventregeln
+    items:
+      - mace
+      - elytra
+  flugpause:
+    beschreibung: Vorübergehend ohne Elytra
+    dauer: 30m
+    grund: Flugpause während des Events
+    items:
+      - elytra</pre>
 </section>
 
 <section class="page" id="config-general" data-title="general.yml" data-group="Konfiguration" data-id="config-general">
@@ -730,96 +749,110 @@ editor:
 # Diese Schaltflächen belegen freie Plätze im fünfzeiligen Sperreditor.
 # Jede Zeitangabe ist zusätzlich frei im Menü und per Befehl eingebbar.
 dauern:
-  - {wert: '15m', slot: 19}
-  - {wert: '30m', slot: 20}
-  - {wert: '1h', slot: 21}
-  - {wert: '2h', slot: 22}
-  - {wert: '1d', slot: 23}
-  - {wert: 'perm', slot: 24}</pre><h2 data-anchor="werte-und-grenzen">Werte und Grenzen</h2><div class="tbl"><table><thead><tr><th scope="col">Bereich</th><th scope="col">Regel</th></tr></thead><tbody><tr><td><code>platzhalter</code></td><td>Gültiges Itemmaterial außer Luft. Standard: GRAY_STAINED_GLASS_PANE. Ändert nur das Sperrsymbol in der Anzeige.</td></tr><tr><td><code>seiten.zeilen</code></td><td>Ganze Zahl von 3 bis 6; die letzte Zeile ist für Navigation reserviert.</td></tr><tr><td><code>seiten.vorherige</code>, <code>zurueck</code>, <code>naechste</code></td><td>Drei unterschiedliche Plätze innerhalb der letzten Katalogzeile.</td></tr><tr><td><code>haupt.*</code></td><td>Drei unterschiedliche Plätze von 0 bis 26 für katalog, aktiv und hand.</td></tr><tr><td><code>editor.*</code></td><td>Sechs unterschiedliche Plätze von 0 bis 44 für item, zeit, grund, bestaetigen, entfernen und zurueck.</td></tr><tr><td><code>dauern</code></td><td>1 bis 12 Einträge mit String wert und ganzzahligem slot von 0 bis 44. Keine Überschneidung mit anderen Editorplätzen.</td></tr></tbody></table></div><h2 data-anchor="plaetze-zaehlen">Plätze zählen</h2><p>Plätze beginnen bei <strong>0</strong>. Die erste Zeile umfasst 0–8, die zweite 9–17. Bei sechs Katalogzeilen sind 45–53 für Navigation reserviert. Änderst du die Zeilenzahl, müssen die Navigationsplätze dazu passen. Das Hauptmenü hat immer 27, der Editor immer 45 Plätze.</p><h2 data-anchor="dauer-schaltflaechen">Dauer-Schaltflächen</h2><p>Verwende für wiederverwendbare Schaltflächen relative Dauern wie <code>30m</code> oder <code>perm</code>. Der Parser prüft die Zeitangabe beim Laden. Eine feste Endzeit in der Vergangenheit würde einen späteren Start oder Reload verhindern.</p><p>Mit <code>/itemlock reload</code> übernehmen und das Menü neu öffnen, damit auch ein bereits offener Editor die neue Anordnung verwendet.</p>
+  - {wert: &#x27;15m&#x27;, slot: 19}
+  - {wert: &#x27;30m&#x27;, slot: 20}
+  - {wert: &#x27;1h&#x27;, slot: 21}
+  - {wert: &#x27;2h&#x27;, slot: 22}
+  - {wert: &#x27;1d&#x27;, slot: 23}
+  - {wert: &#x27;perm&#x27;, slot: 24}</pre><h2 data-anchor="werte-und-grenzen">Werte und Grenzen</h2><div class="tbl"><table><thead><tr><th scope="col">Bereich</th><th scope="col">Regel</th></tr></thead><tbody><tr><td><code>platzhalter</code></td><td>Gültiges Itemmaterial außer Luft. Standard: GRAY_STAINED_GLASS_PANE. Ändert nur das Sperrsymbol in der Anzeige.</td></tr><tr><td><code>seiten.zeilen</code></td><td>Ganze Zahl von 3 bis 6; die letzte Zeile ist für Navigation reserviert.</td></tr><tr><td><code>seiten.vorherige</code>, <code>zurueck</code>, <code>naechste</code></td><td>Drei unterschiedliche Plätze innerhalb der letzten Katalogzeile.</td></tr><tr><td><code>haupt.*</code></td><td>Drei unterschiedliche Plätze von 0 bis 26 für katalog, aktiv und hand.</td></tr><tr><td><code>editor.*</code></td><td>Sechs unterschiedliche Plätze von 0 bis 44 für item, zeit, grund, bestaetigen, entfernen und zurueck.</td></tr><tr><td><code>dauern</code></td><td>1 bis 12 Einträge mit String wert und ganzzahligem slot von 0 bis 44. Keine Überschneidung mit anderen Editorplätzen.</td></tr></tbody></table></div><h2 data-anchor="plaetze-zaehlen">Plätze zählen</h2><p>Plätze beginnen bei <strong>0</strong>. Die erste Zeile umfasst 0–8, die zweite 9–17. Bei sechs Katalogzeilen sind 45–53 für Navigation reserviert. Änderst du die Zeilenzahl, müssen die Navigationsplätze dazu passen. Das Hauptmenü hat immer 27, der Editor immer 45 Plätze.</p><h2 data-anchor="dauer-schaltflaechen">Dauer-Schaltflächen</h2><p>Verwende für wiederverwendbare Schaltflächen relative Dauern wie <code>30m</code> oder <code>perm</code>. Der Parser prüft die Zeitangabe beim Laden. Eine feste Endzeit in der Vergangenheit würde einen späteren Start oder Reload verhindern.</p><p>Mit <code>/itemlock reload</code> übernehmen und das Menü neu öffnen, damit auch ein bereits offener Editor die neue Anordnung verwendet.</p>
 </section>
 
 <section class="page" id="config-messages" data-title="messages.yml" data-group="Konfiguration" data-id="config-messages">
 <h1>Nachrichten und MiniMessage</h1>
 <p class="lead">Hier stehen Nachrichten, Titel und Itembeschreibungen. Die Vorlagen verwenden MiniMessage; eingesetzte Spielernamen und Gründe bleiben Text.</p>
 <h2 data-anchor="texte-bearbeiten">Texte bearbeiten</h2><p>Bestehende Schlüssel erhalten und nur ihre Textwerte ändern. Beispielsweise färbt <code>&lt;red&gt;Text&lt;/red&gt;</code> eine Meldung rot. Nutzereingaben wie Gründe und Namen werden als Text eingesetzt und nicht als MiniMessage-Befehle interpretiert.</p><pre data-lang="yaml">sperre:
-  blockiert: '&lt;red&gt;Bis &lt;ende&gt; gesperrt: &lt;grund&gt;&lt;/red&gt;'</pre><h2 data-anchor="platzhalter">Platzhalter</h2><div class="tbl"><table><thead><tr><th scope="col">Platzhalter</th><th scope="col">Verwendung</th></tr></thead><tbody><tr><td><code>&lt;item&gt;</code></td><td>Übersetzbarer Itemname, bei der grauen Anzeige gegebenenfalls der eigene Anzeigename.</td></tr><tr><td><code>&lt;ende&gt;</code>, <code>&lt;grund&gt;</code>, <code>&lt;ersteller&gt;</code>, <code>&lt;material&gt;</code></td><td>Regelbezogene Nachrichten. Ende mit Datum, Uhrzeit und Zone; perm verwendet permanent.</td></tr><tr><td><code>&lt;seite&gt;</code>, <code>&lt;seiten&gt;</code>, <code>&lt;anzahl&gt;</code></td><td>Listen und Kataloge.</td></tr><tr><td><code>&lt;dauer&gt;</code>, <code>&lt;zone&gt;</code></td><td>Dauer-Schaltflächen, Entwurf und Zeithilfe.</td></tr><tr><td><code>&lt;syntax&gt;</code>, <code>&lt;detail&gt;</code></td><td>Syntax- beziehungsweise Eingabefehler.</td></tr><tr><td><code>&lt;version&gt;</code>, <code>&lt;paper&gt;</code>, <code>&lt;warteschlange&gt;</code>, <code>&lt;anzeige&gt;</code></td><td>Diagnosemeldung; zusätzlich ist dort anzahl verfügbar.</td></tr></tbody></table></div><p>Platzhalter sind nur in den Nachrichten verfügbar, deren Funktion sie liefert. Übernimm bei einer Anpassung die vorhandenen Platzhalter des betreffenden Standardtextes. <code>permanent</code> und <code>kein-grund</code> werden als einfache Texte eingesetzt. Fehlende oder leere Pflichttexte verhindern die Übernahme.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><details data-anchor="alle-nachrichtenschluessel-und-standardtexte-anzeigen" class=""><summary>Alle Nachrichtenschlüssel und Standardtexte anzeigen</summary><div><pre data-lang="yaml" data-source="paper/src/main/resources/config/messages.yml">prefix: '&lt;dark_gray&gt;[&lt;aqua&gt;ItemLock&lt;/aqua&gt;]&lt;/dark_gray&gt; &lt;gray&gt;'
-permanent: 'permanent'
-kein-grund: 'Kein Grund angegeben'
+  blockiert: '&lt;red&gt;Bis &lt;ende&gt; gesperrt: &lt;grund&gt;&lt;/red&gt;'</pre><h2 data-anchor="platzhalter">Platzhalter</h2><div class="tbl"><table><thead><tr><th scope="col">Platzhalter</th><th scope="col">Verwendung</th></tr></thead><tbody><tr><td><code>&lt;item&gt;</code></td><td>Übersetzbarer Itemname, bei der grauen Anzeige gegebenenfalls der eigene Anzeigename.</td></tr><tr><td><code>&lt;ende&gt;</code>, <code>&lt;grund&gt;</code>, <code>&lt;ersteller&gt;</code>, <code>&lt;material&gt;</code></td><td>Regelbezogene Nachrichten. Ende mit Datum, Uhrzeit und Zone; perm verwendet permanent.</td></tr><tr><td><code>&lt;seite&gt;</code>, <code>&lt;seiten&gt;</code>, <code>&lt;anzahl&gt;</code></td><td>Listen und Kataloge.</td></tr><tr><td><code>&lt;dauer&gt;</code>, <code>&lt;zone&gt;</code></td><td>Dauer-Schaltflächen, Entwurf und Zeithilfe.</td></tr><tr><td><code>&lt;syntax&gt;</code>, <code>&lt;detail&gt;</code></td><td>Syntax- beziehungsweise Eingabefehler.</td></tr><tr><td><code>&lt;version&gt;</code>, <code>&lt;paper&gt;</code>, <code>&lt;warteschlange&gt;</code>, <code>&lt;anzeige&gt;</code></td><td>Diagnosemeldung; zusätzlich ist dort anzahl verfügbar.</td></tr></tbody></table></div><p>Platzhalter sind nur in den Nachrichten verfügbar, deren Funktion sie liefert. Übernimm bei einer Anpassung die vorhandenen Platzhalter des betreffenden Standardtextes. <code>permanent</code> und <code>kein-grund</code> werden als einfache Texte eingesetzt. Fehlende oder leere Pflichttexte verhindern die Übernahme.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><details data-anchor="alle-nachrichtenschluessel-und-standardtexte-anzeigen" class=""><summary>Alle Nachrichtenschlüssel und Standardtexte anzeigen</summary><div><pre data-lang="yaml" data-source="paper/src/main/resources/config/messages.yml">prefix: &#x27;&lt;dark_gray&gt;[&lt;aqua&gt;ItemLock&lt;/aqua&gt;]&lt;/dark_gray&gt; &lt;gray&gt;&#x27;
+permanent: &#x27;permanent&#x27;
+kein-grund: &#x27;Kein Grund angegeben&#x27;
 fehler:
-  recht: '&lt;red&gt;Dazu hast du keine Berechtigung.&lt;/red&gt;'
-  spieler: '&lt;red&gt;Dieser Befehl benötigt einen Spieler.&lt;/red&gt;'
-  material: '&lt;red&gt;Unbekannter Itemtyp oder kein Item: &lt;eingabe&gt;.&lt;/red&gt;'
-  hand: '&lt;red&gt;Halte ein Item in der Haupthand.&lt;/red&gt;'
-  eingabe: '&lt;red&gt;&lt;detail&gt;&lt;/red&gt;'
-  speichern: '&lt;red&gt;Die Änderung konnte nicht gespeichert werden. Der bisherige Stand bleibt aktiv. Details stehen im Serverlog.&lt;/red&gt;'
-  konflikt: '&lt;red&gt;Die Sperre wurde inzwischen geändert oder ist abgelaufen. Öffne die Ansicht erneut.&lt;/red&gt;'
-  ausgelastet: '&lt;red&gt;Die Speicherwarteschlange ist voll. Versuche es gleich erneut.&lt;/red&gt;'
-  nicht-gesperrt: '&lt;item&gt; ist derzeit nicht gesperrt.'
-  syntax: '&lt;red&gt;Syntax: &lt;syntax&gt;&lt;/red&gt;'
-  reload: '&lt;red&gt;Konfiguration ungültig. Der bisherige Stand bleibt aktiv. Details stehen im Serverlog.&lt;/red&gt;'
-  chat-abbruch: 'Eingabe abgebrochen oder abgelaufen.'
+  recht: &#x27;&lt;red&gt;Dazu hast du keine Berechtigung.&lt;/red&gt;&#x27;
+  spieler: &#x27;&lt;red&gt;Dieser Befehl benötigt einen Spieler.&lt;/red&gt;&#x27;
+  material: &#x27;&lt;red&gt;Unbekannter Itemtyp oder kein Item: &lt;eingabe&gt;.&lt;/red&gt;&#x27;
+  hand: &#x27;&lt;red&gt;Halte ein Item in der Haupthand.&lt;/red&gt;&#x27;
+  eingabe: &#x27;&lt;red&gt;&lt;detail&gt;&lt;/red&gt;&#x27;
+  speichern: &#x27;&lt;red&gt;Die Änderung konnte nicht gespeichert werden. Der bisherige Stand bleibt aktiv. Details stehen im Serverlog.&lt;/red&gt;&#x27;
+  konflikt: &#x27;&lt;red&gt;Die Sperre wurde inzwischen geändert oder ist abgelaufen. Öffne die Ansicht erneut.&lt;/red&gt;&#x27;
+  ausgelastet: &#x27;&lt;red&gt;Die Speicherwarteschlange ist voll. Versuche es gleich erneut.&lt;/red&gt;&#x27;
+  nicht-gesperrt: &#x27;&lt;item&gt; ist derzeit nicht gesperrt.&#x27;
+  syntax: &#x27;&lt;red&gt;Syntax: &lt;syntax&gt;&lt;/red&gt;&#x27;
+  reload: &#x27;&lt;red&gt;Konfiguration ungültig. Der bisherige Stand bleibt aktiv. Details stehen im Serverlog.&lt;/red&gt;&#x27;
+  chat-abbruch: &#x27;Eingabe abgebrochen oder abgelaufen.&#x27;
 sperre:
-  gesetzt: '&lt;item&gt; ist bis &lt;yellow&gt;&lt;ende&gt;&lt;/yellow&gt; gesperrt. Grund: &lt;grund&gt;'
-  entfernt: '&lt;item&gt; ist wieder freigegeben.'
-  info: '&lt;item&gt; · bis &lt;yellow&gt;&lt;ende&gt;&lt;/yellow&gt; · &lt;grund&gt; · von &lt;ersteller&gt;'
-  blockiert: '&lt;red&gt;Gesperrt bis &lt;ende&gt;: &lt;grund&gt;&lt;/red&gt;'
-  verschachtelt: '&lt;red&gt;Dieser Behälter enthält ein gesperrtes Item.&lt;/red&gt;'
-  grenze: '&lt;red&gt;Dieser Iteminhalt ist zu tief verschachtelt oder beschädigt.&lt;/red&gt;'
+  gesetzt: &#x27;&lt;item&gt; ist bis &lt;yellow&gt;&lt;ende&gt;&lt;/yellow&gt; gesperrt. Grund: &lt;grund&gt;&#x27;
+  entfernt: &#x27;&lt;item&gt; ist wieder freigegeben.&#x27;
+  info: &#x27;&lt;item&gt; · bis &lt;yellow&gt;&lt;ende&gt;&lt;/yellow&gt; · &lt;grund&gt; · von &lt;ersteller&gt;&#x27;
+  blockiert: &#x27;&lt;red&gt;Gesperrt bis &lt;ende&gt;: &lt;grund&gt;&lt;/red&gt;&#x27;
+  verschachtelt: &#x27;&lt;red&gt;Dieser Behälter enthält ein gesperrtes Item.&lt;/red&gt;&#x27;
+  grenze: &#x27;&lt;red&gt;Dieser Iteminhalt ist zu tief verschachtelt oder beschädigt.&lt;/red&gt;&#x27;
 liste:
-  titel: '&lt;aqua&gt;Aktive Sperren: &lt;anzahl&gt;&lt;/aqua&gt;'
-  leer: 'Zurzeit sind keine Items gesperrt.'
-  seite: '&lt;gray&gt;Seite &lt;seite&gt;/&lt;seiten&gt; · /itemlock list [Seite]&lt;/gray&gt;'
-reload: '&lt;green&gt;Konfiguration, Texte und Menüs wurden gemeinsam neu geladen.&lt;/green&gt;'
-diagnostics: 'Version &lt;version&gt; · Paper &lt;paper&gt; · Sperren &lt;anzahl&gt; · Warteschlange &lt;warteschlange&gt; · Anzeige &lt;anzeige&gt;'
+  titel: &#x27;&lt;aqua&gt;Aktive Sperren: &lt;anzahl&gt;&lt;/aqua&gt;&#x27;
+  leer: &#x27;Zurzeit sind keine Items gesperrt.&#x27;
+  seite: &#x27;&lt;gray&gt;Seite &lt;seite&gt;/&lt;seiten&gt; · /itemlock list [Seite]&lt;/gray&gt;&#x27;
+reload: &#x27;&lt;green&gt;Konfiguration, Texte und Menüs wurden gemeinsam neu geladen.&lt;/green&gt;&#x27;
+diagnostics: &#x27;Version &lt;version&gt; · Paper &lt;paper&gt; · Sperren &lt;anzahl&gt; · Warteschlange &lt;warteschlange&gt; · Anzeige &lt;anzeige&gt;&#x27;
 hilfe:
-  anzeigen: '&lt;aqua&gt;/itemlock list [Seite]&lt;/aqua&gt; · &lt;aqua&gt;/itemlock info &lt;Itemtyp&gt;&lt;/aqua&gt;'
-  menue: '&lt;aqua&gt;/itemlock menu [Suchbegriff]&lt;/aqua&gt; öffnet die Verwaltung.'
-  sperren: '&lt;aqua&gt;/itemlock lock [Zeit] [Grund]&lt;/aqua&gt; sperrt das Item in der Hand, &lt;aqua&gt;/itemlock lock &lt;Itemtyp|hand&gt; [Zeit] [Grund]&lt;/aqua&gt; einen ganzen Typ. Ohne Zeit gilt die Standarddauer.'
-  entfernen: '&lt;aqua&gt;/itemlock unlock [Itemtyp|hand]&lt;/aqua&gt; hebt eine Sperre auf; ohne Angabe die des Items in der Hand.'
-  zeit: 'Zeiten: 30m, 2h30m, 20:00, 2026-11-22T20:00, 2026-11-22T20:00+01:00, perm. Ortszeit: &lt;zone&gt;.'
-  betrieb: '&lt;aqua&gt;/itemlock reload&lt;/aqua&gt; · &lt;aqua&gt;/itemlock diagnostics&lt;/aqua&gt;'
+  anzeigen: &#x27;&lt;aqua&gt;/itemlock list [Seite]&lt;/aqua&gt; · &lt;aqua&gt;/itemlock info &lt;Itemtyp&gt;&lt;/aqua&gt;&#x27;
+  menue: &#x27;&lt;aqua&gt;/itemlock menu [Suchbegriff]&lt;/aqua&gt; öffnet die Verwaltung.&#x27;
+  sperren: &#x27;&lt;aqua&gt;/itemlock lock [Zeit] [Grund]&lt;/aqua&gt; sperrt das Item in der Hand, &lt;aqua&gt;/itemlock lock &lt;Itemtyp|hand&gt; [Zeit] [Grund]&lt;/aqua&gt; einen ganzen Typ. Ohne Zeit gilt die Standarddauer.&#x27;
+  entfernen: &#x27;&lt;aqua&gt;/itemlock unlock [Itemtyp|hand]&lt;/aqua&gt; hebt eine Sperre auf; ohne Angabe die des Items in der Hand.&#x27;
+  zeit: &#x27;Zeiten: 30m, 2h30m, 20:00, 2026-11-22T20:00, 2026-11-22T20:00+01:00, perm. Ortszeit: &lt;zone&gt;.&#x27;
+  betrieb: &#x27;&lt;aqua&gt;/itemlock reload&lt;/aqua&gt; · &lt;aqua&gt;/itemlock diagnostics&lt;/aqua&gt;&#x27;
+  vorlagen: &#x27;&lt;aqua&gt;/itemlock preset list&lt;/aqua&gt; · &lt;aqua&gt;/itemlock preset show &lt;Name&gt;&lt;/aqua&gt;&#x27;
+  verlaengern: &#x27;&lt;aqua&gt;/itemlock extend &lt;Itemtyp|hand&gt; &lt;Dauer&gt;&lt;/aqua&gt; verlängert eine laufende Sperre. Eventpakete: &lt;aqua&gt;/itemlock preset apply &lt;Name&gt; [Dauer]&lt;/aqua&gt; oder &lt;aqua&gt;release &lt;Name&gt;&lt;/aqua&gt;, danach &lt;aqua&gt;/itemlock preset confirm&lt;/aqua&gt;.&#x27;
 menue:
-  haupt: '&lt;dark_aqua&gt;ItemLock&lt;/dark_aqua&gt;'
-  katalog: '&lt;dark_aqua&gt;Itemtypen · &lt;seite&gt;/&lt;seiten&gt;&lt;/dark_aqua&gt;'
-  aktiv: '&lt;dark_aqua&gt;Aktive Sperren · &lt;seite&gt;/&lt;seiten&gt;&lt;/dark_aqua&gt;'
-  editor: '&lt;dark_aqua&gt;Sperre bearbeiten&lt;/dark_aqua&gt;'
-  bestaetigung: '&lt;dark_aqua&gt;Freigabe bestätigen&lt;/dark_aqua&gt;'
-  katalog-name: '&lt;aqua&gt;Itemtyp auswählen&lt;/aqua&gt;'
-  katalog-hinweis: '&lt;gray&gt;Alle Items; Filter über /itemlock menu &lt;Suchbegriff&gt;.&lt;/gray&gt;'
-  aktiv-name: '&lt;aqua&gt;Aktive Sperren&lt;/aqua&gt;'
-  aktiv-hinweis: '&lt;gray&gt;Endzeiten und Gründe ansehen oder Sperren bearbeiten.&lt;/gray&gt;'
-  hand-name: '&lt;aqua&gt;Item aus der Hand auswählen&lt;/aqua&gt;'
-  hand-hinweis: '&lt;gray&gt;Sperrt alle Exemplare dieses Itemtyps.&lt;/gray&gt;'
-  item: '&lt;white&gt;&lt;item&gt;&lt;/white&gt;'
-  typ: '&lt;dark_gray&gt;&lt;material&gt;&lt;/dark_gray&gt;'
-  frei: '&lt;green&gt;Derzeit freigegeben · zum Sperren klicken.&lt;/green&gt;'
-  gesperrt: '&lt;red&gt;Gesperrt bis &lt;ende&gt;&lt;/red&gt;'
-  grund-zeile: '&lt;gray&gt;Grund: &lt;grund&gt;&lt;/gray&gt;'
-  ersteller: '&lt;gray&gt;Von: &lt;ersteller&gt;&lt;/gray&gt;'
-  leere-liste: '&lt;gray&gt;Keine passenden Itemtypen.&lt;/gray&gt;'
-  vorherige: '&lt;yellow&gt;Vorherige Seite&lt;/yellow&gt;'
-  naechste: '&lt;yellow&gt;Nächste Seite&lt;/yellow&gt;'
-  zurueck: '&lt;yellow&gt;Zurück&lt;/yellow&gt;'
-  dauer: '&lt;aqua&gt;Dauer: &lt;dauer&gt;&lt;/aqua&gt;'
-  dauer-hinweis: '&lt;gray&gt;Diese Dauer auswählen.&lt;/gray&gt;'
-  zeit: '&lt;aqua&gt;Eigene Dauer oder Endzeit&lt;/aqua&gt;'
-  zeit-wert: '&lt;gray&gt;Ausgewählt: &lt;dauer&gt;&lt;/gray&gt;'
-  grund: '&lt;aqua&gt;Grund eingeben&lt;/aqua&gt;'
-  grund-wert: '&lt;gray&gt;&lt;grund&gt;&lt;/gray&gt;'
-  bestaetigen: '&lt;green&gt;Sperre speichern&lt;/green&gt;'
-  bestaetigen-hinweis: '&lt;gray&gt;Gilt serverweit; vorhandene Sperre wird aktualisiert.&lt;/gray&gt;'
-  entfernen: '&lt;red&gt;Sperre aufheben&lt;/red&gt;'
-  entfernen-hinweis: '&lt;gray&gt;Die Freigabe wird im nächsten Schritt bestätigt.&lt;/gray&gt;'
-  ja: '&lt;green&gt;Jetzt freigeben&lt;/green&gt;'
-  nein: '&lt;yellow&gt;Abbrechen&lt;/yellow&gt;'
-  chat-zeit: 'Schreibe die Dauer oder Endzeit in den Chat, z. B. 30m, 20:00 oder perm. Abbrechen mit cancel. Gültig für 120 Sekunden.'
-  chat-grund: 'Schreibe den Grund in den Chat (höchstens 256 Zeichen). Mit - löschen, mit cancel abbrechen. Gültig für 120 Sekunden.'
+  haupt: &#x27;&lt;dark_aqua&gt;ItemLock&lt;/dark_aqua&gt;&#x27;
+  katalog: &#x27;&lt;dark_aqua&gt;Itemtypen · &lt;seite&gt;/&lt;seiten&gt;&lt;/dark_aqua&gt;&#x27;
+  aktiv: &#x27;&lt;dark_aqua&gt;Aktive Sperren · &lt;seite&gt;/&lt;seiten&gt;&lt;/dark_aqua&gt;&#x27;
+  editor: &#x27;&lt;dark_aqua&gt;Sperre bearbeiten&lt;/dark_aqua&gt;&#x27;
+  bestaetigung: &#x27;&lt;dark_aqua&gt;Freigabe bestätigen&lt;/dark_aqua&gt;&#x27;
+  katalog-name: &#x27;&lt;aqua&gt;Itemtyp auswählen&lt;/aqua&gt;&#x27;
+  katalog-hinweis: &#x27;&lt;gray&gt;Alle Items; Filter über /itemlock menu &lt;Suchbegriff&gt;.&lt;/gray&gt;&#x27;
+  aktiv-name: &#x27;&lt;aqua&gt;Aktive Sperren&lt;/aqua&gt;&#x27;
+  aktiv-hinweis: &#x27;&lt;gray&gt;Endzeiten und Gründe ansehen oder Sperren bearbeiten.&lt;/gray&gt;&#x27;
+  hand-name: &#x27;&lt;aqua&gt;Item aus der Hand auswählen&lt;/aqua&gt;&#x27;
+  hand-hinweis: &#x27;&lt;gray&gt;Sperrt alle Exemplare dieses Itemtyps.&lt;/gray&gt;&#x27;
+  item: &#x27;&lt;white&gt;&lt;item&gt;&lt;/white&gt;&#x27;
+  typ: &#x27;&lt;dark_gray&gt;&lt;material&gt;&lt;/dark_gray&gt;&#x27;
+  frei: &#x27;&lt;green&gt;Derzeit freigegeben · zum Sperren klicken.&lt;/green&gt;&#x27;
+  gesperrt: &#x27;&lt;red&gt;Gesperrt bis &lt;ende&gt;&lt;/red&gt;&#x27;
+  grund-zeile: &#x27;&lt;gray&gt;Grund: &lt;grund&gt;&lt;/gray&gt;&#x27;
+  ersteller: &#x27;&lt;gray&gt;Von: &lt;ersteller&gt;&lt;/gray&gt;&#x27;
+  leere-liste: &#x27;&lt;gray&gt;Keine passenden Itemtypen.&lt;/gray&gt;&#x27;
+  vorherige: &#x27;&lt;yellow&gt;Vorherige Seite&lt;/yellow&gt;&#x27;
+  naechste: &#x27;&lt;yellow&gt;Nächste Seite&lt;/yellow&gt;&#x27;
+  zurueck: &#x27;&lt;yellow&gt;Zurück&lt;/yellow&gt;&#x27;
+  dauer: &#x27;&lt;aqua&gt;Dauer: &lt;dauer&gt;&lt;/aqua&gt;&#x27;
+  dauer-hinweis: &#x27;&lt;gray&gt;Diese Dauer auswählen.&lt;/gray&gt;&#x27;
+  zeit: &#x27;&lt;aqua&gt;Eigene Dauer oder Endzeit&lt;/aqua&gt;&#x27;
+  zeit-wert: &#x27;&lt;gray&gt;Ausgewählt: &lt;dauer&gt;&lt;/gray&gt;&#x27;
+  grund: &#x27;&lt;aqua&gt;Grund eingeben&lt;/aqua&gt;&#x27;
+  grund-wert: &#x27;&lt;gray&gt;&lt;grund&gt;&lt;/gray&gt;&#x27;
+  bestaetigen: &#x27;&lt;green&gt;Sperre speichern&lt;/green&gt;&#x27;
+  bestaetigen-hinweis: &#x27;&lt;gray&gt;Gilt serverweit; vorhandene Sperre wird aktualisiert.&lt;/gray&gt;&#x27;
+  entfernen: &#x27;&lt;red&gt;Sperre aufheben&lt;/red&gt;&#x27;
+  entfernen-hinweis: &#x27;&lt;gray&gt;Die Freigabe wird im nächsten Schritt bestätigt.&lt;/gray&gt;&#x27;
+  ja: &#x27;&lt;green&gt;Jetzt freigeben&lt;/green&gt;&#x27;
+  nein: &#x27;&lt;yellow&gt;Abbrechen&lt;/yellow&gt;&#x27;
+  chat-zeit: &#x27;Schreibe die Dauer oder Endzeit in den Chat, z. B. 30m, 20:00 oder perm. Abbrechen mit cancel. Gültig für 120 Sekunden.&#x27;
+  chat-grund: &#x27;Schreibe den Grund in den Chat (höchstens 256 Zeichen). Mit - löschen, mit cancel abbrechen. Gültig für 120 Sekunden.&#x27;
 platzhalter:
-  name: '&lt;gray&gt;&lt;item&gt;&lt;/gray&gt;'
-  sperre: '&lt;red&gt;Während des Events gesperrt&lt;/red&gt;'
-  ende: '&lt;gray&gt;Freigabe: &lt;ende&gt;&lt;/gray&gt;'
-  grund: '&lt;gray&gt;Grund: &lt;grund&gt;&lt;/gray&gt;'
-  inhalt: '&lt;gray&gt;Enthält ein gesperrtes Item.&lt;/gray&gt;'</pre></div></details><h2 data-anchor="aenderung-pruefen">Änderung prüfen</h2><p><code>/itemlock reload</code> ausführen und die bearbeitete Meldung gezielt auslösen. Die YAML-Prüfung ersetzt keine visuelle Kontrolle der gewünschten MiniMessage-Darstellung.</p>
+  name: &#x27;&lt;gray&gt;&lt;item&gt;&lt;/gray&gt;&#x27;
+  sperre: &#x27;&lt;red&gt;Während des Events gesperrt&lt;/red&gt;&#x27;
+  ende: &#x27;&lt;gray&gt;Freigabe: &lt;ende&gt;&lt;/gray&gt;&#x27;
+  grund: &#x27;&lt;gray&gt;Grund: &lt;grund&gt;&lt;/gray&gt;&#x27;
+  inhalt: &#x27;&lt;gray&gt;Enthält ein gesperrtes Item.&lt;/gray&gt;&#x27;
+version: &#x27;ItemLock &lt;version&gt;&#x27;
+vorlage:
+  leer: &#x27;Keine Eventvorlagen eingerichtet. Bearbeite config/presets.yml und lade die Konfiguration neu.&#x27;
+  eintrag: &#x27;&lt;aqua&gt;&lt;name&gt;&lt;/aqua&gt; · &lt;beschreibung&gt; · &lt;anzahl&gt; Typen · &lt;dauer&gt;&#x27;
+  unbekannt: &#x27;&lt;red&gt;Die Vorlage &lt;name&gt; gibt es nicht. /itemlock preset list zeigt die verfügbaren Namen.&lt;/red&gt;&#x27;
+  details: &#x27;&lt;aqua&gt;&lt;name&gt;&lt;/aqua&gt; · Dauer &lt;dauer&gt; · Grund: &lt;grund&gt; · Typen: &lt;items&gt;&#x27;
+  vorschau: &#x27;&lt;yellow&gt;Geplant: &lt;anzahl&gt; Itemtypen &lt;aktion&gt;. Typen: &lt;items&gt;. Endzeit: &lt;ende&gt;. Innerhalb von 60 Sekunden mit /itemlock preset confirm bestätigen; /itemlock preset cancel bricht ab.&lt;/yellow&gt;&#x27;
+  abgelaufen: &#x27;&lt;red&gt;Keine gültige Vorschau vorhanden. Starte das Paket erneut; eine geänderte Vorlage braucht eine neue Vorschau.&lt;/red&gt;&#x27;
+  abgebrochen: &#x27;Vorschau verworfen.&#x27;
+  gespeichert: &#x27;&lt;green&gt;Das Paket mit &lt;anzahl&gt; Itemtypen wurde gemeinsam gespeichert.&lt;/green&gt;&#x27;
+  keine-aenderung: &#x27;Keiner der Itemtypen dieser Vorlage ist gerade gesperrt.&#x27;
+  permanent: &#x27;Eine dauerhafte Sperre braucht keine Verlängerung. Mit lock kannst du eine Endzeit festlegen.&#x27;</pre></div></details><h2 data-anchor="aenderung-pruefen">Änderung prüfen</h2><p><code>/itemlock reload</code> ausführen und die bearbeitete Meldung gezielt auslösen. Die YAML-Prüfung ersetzt keine visuelle Kontrolle der gewünschten MiniMessage-Darstellung.</p>
 </section>
 
 <section class="page" id="speicher" data-title="Sperrdaten und Sicherungen" data-group="Betrieb" data-id="speicher">
@@ -837,7 +870,7 @@ sperren:
 <section class="page" id="betrieb" data-title="Updates und Event-Prüfung" data-group="Betrieb" data-id="betrieb">
 <h1>Updates und laufender Betrieb</h1>
 <p class="lead">Wechsle die JAR bei gestopptem Server. Prüfe nach dem Start eine Sperre mit den Rechten und Plugins, die auch beim Event verwendet werden.</p>
-<h2 data-anchor="von-v0-1-0-alpha-bis-v0-1-2-alpha-aktualisieren">Von v0.1.0-alpha bis v0.1.2-alpha aktualisieren</h2><ol><li>Pluginordner, Welten und Spielerdaten sichern.</li><li>Server normal stoppen und die bisherige JAR entfernen.</li><li>Die passende JAR von v0.2.0 einsetzen. Die vorhandenen Konfigurations- und Sperrdateien bleiben verwendbar; es kommen keine Pflichtschlüssel hinzu.</li><li>Server normal starten, Aktivierung und <code>/itemlock diagnostics</code> prüfen.</li><li>Rüstungsständer, Weltwechsel und eine Menüeingabe mit einem Testaccount prüfen.</li></ol><p>Das Update ändert das Speicherformat und die Permissionnamen nicht. Es installiert oder startet keinen bestehenden Server automatisch. Verwende keinen allgemeinen Server-Plugin-Reload als Ersatz für einen normalen Neustart.</p><h2 data-anchor="vor-jedem-event-pruefen">Vor jedem Event prüfen</h2><ol><li>Mace, Elytra und eigene Eventitems vorbereiten: Inventar, Enderchest, Kiste, Itemrahmen, Rüstungsständer, Shulkerbox und Bündel.</li><li>Als Verwalter ohne Bypass sperren. Klick, Shift, Nummerntasten, Nebenhand, Ziehen und Wegwerfen testen.</li><li>Benutzung, Angriff, Elytra-Flug und bereits angelegte Ausrüstung prüfen.</li><li>Herstellung, Handel, Crafter, Trichter und eingesetzte Fremdplugins testen.</li><li>Bodendrop aufnehmen und einen Tod mit und ohne keepInventory prüfen.</li><li>Bypass ausdrücklich vergeben und wieder entfernen; Rechteentzug bei offenem Menü testen.</li><li>Mit zwei Verwaltern dieselbe Regel bearbeiten; einen Konflikt kontrollieren.</li><li>Kurzzeitige Sperre ablaufen lassen, eine permanente Sperre über Neustart prüfen.</li><li>Welt wechseln und Itemrahmen beziehungsweise andere Entity-Anzeigen prüfen.</li><li>Nach Freigabe Name, Daten, Verzauberungen, Haltbarkeit und Anzahl mit den Originalen vergleichen.</li></ol><h2 data-anchor="diagnose-einordnen">Diagnose einordnen</h2><pre data-lang="cmd">/itemlock diagnostics</pre><p>Die Ausgabe zeigt Plugin- und Minecraft-Version, die Zahl aktiver Sperren, wartende Speicheraufträge und die eingebettete Anzeigebibliothek. Im Normalfall warten keine Aufträge. Falls etwas nicht funktioniert, sieh auch im Serverlog nach und prüfe die betroffene Funktion im Spiel.</p><h2 data-anchor="version-zuruecksetzen">Version zurücksetzen</h2><p>Bei einem notwendigen Rückwechsel den Server stoppen und eine zusammenpassende Sicherung von JAR, Pluginordner, Welten und Spielerdaten verwenden. Änderungen an Sperren seit dieser Sicherung gehen bei der Wiederherstellung verloren. Bereits gespeicherte Itemdaten nicht zwischen inkompatiblen Minecraft-Versionen verschieben.</p>
+<h2 data-anchor="von-v0-1-0-alpha-bis-v0-1-2-alpha-aktualisieren">Von v0.1.0-alpha bis v0.1.2-alpha aktualisieren</h2><ol><li>Pluginordner, Welten und Spielerdaten sichern.</li><li>Server normal stoppen und die bisherige JAR entfernen.</li><li>Die passende JAR von v0.3.0 einsetzen. Die vorhandenen Konfigurations- und Sperrdateien bleiben verwendbar; es kommen keine Pflichtschlüssel hinzu.</li><li>Server normal starten, Aktivierung und <code>/itemlock diagnostics</code> prüfen.</li><li>Rüstungsständer, Weltwechsel und eine Menüeingabe mit einem Testaccount prüfen.</li></ol><p>Das Update ändert das Speicherformat und die Permissionnamen nicht. Es installiert oder startet keinen bestehenden Server automatisch. Verwende keinen allgemeinen Server-Plugin-Reload als Ersatz für einen normalen Neustart.</p><h2 data-anchor="vor-jedem-event-pruefen">Vor jedem Event prüfen</h2><ol><li>Mace, Elytra und eigene Eventitems vorbereiten: Inventar, Enderchest, Kiste, Itemrahmen, Rüstungsständer, Shulkerbox und Bündel.</li><li>Als Verwalter ohne Bypass sperren. Klick, Shift, Nummerntasten, Nebenhand, Ziehen und Wegwerfen testen.</li><li>Benutzung, Angriff, Elytra-Flug und bereits angelegte Ausrüstung prüfen.</li><li>Herstellung, Handel, Crafter, Trichter und eingesetzte Fremdplugins testen.</li><li>Bodendrop aufnehmen und einen Tod mit und ohne keepInventory prüfen.</li><li>Bypass ausdrücklich vergeben und wieder entfernen; Rechteentzug bei offenem Menü testen.</li><li>Mit zwei Verwaltern dieselbe Regel bearbeiten; einen Konflikt kontrollieren.</li><li>Kurzzeitige Sperre ablaufen lassen, eine permanente Sperre über Neustart prüfen.</li><li>Welt wechseln und Itemrahmen beziehungsweise andere Entity-Anzeigen prüfen.</li><li>Nach Freigabe Name, Daten, Verzauberungen, Haltbarkeit und Anzahl mit den Originalen vergleichen.</li></ol><h2 data-anchor="diagnose-einordnen">Diagnose einordnen</h2><pre data-lang="cmd">/itemlock diagnostics</pre><p>Die Ausgabe zeigt Plugin- und Minecraft-Version, die Zahl aktiver Sperren, wartende Speicheraufträge und die eingebettete Anzeigebibliothek. Im Normalfall warten keine Aufträge. Falls etwas nicht funktioniert, sieh auch im Serverlog nach und prüfe die betroffene Funktion im Spiel.</p><h2 data-anchor="version-zuruecksetzen">Version zurücksetzen</h2><p>Bei einem notwendigen Rückwechsel den Server stoppen und eine zusammenpassende Sicherung von JAR, Pluginordner, Welten und Spielerdaten verwenden. Änderungen an Sperren seit dieser Sicherung gehen bei der Wiederherstellung verloren. Bereits gespeicherte Itemdaten nicht zwischen inkompatiblen Minecraft-Versionen verschieben.</p>
 </section>
 
 <section class="page" id="fehlerbehebung" data-title="Fehlerbehebung" data-group="Betrieb" data-id="fehlerbehebung">
@@ -859,6 +892,10 @@ python scripts/prepare-release.py</pre><h2 data-anchor="pruefumfang">Was die Pr�
 
 <section class="page" id="changelogVersions" id="changelog" data-title="Changelog" data-group="Entwicklung" data-id="changelog">
 <h1>Änderungen und Update-Hinweise</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<h2 data-anchor="v0-3-0">v0.3.0</h2>
+<p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
+<ul><li>Wiederverwendbare Eventvorlagen in config/presets.yml, mit Dauer, Grund und mehreren Itemtypen.</li><li>Vorschau mit betroffenen Typen, persönliche Bestätigung innerhalb von 60 Sekunden und gemeinsame Speicherung des ganzen Pakets.</li><li>Aktive befristete Sperren lassen sich verlängern. Zwischenzeitliche Änderungen oder Schreibfehler verwerfen eine Sammeländerung vollständig.</li></ul>
+<p><strong>Update:</strong> config/presets.yml wird ergänzt, vorhandene Dateien und Sperren bleiben erhalten. Nach eigenen Änderungen /itemlock reload verwenden; alle vier Konfigurationsdateien werden gemeinsam geprüft. Das Sperrdatenformat bleibt unverändert.</p>
 <h2 data-anchor="v0-2-0">v0.2.0</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
 <ul><li>Erste stabile Version ohne Alpha-Zusatz. Die Unterstützung ab Paper 1.21.1 sowie die moderne Paper-Variante bleiben erhalten.</li><li>Build- und Release-Werkzeuge an die gemeinsame Vorlage angepasst.</li><li>GPL-3.0, Protokollmodul und eingebettete Paketbibliothek bleiben erhalten. An Sperrformat und Rechten ändert sich nichts.</li></ul>

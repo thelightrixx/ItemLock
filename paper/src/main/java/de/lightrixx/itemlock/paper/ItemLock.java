@@ -131,6 +131,12 @@ public final class ItemLock extends JavaPlugin {
             danach.run();
         });
     }
+    public void paket(CommandSender sender, Map<String, Sperre> setzen, Set<String> entfernen, Map<String, Sperre> erwartet, Runnable danach) {
+        speichern(sender, () -> { dienst.paket(setzen, entfernen, erwartet); return null; }, () -> {
+            getSLF4JLogger().info("{} ändert ein Sperrpaket: {} gesetzt, {} freigegeben.", sender.getName(), setzen.size(), entfernen.size());
+            danach.run();
+        });
+    }
     private void speichern(CommandSender sender, Callable<Void> operation, Runnable danach) {
         auftraege.ausfuehren(operation).whenComplete((ignoriert, fehler) -> aufMainThread(() -> {
             if (fehler != null) {

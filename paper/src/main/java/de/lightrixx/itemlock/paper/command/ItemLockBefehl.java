@@ -3,6 +3,7 @@ package de.lightrixx.itemlock.paper.command;
 import de.lightrixx.itemlock.model.Sperre;
 import de.lightrixx.itemlock.paper.ItemLock;
 import de.lightrixx.itemlock.paper.protection.Originale;
+import de.lightrixx.itemlock.paper.config.SperrVorlagen.Vorlage;
 import org.bukkit.Material;
 import org.bukkit.command.*;
 import org.bukkit.entity.Player;
@@ -13,6 +14,9 @@ public final class ItemLockBefehl implements CommandExecutor, TabCompleter {
     private static final List<String> ZEITBEISPIELE = List.of("15m", "30m", "1h", "2h30m", "1d", "20:00", "perm");
     private final ItemLock plugin;
     private final Originale originale;
+    private final Map<String, Plan> plaene = new LinkedHashMap<>();
+    private record Plan(Vorlage vorlage, Map<String, Sperre> setzen, Set<String> entfernen,
+                        Map<String, Sperre> erwartet, long erstellt) { }
 
     public ItemLockBefehl(ItemLock plugin, Originale originale) { this.plugin = plugin; this.originale = originale; }
 
@@ -24,7 +28,7 @@ public final class ItemLockBefehl implements CommandExecutor, TabCompleter {
 
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         String sub = args.length == 0 ? "menu" : unterbefehl(args[0]);
-        String recht = switch (sub) { case "lock", "unlock", "menu" -> "itemlock.manage"; case "reload" -> "itemlock.reload"; case "diagnostics" -> "itemlock.diagnostics"; default -> "itemlock.view"; };
+        String recht = switch (sub) { case "lock", "unlock", "extend", "menu" -> "itemlock.manage"; case "preset" -> args.length > 1 && List.of("apply", "release", "confirm", "cancel").contains(args[1].toLowerCase(Locale.ROOT)) ? "itemlock.manage" : "itemlock.view"; case "reload" -> "itemlock.reload"; case "diagnostics" -> "itemlock.diagnostics"; default -> "itemlock.view"; };
         if (args.length == 0 && !sender.hasPermission("itemlock.manage")) { sub = "list"; recht = "itemlock.view"; }
         if (!sender.hasPermission(recht)) { plugin.texte().senden(sender, "fehler.recht"); return true; }
         try {
@@ -36,6 +40,9 @@ public final class ItemLockBefehl implements CommandExecutor, TabCompleter {
                 }
                 case "lock" -> sperren(sender, args);
                 case "unlock" -> freigeben(sender, args);
+                case "extend" -> verlaengern(sender, args);
+                case "preset" -> vorlage(sender, args);
+                case "version" -> plugin.texte().senden(sender, "version", unparsed("version", plugin.getPluginMeta().getVersion()));
                 case "info" -> {
                     if (args.length != 2) { syntax(sender, "/itemlock info <Itemtyp|hand>"); break; }
                     Material typ = material(sender, args[1]);
@@ -109,6 +116,58 @@ public final class ItemLockBefehl implements CommandExecutor, TabCompleter {
         plugin.texte().senden(sender, "liste.seite", unparsed("seite", String.valueOf(seite)), unparsed("seiten", String.valueOf(seiten)));
     }
 
+    private void verlaengern(CommandSender sender, String[] args) {
+        if (args.length != 3 || !args[2].matches("(?i)([0-9]+[smhdw])+")) { syntax(sender, "/itemlock extend <Itemtyp|hand> <Dauer, z. B. 30m>"); return; }
+        Material typ = material(sender, args[1]);
+        var alt = plugin.dienst().aktiv(typ.getKey().toString());
+        if (alt.isEmpty()) { plugin.texte().senden(sender, "fehler.nicht-gesperrt", plugin.texte().item(typ)); return; }
+        if (alt.get().ende().isEmpty()) { plugin.texte().senden(sender, "vorlage.permanent"); return; }
+        var jetzt = plugin.uhr().instant();
+        var dauer = java.time.Duration.between(jetzt, plugin.zeitParser().lesen(args[2]).orElseThrow());
+        var neu = new Sperre(alt.get().material(), alt.get().erstellt(), Optional.of(alt.get().ende().get().plus(dauer)), ersteller(sender), alt.get().grund());
+        plugin.setzen(sender, neu, alt, () -> {});
+    }
+
+    private void vorlage(CommandSender sender, String[] args) {
+        String aktion = args.length < 2 ? "list" : args[1].toLowerCase(Locale.ROOT);
+        var vorlagen = plugin.texte().daten().vorlagen();
+        String absender = sender instanceof Player p ? p.getUniqueId().toString() : "console:" + sender.getName();
+        long jetzt = plugin.uhr().millis();
+        plaene.entrySet().removeIf(e -> jetzt - e.getValue().erstellt() > 60_000);
+        if (aktion.equals("cancel") && args.length == 2) { plaene.remove(absender); plugin.texte().senden(sender, "vorlage.abgebrochen"); return; }
+        if (aktion.equals("confirm") && args.length == 2) {
+            Plan plan = plaene.remove(absender);
+            if (plan == null || !plan.vorlage().equals(vorlagen.get(plan.vorlage().name()))) { plugin.texte().senden(sender, "vorlage.abgelaufen"); return; }
+            plugin.paket(sender, plan.setzen(), plan.entfernen(), plan.erwartet(), () -> plugin.texte().senden(sender, "vorlage.gespeichert", unparsed("anzahl", String.valueOf(plan.setzen().size() + plan.entfernen().size()))));
+            return;
+        }
+        if (aktion.equals("list") && args.length <= 2) {
+            if (vorlagen.isEmpty()) plugin.texte().senden(sender, "vorlage.leer");
+            vorlagen.values().stream().sorted(Comparator.comparing(Vorlage::name)).forEach(v -> plugin.texte().senden(sender, "vorlage.eintrag", unparsed("name", v.name()), unparsed("beschreibung", v.beschreibung()), unparsed("anzahl", String.valueOf(v.items().size())), unparsed("dauer", v.dauer())));
+            return;
+        }
+        if (args.length < 3 || args.length > 4 || !List.of("show", "apply", "release").contains(aktion) || (!aktion.equals("apply") && args.length != 3)) { syntax(sender, "/itemlock preset list|show <Name>|apply <Name> [Dauer]|release <Name>|confirm|cancel"); return; }
+        Vorlage v = vorlagen.get(args[2].toLowerCase(Locale.ROOT));
+        if (v == null) { plugin.texte().senden(sender, "vorlage.unbekannt", unparsed("name", args[2])); return; }
+        plugin.texte().senden(sender, "vorlage.details", unparsed("name", v.name()), unparsed("items", String.join(", ", v.items().stream().map(Material::name).toList())), unparsed("grund", v.grund()), unparsed("dauer", v.dauer()));
+        if (aktion.equals("show")) return;
+        var setzen = new HashMap<String, Sperre>(); var entfernen = new HashSet<String>(); var erwartet = new HashMap<String, Sperre>();
+        String zeit = args.length == 4 ? args[3] : v.dauer();
+        if (!zeit.matches("(?i)perm|([0-9]+[smhdw])+")) throw new IllegalArgumentException("Eine Dauer wie 30m oder perm angeben.");
+        var ende = plugin.zeitParser().lesen(zeit);
+        for (Material typ : v.items()) {
+            String key = typ.getKey().toString();
+            var bisher = plugin.dienst().aktiv(key); bisher.ifPresent(s -> erwartet.put(key, s));
+            if (aktion.equals("apply")) setzen.put(key, new Sperre(key, plugin.uhr().instant(), ende, ersteller(sender), v.grund()));
+            else if (bisher.isPresent()) entfernen.add(key);
+        }
+        if (setzen.isEmpty() && entfernen.isEmpty()) { plugin.texte().senden(sender, "vorlage.keine-aenderung"); return; }
+        if (plaene.size() >= 128) plaene.remove(plaene.keySet().iterator().next());
+        plaene.put(absender, new Plan(v, Map.copyOf(setzen), Set.copyOf(entfernen), Map.copyOf(erwartet), jetzt));
+        var betroffen = new TreeSet<>(setzen.keySet()); betroffen.addAll(entfernen);
+        plugin.texte().senden(sender, "vorlage.vorschau", unparsed("aktion", aktion.equals("apply") ? "serverweit sperren und vorhandene Sperren ersetzen" : "serverweit freigeben"), unparsed("anzahl", String.valueOf(betroffen.size())), unparsed("items", String.join(", ", betroffen)), unparsed("ende", aktion.equals("apply") ? ende.map(Object::toString).orElse("perm") : "entfällt"));
+    }
+
     public Material material(CommandSender sender, String eingabe) {
         if (eingabe.equalsIgnoreCase("hand")) return hand(sender);
         Material typ = itemTyp(eingabe);
@@ -142,6 +201,8 @@ public final class ItemLockBefehl implements CommandExecutor, TabCompleter {
     private void hilfe(CommandSender sender) {
         plugin.texte().senden(sender, "hilfe.anzeigen");
         if (sender.hasPermission("itemlock.manage")) for (String key : List.of("menue", "sperren", "entfernen", "zeit")) plugin.texte().senden(sender, "hilfe." + key, unparsed("zone", plugin.texte().daten().zone().toString()));
+        plugin.texte().senden(sender, "hilfe.vorlagen");
+        if (sender.hasPermission("itemlock.manage")) plugin.texte().senden(sender, "hilfe.verlaengern");
         if (sender.hasPermission("itemlock.reload") || sender.hasPermission("itemlock.diagnostics")) plugin.texte().senden(sender, "hilfe.betrieb");
     }
 
@@ -149,20 +210,25 @@ public final class ItemLockBefehl implements CommandExecutor, TabCompleter {
         var vorschlaege = new ArrayList<String>();
         String sub = args.length == 0 ? "" : unterbefehl(args[0]);
         if (args.length == 1) {
-            if (sender.hasPermission("itemlock.view")) vorschlaege.addAll(List.of("help", "list", "info"));
-            if (sender.hasPermission("itemlock.manage")) vorschlaege.addAll(List.of("menu", "lock", "unlock"));
+            if (sender.hasPermission("itemlock.view")) vorschlaege.addAll(List.of("help", "list", "info", "version", "preset"));
+            if (sender.hasPermission("itemlock.manage")) vorschlaege.addAll(List.of("menu", "lock", "unlock", "extend", "preset"));
             if (sender.hasPermission("itemlock.reload")) vorschlaege.add("reload");
             if (sender.hasPermission("itemlock.diagnostics")) vorschlaege.add("diagnostics");
-        } else if (args.length == 2 && List.of("lock", "unlock", "info").contains(sub)) {
+        } else if (args.length == 2 && sub.equals("preset")) {
+            if (sender.hasPermission("itemlock.view")) vorschlaege.addAll(List.of("list", "show"));
+            if (sender.hasPermission("itemlock.manage")) vorschlaege.addAll(List.of("apply", "release", "confirm", "cancel"));
+        } else if (args.length == 3 && sub.equals("preset") && sender.hasPermission("itemlock.view")) vorschlaege.addAll(plugin.texte().daten().vorlagen().keySet());
+        else if (args.length == 2 && List.of("lock", "unlock", "extend", "info").contains(sub)) {
             if (!sender.hasPermission(sub.equals("info") ? "itemlock.view" : "itemlock.manage")) return List.of();
             if (sender instanceof Player) vorschlaege.add("hand");
             if (sub.equals("lock")) {
                 vorschlaege.addAll(ZEITBEISPIELE);
                 Arrays.stream(Material.values()).filter(t -> !t.isLegacy() && t.isItem() && !t.isAir()).map(t -> t.name().toLowerCase(Locale.ROOT)).forEach(vorschlaege::add);
             } else vorschlaege.addAll(plugin.dienst().aktiveSperren().keySet().stream().map(ItemLockBefehl::ohneNamespace).toList());
-        } else if (args.length == 3 && sender.hasPermission("itemlock.manage") && sub.equals("lock")) vorschlaege.addAll(ZEITBEISPIELE);
+        } else if (args.length == 3 && sender.hasPermission("itemlock.manage") && List.of("lock", "extend").contains(sub)) vorschlaege.addAll(ZEITBEISPIELE);
+        else if (args.length == 4 && sender.hasPermission("itemlock.manage") && sub.equals("preset") && args[1].equalsIgnoreCase("apply")) vorschlaege.addAll(ZEITBEISPIELE);
         String prefix = args.length == 0 ? "" : args[args.length - 1].toLowerCase(Locale.ROOT);
-        return vorschlaege.stream().filter(s -> s.startsWith(prefix)).sorted().toList();
+        return vorschlaege.stream().distinct().filter(s -> s.startsWith(prefix)).sorted().toList();
     }
 
     private static String ohneNamespace(String material) {

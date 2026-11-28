@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 
 public final class SperrDienst {
     private final SperrSpeicher speicher;
@@ -43,6 +44,23 @@ public final class SperrDienst {
         if (!aktiv(material).equals(Optional.of(erwartet))) throw new IllegalStateException("Die Sperre wurde inzwischen geändert oder ist abgelaufen.");
         var neu = new HashMap<>(aktiveSperren());
         neu.remove(material);
+        veroeffentlichen(neu);
+    }
+
+    /** Eine Eventvorlage wird entweder vollständig gespeichert oder überhaupt nicht übernommen. */
+    public synchronized void paket(Map<String, Sperre> setzen, Set<String> entfernen, Map<String, Sperre> erwartet) throws IOException {
+        setzen = Map.copyOf(setzen); entfernen = Set.copyOf(entfernen); erwartet = Map.copyOf(erwartet);
+        var betroffen = new java.util.HashSet<>(setzen.keySet()); betroffen.addAll(entfernen);
+        if (betroffen.isEmpty() || betroffen.size() > 5000 || setzen.keySet().stream().anyMatch(entfernen::contains)) throw new IllegalArgumentException("Ungültiges Sperrpaket.");
+        var jetzt = uhr.instant();
+        for (String typ : betroffen) {
+            if (!Objects.equals(aktiv(typ).orElse(null), erwartet.get(typ))) throw new IllegalStateException("Eine Sperre des Pakets wurde inzwischen geändert oder ist abgelaufen.");
+            Sperre neu = setzen.get(typ);
+            if (neu != null && (!typ.equals(neu.material()) || !neu.aktiv(jetzt))) throw new IllegalArgumentException("Ungültige oder abgelaufene Paketsperre: " + typ);
+        }
+        var neu = new HashMap<>(aktiveSperren());
+        entfernen.forEach(neu::remove); neu.putAll(setzen);
+        if (neu.size() > 5000) throw new IllegalArgumentException("Höchstens 5000 aktive Sperren sind erlaubt.");
         veroeffentlichen(neu);
     }
 

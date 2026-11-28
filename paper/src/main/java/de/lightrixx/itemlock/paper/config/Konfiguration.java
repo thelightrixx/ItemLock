@@ -14,7 +14,11 @@ public final class Konfiguration {
     public record Dauer(String wert, int slot) { }
     public record Gui(Material platzhalter, int zeilen, int vorherige, int zurueck, int naechste,
                       Map<String, Integer> haupt, Map<String, Integer> editor, List<Dauer> dauern) { }
-    public record Daten(ZoneId zone, long hinweisMillis, Gui gui, Map<String, String> texte, String standardDauer) { }
+    public record Daten(ZoneId zone, long hinweisMillis, Gui gui, Map<String, String> texte, String standardDauer,
+                        Map<String, SperrVorlagen.Vorlage> vorlagen) {
+        public Daten(ZoneId zone, long hinweisMillis, Gui gui, Map<String, String> texte, String standardDauer) { this(zone, hinweisMillis, gui, texte, standardDauer, Map.of()); }
+        public Daten { vorlagen = Map.copyOf(vorlagen); }
+    }
     private Konfiguration() { }
 
     public static Daten laden(JavaPlugin plugin) throws IOException {
@@ -49,9 +53,12 @@ public final class Konfiguration {
             var texte = new HashMap<String, String>();
             try (var quelle = Objects.requireNonNull(plugin.getResource("config/messages.yml"))) {
                 var standard = YamlDatei.parsen(new String(quelle.readAllBytes(), StandardCharsets.UTF_8), "Standardnachrichten");
-                for (String key : standard.getKeys(true)) if (standard.isString(key)) texte.put(key, text(nachrichten, key));
+                for (String key : standard.getKeys(true)) if (standard.isString(key)) {
+                    boolean neu = key.startsWith("vorlage.") || key.equals("hilfe.vorlagen") || key.equals("hilfe.verlaengern") || key.equals("version");
+                    texte.put(key, neu ? freiwillig(nachrichten, key, standard.getString(key)) : text(nachrichten, key));
+                }
             }
-            return new Daten(zone, abstand, new Gui(platzhalter, zeilen, vorherige, zurueck, naechste, haupt, editor, List.copyOf(dauern)), Map.copyOf(texte), standardDauer);
+            return new Daten(zone, abstand, new Gui(platzhalter, zeilen, vorherige, zurueck, naechste, haupt, editor, List.copyOf(dauern)), Map.copyOf(texte), standardDauer, SperrVorlagen.laden(plugin, zone));
         } catch (IllegalArgumentException | DateTimeException | NullPointerException e) { throw new IOException("Ungültige ItemLock-Konfiguration: " + e.getMessage(), e); }
     }
 

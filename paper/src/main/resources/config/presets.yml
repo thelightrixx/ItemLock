@@ -1,0 +1,16 @@
+# Wiederverwendbare Eventregeln. /itemlock preset list zeigt die Vorlagen.
+# apply und release zeigen zuerst eine Vorschau. Erst confirm führt das Paket aus.
+vorlagen:
+  kampf:
+    beschreibung: Kampf ohne Mace und Elytra
+    dauer: 2h
+    grund: Eventregeln
+    items:
+      - mace
+      - elytra
+  flugpause:
+    beschreibung: Vorübergehend ohne Elytra
+    dauer: 30m
+    grund: Flugpause während des Events
+    items:
+      - elytra

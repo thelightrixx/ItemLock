@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>de.lightrixx</groupId>
   <artifactId>itemlock-parent</artifactId>
-  <version>v0.2.0</version>
+  <version>v0.3.0</version>
   <packaging>pom</packaging>
   <name>ItemLock (Parent)</name>
   <description>Serverweite zeitweise Item-Sperren für Events mit grauen Platzhaltern und Verwaltung.</description>

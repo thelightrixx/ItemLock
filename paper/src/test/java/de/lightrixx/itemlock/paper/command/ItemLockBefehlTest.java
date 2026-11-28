@@ -33,7 +33,7 @@ class ItemLockBefehlTest {
 
     @Test void einzelrechteFunktionierenOhneAnsichtsrecht() {
         when(sender.hasPermission("itemlock.manage")).thenReturn(true);
-        assertEquals(List.of("lock", "menu", "unlock"), tab(""));
+        assertEquals(List.of("extend", "lock", "menu", "preset", "unlock"), tab(""));
         assertTrue(tab("sperren", "mace", "p").contains("perm"));
         assertTrue(tab("info", "").isEmpty());
     }
@@ -108,6 +108,46 @@ class ItemLockBefehlTest {
         when(texte.daten()).thenReturn(new Konfiguration.Daten(ZoneOffset.UTC, 1000, null, Map.of(), "2h"));
         when(plugin.texte()).thenReturn(texte);
         return admin;
+    }
+
+    @Test void eventpaketBrauchtVorschauUndEigeneBestaetigungMitWeiterhinVorhandenemRecht() {
+        var admin = spieler(); var dienst = mock(SperrDienst.class);
+        when(plugin.dienst()).thenReturn(dienst);
+        var material = mock(Material.class);
+        when(material.getKey()).thenReturn(NamespacedKey.minecraft("mace"));
+        var vorlage = new de.lightrixx.itemlock.paper.config.SperrVorlagen.Vorlage("kampf", "Kampf", "2h", "Event", List.of(material));
+        when(plugin.texte().daten()).thenReturn(new Konfiguration.Daten(ZoneOffset.UTC, 1000, null, Map.of(), "2h", Map.of("kampf", vorlage)));
+        befehl.onCommand(admin, null, "il", new String[]{"preset", "apply", "kampf"});
+        verify(plugin, never()).paket(any(), any(), any(), any(), any());
+        var anderer = mock(CommandSender.class);
+        when(anderer.hasPermission("itemlock.manage")).thenReturn(true);
+        when(anderer.getName()).thenReturn("AndereKonsole");
+        befehl.onCommand(anderer, null, "il", new String[]{"preset", "confirm"});
+        verify(plugin, never()).paket(any(), any(), any(), any(), any());
+        when(admin.hasPermission("itemlock.manage")).thenReturn(false);
+        befehl.onCommand(admin, null, "il", new String[]{"preset", "confirm"});
+        verify(plugin, never()).paket(any(), any(), any(), any(), any());
+        when(admin.hasPermission("itemlock.manage")).thenReturn(true);
+        befehl.onCommand(admin, null, "il", new String[]{"preset", "confirm"});
+        verify(plugin).paket(eq(admin), argThat(m -> m.size() == 1 && m.containsKey("minecraft:mace")), eq(java.util.Set.of()), eq(Map.of()), any());
+    }
+
+    @Test void abgelaufeneOderNachReloadGeaenderteVorschauWirdNichtAngewendet() {
+        var admin = spieler(); var dienst = mock(SperrDienst.class);
+        when(plugin.dienst()).thenReturn(dienst);
+        var material = mock(Material.class); when(material.getKey()).thenReturn(NamespacedKey.minecraft("mace"));
+        var v = new de.lightrixx.itemlock.paper.config.SperrVorlagen.Vorlage("kampf", "Kampf", "2h", "Event", List.of(material));
+        var daten = new Konfiguration.Daten(ZoneOffset.UTC, 1000, null, Map.of(), "2h", Map.of("kampf", v));
+        when(plugin.texte().daten()).thenReturn(daten);
+        befehl.onCommand(admin, null, "il", new String[]{"preset", "apply", "kampf"});
+        when(plugin.uhr()).thenReturn(Clock.offset(uhr, java.time.Duration.ofSeconds(61)));
+        befehl.onCommand(admin, null, "il", new String[]{"preset", "confirm"});
+        verify(plugin, never()).paket(any(), any(), any(), any(), any());
+        when(plugin.uhr()).thenReturn(uhr);
+        befehl.onCommand(admin, null, "il", new String[]{"preset", "apply", "kampf"});
+        when(plugin.texte().daten()).thenReturn(new Konfiguration.Daten(ZoneOffset.UTC, 1000, null, Map.of(), "2h"));
+        befehl.onCommand(admin, null, "il", new String[]{"preset", "confirm"});
+        verify(plugin, never()).paket(any(), any(), any(), any(), any());
     }
 
     private List<String> tab(String... args) {

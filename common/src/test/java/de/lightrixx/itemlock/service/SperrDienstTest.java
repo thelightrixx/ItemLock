@@ -56,4 +56,24 @@ class SperrDienstTest {
             inhalt = Map.copyOf(neu);
         }
     }
+
+    @Test void paketBleibtBeiKonfliktUndSchreibfehlerVollstaendigUnveraendert() throws Exception {
+        var speicher = new Speicher();
+        var dienst = new SperrDienst(speicher, Clock.fixed(JETZT, ZoneOffset.UTC));
+        var mace = sperre("mace", Optional.empty()); var elytra = sperre("elytra", Optional.empty());
+        speicher.fehler = true;
+        assertThrows(IOException.class, () -> dienst.paket(Map.of(mace.material(), mace, elytra.material(), elytra), Set.of(), Map.of()));
+        assertTrue(dienst.aktiveSperren().isEmpty());
+        speicher.fehler = false;
+        dienst.paket(Map.of(mace.material(), mace, elytra.material(), elytra), Set.of(), Map.of());
+        assertEquals(2, new SperrDienst(speicher, Clock.fixed(JETZT, ZoneOffset.UTC)).aktiveSperren().size());
+        assertThrows(IllegalStateException.class, () -> dienst.paket(Map.of(), Set.of(mace.material(), elytra.material()), Map.of(mace.material(), mace)));
+        assertEquals(2, dienst.aktiveSperren().size());
+        speicher.fehler = true;
+        assertThrows(IOException.class, () -> dienst.paket(Map.of(), Set.of(mace.material(), elytra.material()), dienst.aktiveSperren()));
+        assertEquals(2, dienst.aktiveSperren().size());
+        speicher.fehler = false;
+        dienst.paket(Map.of(), Set.of(mace.material(), elytra.material()), dienst.aktiveSperren());
+        assertTrue(dienst.aktiveSperren().isEmpty());
+    }
 }
