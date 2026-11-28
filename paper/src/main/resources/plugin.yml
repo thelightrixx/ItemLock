@@ -12,7 +12,14 @@ commands:
     usage: /itemlock help
     aliases: [il]
 permissions:
-  itemlock.admin.update: { description: Updates prüfen und bestätigt für den nächsten Start vorbereiten., default: op }
+  itemlock.help: { description: Erlaubte Befehle und ihre Verwendung anzeigen., default: true }
+  itemlock.version: { description: Installierte Plugin-Version anzeigen., default: true }
+  itemlock.update: { description: Updates prüfen und bestätigt für den nächsten Start vorbereiten., default: op }
+  itemlock.admin.update:
+    description: Updates prüfen und bestätigt für den nächsten Start vorbereiten.
+    default: op
+    children:
+      itemlock.update: true
   itemlock.view:
     description: Aktive Sperren anzeigen.
     default: true
@@ -20,6 +27,9 @@ permissions:
     description: Item-Sperren verwalten; enthält keinen Bypass.
     default: op
     children:
+      itemlock.update: true
+      itemlock.version: true
+      itemlock.help: true
       itemlock.admin.update: true
       itemlock.view: true
       itemlock.manage: true

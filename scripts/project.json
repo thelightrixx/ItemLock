@@ -49,5 +49,209 @@
     "META-INF/packetevents_api_version.txt": "2.14.0",
     "META-INF/packetevents_spigot_version.txt": "2.14.0",
     "META-INF/packetevents_netty-common_version.txt": "2.14.0"
+  },
+  "commands": {
+    "root": "itemlock",
+    "package": "de.lightrixx.itemlock.paper.command",
+    "entries": [
+      {
+        "name": "help",
+        "syntax": "help [Seite]",
+        "description": "Erlaubte Befehle und ihre Verwendung anzeigen.",
+        "permissions": [
+          "itemlock.help"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 1,
+        "route": [
+          "help"
+        ],
+        "aliases": [
+          "hilfe"
+        ]
+      },
+      {
+        "name": "version",
+        "syntax": "version",
+        "description": "Installierte Plugin-Version anzeigen.",
+        "permissions": [
+          "itemlock.version"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "version"
+        ]
+      },
+      {
+        "name": "list",
+        "syntax": "list [Seite]",
+        "description": "Aktive Item-Sperren auflisten.",
+        "permissions": [
+          "itemlock.view"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 1,
+        "route": [
+          "list"
+        ],
+        "aliases": [
+          "liste"
+        ]
+      },
+      {
+        "name": "info",
+        "syntax": "info <Itemtyp|hand>",
+        "description": "Die Sperre eines Itemtyps prüfen.",
+        "permissions": [
+          "itemlock.view"
+        ],
+        "playerOnly": false,
+        "min": 1,
+        "max": 1,
+        "route": [
+          "info"
+        ]
+      },
+      {
+        "name": "menu",
+        "syntax": "menu [Suche]",
+        "description": "Den Item-Katalog und die Verwaltung öffnen.",
+        "permissions": [
+          "itemlock.manage"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 9999,
+        "route": [
+          "menu"
+        ],
+        "aliases": [
+          "menue",
+          "menü",
+          "gui"
+        ]
+      },
+      {
+        "name": "lock",
+        "syntax": "lock [Itemtyp|hand] [Dauer] [Grund]",
+        "description": "Alle Items dieses Typs serverweit sperren.",
+        "permissions": [
+          "itemlock.manage"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 9999,
+        "route": [
+          "lock"
+        ],
+        "aliases": [
+          "sperren"
+        ]
+      },
+      {
+        "name": "unlock",
+        "syntax": "unlock [Itemtyp|hand]",
+        "description": "Eine serverweite Item-Sperre aufheben.",
+        "permissions": [
+          "itemlock.manage"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 1,
+        "route": [
+          "unlock"
+        ],
+        "aliases": [
+          "entsperren",
+          "freigeben"
+        ]
+      },
+      {
+        "name": "extend",
+        "syntax": "extend <Itemtyp|hand> <Dauer>",
+        "description": "Die Laufzeit einer bestehenden Sperre verlängern.",
+        "permissions": [
+          "itemlock.manage"
+        ],
+        "playerOnly": false,
+        "min": 2,
+        "max": 2,
+        "route": [
+          "extend"
+        ],
+        "aliases": [
+          "verlaengern",
+          "verlängern"
+        ]
+      },
+      {
+        "name": "preset",
+        "syntax": "preset <list|show|apply|release|confirm|cancel> [Vorlage] [Dauer]",
+        "description": "Sperrvorlagen ansehen und bestätigt anwenden.",
+        "permissions": [],
+        "playerOnly": false,
+        "min": 1,
+        "max": 3,
+        "route": [
+          "preset"
+        ],
+        "aliases": [
+          "vorlage",
+          "vorlagen"
+        ],
+        "anyPermissions": [
+          "itemlock.view",
+          "itemlock.manage"
+        ]
+      },
+      {
+        "name": "reload",
+        "syntax": "reload",
+        "description": "Konfiguration nach vollständiger Prüfung neu laden.",
+        "permissions": [
+          "itemlock.reload"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "reload"
+        ]
+      },
+      {
+        "name": "diagnostics",
+        "syntax": "diagnostics",
+        "description": "Betriebszustand und Anbindungen prüfen.",
+        "permissions": [
+          "itemlock.diagnostics"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "diagnostics"
+        ]
+      },
+      {
+        "name": "update",
+        "syntax": "update [status|check|apply confirm]",
+        "description": "Updates prüfen und für den nächsten Start vorbereiten.",
+        "permissions": [
+          "itemlock.update"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 2,
+        "route": [
+          "update"
+        ]
+      }
+    ],
+    "messages": "paper/src/main/resources/config/messages.yml",
+    "updaterPackage": "de.lightrixx.itemlock.paper.update"
   }
 }

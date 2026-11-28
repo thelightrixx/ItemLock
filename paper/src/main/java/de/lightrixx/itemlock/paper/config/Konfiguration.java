@@ -54,7 +54,7 @@ public final class Konfiguration {
             try (var quelle = Objects.requireNonNull(plugin.getResource("config/messages.yml"))) {
                 var standard = YamlDatei.parsen(new String(quelle.readAllBytes(), StandardCharsets.UTF_8), "Standardnachrichten");
                 for (String key : standard.getKeys(true)) if (standard.isString(key)) {
-                    boolean neu = key.startsWith("vorlage.") || key.equals("hilfe.vorlagen") || key.equals("hilfe.verlaengern") || key.equals("version");
+                    boolean neu = key.startsWith("standard-") || key.startsWith("vorlage.") || key.equals("hilfe.vorlagen") || key.equals("hilfe.verlaengern") || key.equals("version");
                     texte.put(key, neu ? freiwillig(nachrichten, key, standard.getString(key)) : text(nachrichten, key));
                 }
             }

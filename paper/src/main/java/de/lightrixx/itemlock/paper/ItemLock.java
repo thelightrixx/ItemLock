@@ -60,7 +60,11 @@ public final class ItemLock extends JavaPlugin {
             var befehl = new ItemLockBefehl(this, originale);
             Objects.requireNonNull(getCommand("itemlock")).setExecutor(befehl);
             Objects.requireNonNull(getCommand("itemlock")).setTabCompleter(befehl);
-            updater = de.lightrixx.itemlock.paper.update.PluginUpdater.starten(this, getFile().toPath(), "itemlock", "itemlock.admin.update");
+            updater = de.lightrixx.itemlock.paper.update.PluginUpdater.starten(this, getFile().toPath(), "itemlock", "itemlock.update");
+            de.lightrixx.itemlock.paper.command.FamilienBefehle.registrieren(this,
+                    (sender, key, werte) -> texte().senden(sender, key, werte.entrySet().stream()
+                            .map(e -> net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed(e.getKey(), e.getValue()))
+                            .toArray(net.kyori.adventure.text.minimessage.tag.resolver.TagResolver[]::new)));
             aktualisieren(true);
             getServer().getScheduler().runTaskTimer(this, this::takt, 20, 20);
             getSLF4JLogger().info("ItemLock {} aktiv; {} Sperren, PacketEvents 2.14.0 eingebettet.", getPluginMeta().getVersion(), dienst.aktiveSperren().size());
@@ -153,8 +157,10 @@ public final class ItemLock extends JavaPlugin {
     }
     public void neuLaden(CommandSender sender) {
         try {
+            var nextUpdates = updater == null ? null : updater.vorbereiten();
             var neu = Konfiguration.laden(this);
             texte.ersetzen(neu);
+            if (nextUpdates != null) updater.uebernehmen(nextUpdates);
             aktualisieren(true);
             texte.senden(sender, "reload");
         } catch (IOException | RuntimeException e) { getSLF4JLogger().error("Konfiguration nicht übernommen.", e); texte.senden(sender, "fehler.reload"); }

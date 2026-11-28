@@ -28,7 +28,7 @@ public final class ItemLockBefehl implements CommandExecutor, TabCompleter {
 
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         String sub = args.length == 0 ? "menu" : unterbefehl(args[0]);
-        String recht = switch (sub) { case "lock", "unlock", "extend", "menu" -> "itemlock.manage"; case "preset" -> args.length > 1 && List.of("apply", "release", "confirm", "cancel").contains(args[1].toLowerCase(Locale.ROOT)) ? "itemlock.manage" : "itemlock.view"; case "reload" -> "itemlock.reload"; case "diagnostics" -> "itemlock.diagnostics"; default -> "itemlock.view"; };
+        String recht = switch (sub) { case "lock", "unlock", "extend", "menu" -> "itemlock.manage"; case "preset" -> args.length > 1 && List.of("apply", "release", "confirm", "cancel").contains(args[1].toLowerCase(Locale.ROOT)) ? "itemlock.manage" : "itemlock.view"; case "reload" -> "itemlock.reload"; case "diagnostics" -> "itemlock.diagnostics"; case "version" -> "itemlock.version"; default -> "itemlock.view"; };
         if (args.length == 0 && !sender.hasPermission("itemlock.manage")) { sub = "list"; recht = "itemlock.view"; }
         if (!sender.hasPermission(recht)) { plugin.texte().senden(sender, "fehler.recht"); return true; }
         try {
@@ -42,7 +42,10 @@ public final class ItemLockBefehl implements CommandExecutor, TabCompleter {
                 case "unlock" -> freigeben(sender, args);
                 case "extend" -> verlaengern(sender, args);
                 case "preset" -> vorlage(sender, args);
-                case "version" -> plugin.texte().senden(sender, "version", unparsed("version", plugin.getPluginMeta().getVersion()));
+                case "version" -> {
+                    if (args.length != 1) { syntax(sender, "/itemlock version"); break; }
+                    plugin.texte().senden(sender, "version", unparsed("version", plugin.getPluginMeta().getVersion()));
+                }
                 case "info" -> {
                     if (args.length != 2) { syntax(sender, "/itemlock info <Itemtyp|hand>"); break; }
                     Material typ = material(sender, args[1]);
