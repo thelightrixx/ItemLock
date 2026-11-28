@@ -1,4 +1,4 @@
-# ItemLock v0.3.0
+# ItemLock v0.3.1
 
 Mit ItemLock sperrst du einen Itemtyp vorübergehend auf dem ganzen Paper-Server, etwa eine Mace während eines Events. Die Regel gilt in allen Welten und Spielmodi. Spieler sehen ein Sperrsymbol mit Grund und Freigabezeit; das ursprüngliche Item bleibt erhalten.
 
@@ -39,13 +39,15 @@ Sperrdaten, Ausrüstungssicherungen und Konfiguration im Ordner `plugins/ItemLoc
 
 Erst `confirm` übernimmt das ganze Paket. Die Vorschau gilt 60 Sekunden und nur für den Absender. `preset release kampf` bereitet die Freigabe der gerade aktiven Typen dieser Vorlage vor; bestehende Sperren werden unabhängig von ihrem ursprünglichen Ersteller ersetzt oder aufgehoben. Mit `/itemlock extend hand 30m` verlängerst du eine befristete Sperre.
 
+Schreibänderungen werden vor dem Ersetzen gegen die Lesegrenze von 2 MiB je YAML-Datei geprüft. Eine zu große Änderung lässt den bisherigen Stand und seine Sicherung erhalten.
+
 ## Nachlesen
 
 Im [Handbuch](https://thelightrixx.github.io/ItemLock/) stehen [erste Schritte](docs/index.html#/schnellstart), [Befehle](docs/index.html#/befehle), [Rechte](docs/index.html#/rechte) und [Konfiguration](docs/index.html#/config-uebersicht). `docs/index.html` lässt sich auch ohne Internet öffnen.
 
 ## Download und eigener Build
 
-Im [Release v0.3.0](https://github.com/thelightrixx/ItemLock/releases/tag/v0.3.0) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
+Im [Release v0.3.1](https://github.com/thelightrixx/ItemLock/releases/tag/v0.3.1) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
 
 Zum Bauen brauchst du JDK 25 oder neuer und Python ab 3.10. Unter Windows führt `build_all_jars.bat nobump ci` alle Prüfungen aus und stellt die Ergebnisse in `dist/` bereit. Maven wird gefunden oder als Version 3.9.11 heruntergeladen. Die [Entwicklungsanleitung](docs/index.html#/projektstandard) beschreibt auch den Build unter Linux und macOS. Ein Build erhöht keine Versionsnummer.
 

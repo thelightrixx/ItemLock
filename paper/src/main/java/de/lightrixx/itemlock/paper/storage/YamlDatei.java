@@ -13,10 +13,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 
 public final class YamlDatei {
+    private static final int MAX_BYTES = 2 * 1024 * 1024;
     private YamlDatei() { }
 
     public static YamlConfiguration lesen(Path pfad) throws IOException {
-        if (Files.size(pfad) > 2 * 1024 * 1024) throw new IOException("YAML-Datei ist größer als 2 MiB: " + pfad);
+        if (Files.size(pfad) > MAX_BYTES) throw new IOException("YAML-Datei ist größer als 2 MiB: " + pfad);
         return parsen(Files.readString(pfad), pfad.toString());
     }
 
@@ -39,9 +40,11 @@ public final class YamlDatei {
     }
 
     static void speichern(Path pfad, String inhalt, Austausch austausch) throws IOException {
+        byte[] bytes = inhalt.getBytes(StandardCharsets.UTF_8);
+        if (bytes.length > MAX_BYTES) throw new IOException("YAML-Datei würde größer als 2 MiB; bisheriger Stand und Sicherung bleiben erhalten: " + pfad);
         Files.createDirectories(pfad.toAbsolutePath().getParent());
         if (Files.exists(pfad)) atomar(pfad.resolveSibling(pfad.getFileName() + ".bak"), Files.readAllBytes(pfad), austausch);
-        atomar(pfad, inhalt.getBytes(StandardCharsets.UTF_8), austausch);
+        atomar(pfad, bytes, austausch);
     }
 
     private static void atomar(Path ziel, byte[] bytes, Austausch austausch) throws IOException {
