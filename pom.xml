@@ -6,7 +6,7 @@
   <version>v0.2.0</version>
   <packaging>pom</packaging>
   <name>ItemLock (Parent)</name>
-  <description>Serverweite zeitweise Item-Sperren fuer Events mit grauen Platzhaltern und Verwaltung.</description>
+  <description>Serverweite zeitweise Item-Sperren für Events mit grauen Platzhaltern und Verwaltung.</description>
   <url>https://github.com/thelightrixx/ItemLock</url>
   <licenses>
     <license>

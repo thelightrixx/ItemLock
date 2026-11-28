@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param([ValidateSet('1.21', '26', '26.3')][string[]]$Variants = @('1.21', '26', '26.3'))
 $ErrorActionPreference = 'Stop'
 $ItemLockProjekt = Split-Path $PSScriptRoot -Parent
