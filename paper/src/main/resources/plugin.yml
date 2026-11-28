@@ -1,5 +1,5 @@
 name: ItemLock
-version: ${project.version}
+version: '${project.version}'
 main: de.lightrixx.itemlock.paper.ItemLock
 api-version: '${api.version}'
 folia-supported: false
@@ -35,3 +35,4 @@ permissions:
   itemlock.bypass:
     description: Item-Sperren ausdrücklich umgehen; gilt nicht für Automaten.
     default: false
+website: https://thelightrixx.github.io/ItemLock/

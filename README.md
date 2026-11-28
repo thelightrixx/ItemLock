@@ -1,10 +1,40 @@
-# ItemLock v0.1.4-alpha
+# ItemLock v0.2.0
+
+Serverweite zeitweise Item-Sperren fuer Events mit grauen Platzhaltern und Verwaltung.
+
+## Handbuch
+
+Lies das [ItemLock Handbuch](https://thelightrixx.github.io/ItemLock/) oder öffne [docs/index.html](docs/index.html) direkt im Browser. Navigation, Suche, Farbschema, Schriften und Druckansicht funktionieren offline.
+
+| Aufgabe | Einstieg |
+|---|---|
+| Plugin einrichten | [Installation](docs/index.html#/installation) |
+| Erste Schritte | [Schnellstart](docs/index.html#/schnellstart) |
+| Syntax und Beispiele | [Befehle](docs/index.html#/befehle) |
+| Betrieb und Sicherungen | [Betrieb](docs/index.html#/betrieb) |
+| Änderungen nachlesen | [Changelog](docs/index.html#/changelog) |
+| Bauen oder veröffentlichen | [Projektstandard](docs/index.html#/projektstandard) |
+
+Mit Strg+K oder / durchsuchst du das Handbuch. Abschnittslinks führen direkt zur passenden Stelle. Die Druckansicht enthält das gesamte Handbuch mit geöffneten Details.
+
+## Voraussetzungen und JARs
+
+Das [Release v0.2.0](https://github.com/thelightrixx/ItemLock/releases/tag/v0.2.0) enthält alle passenden JARs und SHA256SUMS.txt.
+
+| Einsatzort | Voraussetzung | Variante |
+|---|---|---|
+| Backend | Paper/Purpur 1.21.1, Java 21 | paper-1.21 |
+| Backend | Paper/Purpur 26.1, Java 25 | paper |
+
+Genau eine passende Paper-JAR installieren. Beide Varianten enthalten dieselben Funktionen; sie werden getrennt gegen ihre jeweilige API gebaut. Vor Updates Datenordner und Welten sichern, alte JAR ersetzen und regulär neu starten. Folia wird nicht unterstützt.
+
+## Funktionen und bestehende Betriebshinweise
 
 Mit ItemLock sperrst du Gegenstände für ein Event auf deinem Paper-Server. Eine Sperre gilt für alle Exemplare des gewählten Itemtyps. Spieler sehen stattdessen einen grauen Platzhalter mit Namen, Anzahl, Grund und Freigabezeit; das Original und seine Daten bleiben erhalten.
 
 [Downloads v0.1.4-alpha](https://github.com/thelightrixx/ItemLock/releases/tag/v0.1.4-alpha) · [Online-Handbuch](https://thelightrixx.github.io/ItemLock/) · [Changelog](https://thelightrixx.github.io/ItemLock/#/changelog)
 
-## Handbuch
+### Handbuch
 
 Das [ItemLock-Handbuch](https://thelightrixx.github.io/ItemLock/) führt durch Installation und Bedienung und enthält alle Befehle, Einstellungen und Hinweise zur Fehlerbehebung. Du kannst die Datei direkt im Browser öffnen und auch offline lesen. Die 19 Themen sind über Navigation und Suche erreichbar.
 
@@ -23,7 +53,7 @@ Das [ItemLock-Handbuch](https://thelightrixx.github.io/ItemLock/) führt durch I
 
 Mit `Strg+K`, `⌘+K` oder `/` durchsuchst du auch Konfigurationsschlüssel. Das `#` an einer Überschrift führt direkt zum Abschnitt. Die Druckfunktion gibt das ganze Handbuch einschließlich der Standardkonfigurationen aus und ermöglicht das Speichern als PDF.
 
-## Voraussetzungen und JARs
+### Voraussetzungen und JARs
 
 | Server | JAR in dist/ | Laufzeit |
 | --- | --- | --- |
@@ -34,7 +64,7 @@ Installiere **genau eine** passende Variante in `plugins/` und starte den Server
 
 Vor Installation und Updates den Pluginordner, Welten und Spielerdaten sichern. Beim Start zeigt ein türkises IL-Banner Pluginname, Version, Autor und Serverplattform. Anschließend die Aktivierung im Serverlog und `/itemlock diagnostics` prüfen. Unter `plugins/ItemLock/` entstehen Konfiguration und Sperrspeicher.
 
-## Schnellstart
+### Schnellstart
 
 ```text
 /itemlock lock 2h Event ohne Mace
@@ -48,7 +78,7 @@ Vor Installation und Updates den Pluginordner, Welten und Spielerdaten sichern. 
 
 Dauern wie `30m` und `2h30m`, heutige Uhrzeiten wie `20:00`, Datum und Zeit wie `2026-11-22T20:00+01:00` sowie `perm` sind möglich. Ortszeiten richten sich standardmäßig nach `Europe/Berlin`. Vergangene oder wegen einer Zeitumstellung uneindeutige Ortszeiten werden abgewiesen.
 
-## Rechte und Schutz
+### Rechte und Schutz
 
 `itemlock.view` gilt standardmäßig für alle. `itemlock.admin` bündelt Verwaltung, Reload, Diagnose und Ansicht und gilt standardmäßig für OPs. Es enthält **keinen Bypass**. `itemlock.bypass` ist standardmäßig aus und muss ausdrücklich gewährt werden. Auch Creative und OP unterliegen sonst den Regeln. Automaten besitzen keinen Spieler-Bypass.
 
@@ -58,7 +88,7 @@ Die normale graue Anzeige entsteht nur beim Versand an den Client. Bereits angel
 
 Der Creative-Katalog des Clients lässt sich ohne Resourcepack oder Mod nicht grau einfärben. Fremdplugins, die normale Paper-Ereignisse umgehen, können den Schutz beeinflussen. Bereits ausgelöste Effekte werden nicht rückgängig gemacht. Mehr dazu steht im [Handbuch](https://thelightrixx.github.io/ItemLock/#/schutz).
 
-## Konfiguration und Daten
+### Konfiguration und Daten
 
 | Datei unter plugins/ItemLock/ | Aufgabe |
 | --- | --- |
@@ -72,7 +102,7 @@ Der Creative-Katalog des Clients lässt sich ohne Resourcepack oder Mod nicht gr
 
 Schreibaufträge laufen außerhalb des Serverthreads in einer einzelnen begrenzten Warteschlange. Erst eine erfolgreiche atomare Speicherung veröffentlicht die Regel. Speicherfehler erhalten den vorherigen Stand; beschädigte Dateien werden nicht stillschweigend geleert. Die `.bak` ersetzt keine vollständige Serversicherung.
 
-## Bauen und prüfen
+### Bauen und prüfen
 
 Voraussetzungen: JDK 25 und Python 3.10 oder neuer. Das Windows-Skript benötigt PowerShell 5.1 oder 7 und verwendet Maven aus `ITEMLOCK_MVN`, dem PATH oder `.tools/`. Bei Bedarf lädt es Maven 3.9.11 mit festgelegter SHA-512. `-Offline` benötigt vorhandene Werkzeuge und Abhängigkeiten.
 
@@ -96,7 +126,7 @@ Der Build prüft beide Servervarianten und erstellt JARs, das zugehörige Quella
 
 Die Projektversion lässt sich mit `python scripts/set-version.py --increment patch` synchronisieren. Danach den Changelog mit Datum, Änderungen und Update-Hinweisen ergänzen. Vor einem Event sind zusätzliche [Spielertests mit den tatsächlich eingesetzten Plugins](https://thelightrixx.github.io/ItemLock/#/betrieb/vor-jedem-event-pruefen) erforderlich. Die Version bleibt bis zur entsprechenden Praxisprüfung eine Alpha.
 
-## Änderungen dieser Version
+### Änderungen dieser Version
 
 `/itemlock lock` und `/itemlock unlock` wirken ohne Argumente auf das Item in der Haupthand. Ohne Zeitangabe gilt der neue, optionale Schlüssel `standard-dauer` aus `config/general.yml` (Standard `2h`). Sperren lassen sich damit vollständig im Spiel setzen und aufheben, ohne `sperren.yml` zu bearbeiten.
 
@@ -104,6 +134,29 @@ Der Audit dieser Version behebt außerdem: eine Ausnahme beendete die sekündlic
 
 Beim Update von v0.1.3-alpha die JAR bei gestopptem Server ersetzen. Konfiguration, Permissions und Sperrdaten bleiben kompatibel; `standard-dauer` ist optional, es gibt keine neuen Pflichtfelder und keine Datenmigration.
 
-## Lizenz
+### Lizenz
 
 Plugin und Quellcode stehen unter [GPL-3.0](LICENSE). Versionen, Herkunft und Lizenzhinweise eingebetteter Bibliotheken stehen in [THIRD_PARTY.md](THIRD_PARTY.md). Die Paketbibliothek bedingt eine andere Lizenzsituation als bei PunishSystem.
+
+## Entwicklung und Veröffentlichungen
+
+Aufbau und Abläufe folgen PunishSystem: gemeinsamer Kern in common/, Plattformadapter in eigenen Modulen, deutsches Offline-Handbuch unter docs/ und Werkzeuge unter scripts/. Fachlich notwendige Zusatzmodule bleiben erhalten.
+
+```powershell
+build_all_jars.bat nobump ci
+# Alternativ mit vorhandenem Maven:
+mvn -B -ntp clean verify
+python scripts/check-version.py
+python scripts/check-docs.py
+python scripts/prepare-release.py
+```
+
+Build: JDK 25 oder neuer, Maven 3.9.11 und Python 3.10 oder neuer. Java-Bytecode: Release 21. Geprüfte JARs, Release-Text und Prüfsummen liegen unter dist/. Gewöhnliche Builds ändern keine Version.
+
+Versionen heißen vMajor.Minor.Patch. Patch ist die Vorgabe für Korrekturen und kleine Erweiterungen, Minor für umfassende Änderungen. Mit scripts/bump-build.ps1 ausdrücklich erhöhen, danach README, Handbuch und Changelog aktualisieren. GitHub Actions prüft main unter Windows und Linux; nach erfolgreichem Build und Pages-Deployment erstellt ein passender Versions-Tag den stabilen Release.
+
+Kompilierung und automatisierte Tests ersetzen keine Spielertests auf beiden Servervarianten. Bestehende Daten, Rechte, Plugin-Abhängigkeiten und Updatepfade vor dem Produktiveinsatz auf einer getrennten Testinstanz prüfen.
+
+## Lizenz
+
+Plugin und Quellcode stehen unter der [GNU GPL-3.0](LICENSE). Die Handbuchgestaltung stammt aus PunishSystem; ihre MIT-Lizenz und die eingebetteten Schriftlizenzen bleiben erhalten.

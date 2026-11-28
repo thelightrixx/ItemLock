@@ -1,0 +1,53 @@
+{
+  "name": "ItemLock",
+  "repository": "thelightrixx/ItemLock",
+  "reference": "PunishSystem",
+  "javaRelease": 21,
+  "buildJdk": 25,
+  "artifacts": [
+    {
+      "module": "paper",
+      "metadata": "plugin.yml"
+    },
+    {
+      "module": "paper-1.21",
+      "metadata": "plugin.yml",
+      "apiVersion": "1.21"
+    }
+  ],
+  "license": "GPL-3.0",
+  "legacyMinecraft": "1.21.1",
+  "requiredEntries": [
+    "de/lightrixx/itemlock/paper/ItemLock.class",
+    "de/lightrixx/itemlock/protocol/PaketDienst.class",
+    "de/lightrixx/itemlock/libs/com/github/retrooper/packetevents/PacketEvents.class",
+    "de/lightrixx/itemlock/libs/io/github/retrooper/packetevents/factory/spigot/SpigotPacketEventsBuilder.class",
+    "de/lightrixx/itemlock/libs/kyori/adventure/nbt/BinaryTag.class",
+    "de/lightrixx/itemlock/libs/kyori/adventure/text/object/ObjectContents.class",
+    "de/lightrixx/itemlock/libs/kyori/examination/Examinable.class",
+    "de/lightrixx/itemlock/libs/gson/Gson.class",
+    "META-INF/LICENSE",
+    "META-INF/THIRD_PARTY.md",
+    "META-INF/licenses/adventure-MIT.txt",
+    "META-INF/licenses/examination-MIT.txt",
+    "META-INF/licenses/gson-Apache-2.0.txt",
+    "config/general.yml",
+    "config/gui.yml",
+    "config/messages.yml"
+  ],
+  "forbiddenPrefixes": [
+    "com/github/retrooper/",
+    "io/github/retrooper/",
+    "net/kyori/",
+    "com/google/gson/",
+    "org/bukkit/",
+    "org/yaml/",
+    "org/junit/",
+    "org/mockito/"
+  ],
+  "libraryVersions": {
+    "META-INF/packetevents_api_version.txt": "2.14.0",
+    "META-INF/packetevents_spigot_version.txt": "2.14.0",
+    "META-INF/packetevents_netty-common_version.txt": "2.14.0"
+  }
+}
