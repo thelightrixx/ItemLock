@@ -41,6 +41,14 @@ Erst `confirm` übernimmt das ganze Paket. Die Vorschau gilt 60 Sekunden und nur
 
 Schreibänderungen werden vor dem Ersetzen gegen die Lesegrenze von 2 MiB je YAML-Datei geprüft. Eine zu große Änderung lässt den bisherigen Stand und seine Sicherung erhalten.
 
+## Updates
+
+`/itemlock update check` prüft auf eine neue stabile Version; `status` zeigt den Stand. Mit `/itemlock update apply confirm` wird die geprüfte JAR für den nächsten normalen Serverstart in Papers Update-Ordner gelegt. Die laufende JAR und die installierte Plattformvariante bleiben erhalten. Nötiges Recht: `itemlock.admin.update` (Standard: OP).
+
+Automatische Prüfungen und Update-Texte stehen in `config/updates.yml`. Diese Datei separat mit `/itemlock update reload` neu laden. Der [Updateablauf im Handbuch](docs/index.html#/betrieb/plugin-updates) beschreibt Prüfung, Ordner und Fehlerfälle.
+
+Beim Start erscheint ein blaues Banner mit Pluginversion und Plattform.
+
 ## Nachlesen
 
 Im [Handbuch](https://thelightrixx.github.io/ItemLock/) stehen [erste Schritte](docs/index.html#/schnellstart), [Befehle](docs/index.html#/befehle), [Rechte](docs/index.html#/rechte) und [Konfiguration](docs/index.html#/config-uebersicht). `docs/index.html` lässt sich auch ohne Internet öffnen.

@@ -12,6 +12,7 @@ commands:
     usage: /itemlock help
     aliases: [il]
 permissions:
+  itemlock.admin.update: { description: Updates prüfen und bestätigt für den nächsten Start vorbereiten., default: op }
   itemlock.view:
     description: Aktive Sperren anzeigen.
     default: true
@@ -19,6 +20,7 @@ permissions:
     description: Item-Sperren verwalten; enthält keinen Bypass.
     default: op
     children:
+      itemlock.admin.update: true
       itemlock.view: true
       itemlock.manage: true
       itemlock.reload: true

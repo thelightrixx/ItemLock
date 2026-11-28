@@ -20,6 +20,7 @@ import java.util.concurrent.*;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
 public final class ItemLock extends JavaPlugin {
+    private de.lightrixx.itemlock.paper.update.PluginUpdater updater;
     private final Clock uhr = Clock.systemUTC();
     private final Set<UUID> bypass = ConcurrentHashMap.newKeySet();
     private final Set<UUID> offeneMenues = ConcurrentHashMap.newKeySet();
@@ -59,6 +60,7 @@ public final class ItemLock extends JavaPlugin {
             var befehl = new ItemLockBefehl(this, originale);
             Objects.requireNonNull(getCommand("itemlock")).setExecutor(befehl);
             Objects.requireNonNull(getCommand("itemlock")).setTabCompleter(befehl);
+            updater = de.lightrixx.itemlock.paper.update.PluginUpdater.starten(this, getFile().toPath(), "itemlock", "itemlock.admin.update");
             aktualisieren(true);
             getServer().getScheduler().runTaskTimer(this, this::takt, 20, 20);
             getSLF4JLogger().info("ItemLock {} aktiv; {} Sperren, PacketEvents 2.14.0 eingebettet.", getPluginMeta().getVersion(), dienst.aktiveSperren().size());
@@ -69,6 +71,7 @@ public final class ItemLock extends JavaPlugin {
     }
 
     @Override public void onDisable() {
+        if (updater != null) updater.beenden();
         if (auftraege != null) {
             try { auftraege.close(); }
             catch (InterruptedException e) { Thread.currentThread().interrupt(); getSLF4JLogger().error("Warten auf Speicheraufträge unterbrochen.", e); }
